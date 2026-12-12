@@ -1,0 +1,434 @@
+{
+ "scoring": "3, 2, 1 points for 1st, 2nd, 3rd",
+ "totals": {
+  "gpt-6.3-astra": {
+   "points": 27,
+   "first": 7,
+   "rounds": 3,
+   "cost": 57.81,
+   "seconds": 17493,
+   "new": 1278477,
+   "cached": 75544320,
+   "output": 434442
+  },
+  "claude-fable-5.2": {
+   "points": 22,
+   "first": 3,
+   "rounds": 2,
+   "cost": 258.56,
+   "seconds": 48694,
+   "new": 6552951,
+   "cached": 189669165,
+   "output": 3259652
+  },
+  "gemini-4-neon": {
+   "points": 11,
+   "first": 0,
+   "rounds": 0,
+   "cost": 29.57,
+   "seconds": 26711,
+   "new": 2651418,
+   "cached": 43770389,
+   "output": 1004030
+  }
+ },
+ "round_points": {
+  "1": {
+   "gpt-6.3-astra": 9,
+   "claude-fable-5.2": 5,
+   "gemini-4-neon": 4
+  },
+  "2": {
+   "gpt-6.3-astra": 2,
+   "claude-fable-5.2": 3,
+   "gemini-4-neon": 1
+  },
+  "3": {
+   "gpt-6.3-astra": 3,
+   "claude-fable-5.2": 2,
+   "gemini-4-neon": 1
+  },
+  "4": {
+   "gpt-6.3-astra": 11,
+   "claude-fable-5.2": 9,
+   "gemini-4-neon": 4
+  },
+  "5": {
+   "gpt-6.3-astra": 2,
+   "claude-fable-5.2": 3,
+   "gemini-4-neon": 1
+  }
+ },
+ "tests": [
+  {
+   "folder": "1a-unslop-website",
+   "test": "Un-slop a website",
+   "round": 1,
+   "models": {
+    "gemini-4-neon": {
+     "blind_letter": "A",
+     "rank": 3,
+     "points": 1,
+     "cost_usd": 1.05,
+     "seconds": 640,
+     "new_input_tokens": 106997,
+     "cached_input_tokens": 1221050,
+     "output_tokens": 36704
+    },
+    "gpt-6.3-astra": {
+     "blind_letter": "B",
+     "rank": 1,
+     "points": 3,
+     "cost_usd": 1.86,
+     "seconds": 702,
+     "new_input_tokens": 47515,
+     "cached_input_tokens": 1526144,
+     "output_tokens": 21785
+    },
+    "claude-fable-5.2": {
+     "blind_letter": "C",
+     "rank": 2,
+     "points": 2,
+     "cost_usd": 4.97,
+     "seconds": 670,
+     "new_input_tokens": 129870,
+     "cached_input_tokens": 1620267,
+     "output_tokens": 64256
+    }
+   }
+  },
+  {
+   "folder": "1b-unslop-deck",
+   "test": "Un-slop a pitch deck",
+   "round": 1,
+   "models": {
+    "gpt-6.3-astra": {
+     "blind_letter": "A",
+     "rank": 1,
+     "points": 3,
+     "cost_usd": 1.88,
+     "seconds": 614,
+     "new_input_tokens": 69446,
+     "cached_input_tokens": 1487744,
+     "output_tokens": 18315
+    },
+    "claude-fable-5.2": {
+     "blind_letter": "B",
+     "rank": 2,
+     "points": 2,
+     "cost_usd": 6.82,
+     "seconds": 1086,
+     "new_input_tokens": 168547,
+     "cached_input_tokens": 2613606,
+     "output_tokens": 89940
+    },
+    "gemini-4-neon": {
+     "blind_letter": "C",
+     "rank": 3,
+     "points": 1,
+     "cost_usd": 1.21,
+     "seconds": 595,
+     "new_input_tokens": 115557,
+     "cached_input_tokens": 1610148,
+     "output_tokens": 41276
+    }
+   }
+  },
+  {
+   "folder": "1c-unslop-dashboard",
+   "test": "Un-slop a dashboard",
+   "round": 1,
+   "models": {
+    "gpt-6.3-astra": {
+     "blind_letter": "A",
+     "rank": 1,
+     "points": 3,
+     "cost_usd": 1.74,
+     "seconds": 639,
+     "new_input_tokens": 53370,
+     "cached_input_tokens": 931840,
+     "output_tokens": 23490
+    },
+    "gemini-4-neon": {
+     "blind_letter": "B",
+     "rank": 2,
+     "points": 2,
+     "cost_usd": 0.69,
+     "seconds": 225,
+     "new_input_tokens": 67301,
+     "cached_input_tokens": 523609,
+     "output_tokens": 27363
+    },
+    "claude-fable-5.2": {
+     "blind_letter": "C",
+     "rank": 3,
+     "points": 1,
+     "cost_usd": 3.76,
+     "seconds": 519,
+     "new_input_tokens": 102353,
+     "cached_input_tokens": 1023685,
+     "output_tokens": 47972
+    }
+   }
+  },
+  {
+   "folder": "2-destruction-game",
+   "test": "3D city destruction game",
+   "round": 2,
+   "models": {
+    "gemini-4-neon": {
+     "blind_letter": "A",
+     "rank": 3,
+     "points": 1,
+     "cost_usd": 3.17,
+     "seconds": 1228,
+     "new_input_tokens": 216073,
+     "cached_input_tokens": 3919545,
+     "output_tokens": 129111
+    },
+    "claude-fable-5.2": {
+     "blind_letter": "B",
+     "rank": 1,
+     "points": 3,
+     "cost_usd": 35.16,
+     "seconds": 8239,
+     "new_input_tokens": 668454,
+     "cached_input_tokens": 33859373,
+     "output_tokens": 444721
+    },
+    "gpt-6.3-astra": {
+     "blind_letter": "C",
+     "rank": 2,
+     "points": 2,
+     "cost_usd": 6.09,
+     "seconds": 1561,
+     "new_input_tokens": 121670,
+     "cached_input_tokens": 7328128,
+     "output_tokens": 54575
+    }
+   }
+  },
+  {
+   "folder": "3-blender-truck",
+   "test": "Blender pickup truck",
+   "round": 3,
+   "models": {
+    "claude-fable-5.2": {
+     "blind_letter": "A",
+     "rank": 2,
+     "points": 2,
+     "cost_usd": 35.92,
+     "seconds": 6971,
+     "new_input_tokens": 687882,
+     "cached_input_tokens": 17304243,
+     "output_tokens": 539592
+    },
+    "gpt-6.3-astra": {
+     "blind_letter": "B",
+     "rank": 1,
+     "points": 3,
+     "cost_usd": 4.86,
+     "seconds": 1656,
+     "new_input_tokens": 85364,
+     "cached_input_tokens": 5156992,
+     "output_tokens": 52841
+    },
+    "gemini-4-neon": {
+     "blind_letter": "C",
+     "rank": 3,
+     "points": 1,
+     "cost_usd": 4.38,
+     "seconds": 1505,
+     "new_input_tokens": 256573,
+     "cached_input_tokens": 5260050,
+     "output_tokens": 188229
+    }
+   }
+  },
+  {
+   "folder": "4a-keypad-reveal",
+   "test": "Keypad product reveal",
+   "round": 4,
+   "models": {
+    "claude-fable-5.2": {
+     "blind_letter": "A",
+     "rank": 1,
+     "points": 3,
+     "cost_usd": 18.89,
+     "seconds": 6715,
+     "new_input_tokens": 417828,
+     "cached_input_tokens": 19085703,
+     "output_tokens": 210295
+    },
+    "gemini-4-neon": {
+     "blind_letter": "B",
+     "rank": 3,
+     "points": 1,
+     "cost_usd": 4.04,
+     "seconds": 6014,
+     "new_input_tokens": 327554,
+     "cached_input_tokens": 9073456,
+     "output_tokens": 113286
+    },
+    "gpt-6.3-astra": {
+     "blind_letter": "C",
+     "rank": 2,
+     "points": 2,
+     "cost_usd": 5.85,
+     "seconds": 1606,
+     "new_input_tokens": 119502,
+     "cached_input_tokens": 8812800,
+     "output_tokens": 34206
+    }
+   }
+  },
+  {
+   "folder": "4b-backend-explainer",
+   "test": "Backend explainer",
+   "round": 4,
+   "models": {
+    "claude-fable-5.2": {
+     "blind_letter": "A",
+     "rank": 2,
+     "points": 2,
+     "cost_usd": 21.23,
+     "seconds": 5966,
+     "new_input_tokens": 439971,
+     "cached_input_tokens": 18718240,
+     "output_tokens": 261990
+    },
+    "gemini-4-neon": {
+     "blind_letter": "B",
+     "rank": 3,
+     "points": 1,
+     "cost_usd": 4.74,
+     "seconds": 4797,
+     "new_input_tokens": 604054,
+     "cached_input_tokens": 7739129,
+     "output_tokens": 117820
+    },
+    "gpt-6.3-astra": {
+     "blind_letter": "C",
+     "rank": 1,
+     "points": 3,
+     "cost_usd": 10.16,
+     "seconds": 2743,
+     "new_input_tokens": 314662,
+     "cached_input_tokens": 13900672,
+     "output_tokens": 52158
+    }
+   }
+  },
+  {
+   "folder": "4c-cables-documentary",
+   "test": "Undersea cables documentary",
+   "round": 4,
+   "models": {
+    "gpt-6.3-astra": {
+     "blind_letter": "A",
+     "rank": 1,
+     "points": 3,
+     "cost_usd": 8.42,
+     "seconds": 2648,
+     "new_input_tokens": 143467,
+     "cached_input_tokens": 12752512,
+     "output_tokens": 54336
+    },
+    "claude-fable-5.2": {
+     "blind_letter": "B",
+     "rank": 2,
+     "points": 2,
+     "cost_usd": 32.26,
+     "seconds": 7719,
+     "new_input_tokens": 675551,
+     "cached_input_tokens": 28273982,
+     "output_tokens": 401543
+    },
+    "gemini-4-neon": {
+     "blind_letter": "C",
+     "rank": 3,
+     "points": 1,
+     "cost_usd": 4.9,
+     "seconds": 4348,
+     "new_input_tokens": 527131,
+     "cached_input_tokens": 6681525,
+     "output_tokens": 154502
+    }
+   }
+  },
+  {
+   "folder": "4d-stick-figure-short",
+   "test": "Stick figure Short",
+   "round": 4,
+   "models": {
+    "gemini-4-neon": {
+     "blind_letter": "A",
+     "rank": 3,
+     "points": 1,
+     "cost_usd": 3.2,
+     "seconds": 2387,
+     "new_input_tokens": 241064,
+     "cached_input_tokens": 5059127,
+     "output_tokens": 114545
+    },
+    "gpt-6.3-astra": {
+     "blind_letter": "B",
+     "rank": 1,
+     "points": 3,
+     "cost_usd": 6.5,
+     "seconds": 1967,
+     "new_input_tokens": 121310,
+     "cached_input_tokens": 8888832,
+     "output_tokens": 49453
+    },
+    "claude-fable-5.2": {
+     "blind_letter": "C",
+     "rank": 2,
+     "points": 2,
+     "cost_usd": 25.3,
+     "seconds": 6972,
+     "new_input_tokens": 516883,
+     "cached_input_tokens": 21278173,
+     "output_tokens": 320716
+    }
+   }
+  },
+  {
+   "folder": "5-recreate-a-video",
+   "test": "Recreate a video",
+   "round": 5,
+   "models": {
+    "claude-fable-5.2": {
+     "blind_letter": "A",
+     "rank": 1,
+     "points": 3,
+     "cost_usd": 74.25,
+     "seconds": 3837,
+     "new_input_tokens": 2745612,
+     "cached_input_tokens": 45891893,
+     "output_tokens": 878627
+    },
+    "gpt-6.3-astra": {
+     "blind_letter": "B",
+     "rank": 2,
+     "points": 2,
+     "cost_usd": 10.45,
+     "seconds": 3357,
+     "new_input_tokens": 202171,
+     "cached_input_tokens": 14758656,
+     "output_tokens": 73283
+    },
+    "gemini-4-neon": {
+     "blind_letter": "C",
+     "rank": 3,
+     "points": 1,
+     "cost_usd": 2.19,
+     "seconds": 4972,
+     "new_input_tokens": 189114,
+     "cached_input_tokens": 2682750,
+     "output_tokens": 81194
+    }
+   }
+  }
+ ]
+}

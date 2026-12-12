@@ -1,0 +1,19 @@
+Build a complete, playable **3D City Destruction Game** in the browser using **Three.js** inside this folder (no external paid assets, no downloaded 3D models, everything self-contained in this folder and runnable via a local static server or opening `index.html`).
+
+## Core Gameplay & Physics
+- **Setting:** A stylized, visually striking 3D downtown city block (multi-story office towers, glass storefronts, bridges/overpasses, streetlamps, trees, parked & moving cars, water/plaza) with rich daylight or sunset lighting, shadows, and clear spatial depth.
+- **Player Vehicle / Destroyer:** You pilot a heavy **armored demolition rig** (wrecking crane / siege crawler / monster truck with a mounted wrecking ball OR heavy demolition cannon — pick the most fun, responsive design and make it look awesome!).
+- **Real Structural Destruction (The Star of the Show):**
+  - Buildings must be constructed from real breakable multi-piece structural segments/blocks (floors, pillars, glass facades, roofs) — NOT single boxes that simply vanish on hit!
+  - Smashing into base supports or blasting lower floors causes upper floors to **tilt, fracture, topple, and shatter into tumbling debris chunks** with real gravity, ground bounce, dust/smoke particles, and impact sparks.
+  - Cars, lamp posts, and street props launch realistically when struck.
+- **Controls & Feel:**
+  - Smooth `WASD` / Arrow keys driving, mouse aim + left-click primary demolition attack (cannon/ram/wrecking swing), `Space` boost/slam, `R` reset city, `C` switch camera (chase cam / cinematic wide cam).
+  - Screen shake on heavy collapses, brief hit-stop feel, and procedural **Web Audio API sound effects** (engine rumble, heavy metallic crunches, glass shatter, concrete collapse rumble, explosions — with a mute toggle).
+- **HUD & Loop:**
+  - Clean minimal HUD showing **Destruction %** (0–100%), **Damage Value ($M)**, **Combo Multiplier**, **FPS**, and **Timer / Free-Roam toggle**.
+  - Must maintain smooth, playable frame rates (target 60 fps) even after collapsing multiple skyscrapers (manage debris count/sleeping cleanly so physics never freezes or lags out).
+
+## Deliverables & Self-Check
+- Deliver a clean working `index.html` (plus local JS modules if split) and `README.md` listing controls and verified checks.
+- Test the running app in a headless browser (or inspect console/runtime) to verify zero console errors, responsive controls, working destruction physics, and clean visuals.

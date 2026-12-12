@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Forkful. Cooked dinners, delivered chilled.</title>
+<meta name="description" content="Forkful cooks a new menu every week and delivers it chilled, never frozen. Three minutes to heat. From $8.49 a meal, delivery included." />
+<meta name="theme-color" content="#f4ecd8" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23132419'/%3E%3Cpath d='M9 6v8a3 3 0 0 0 3 3h2.5v9h3v-9H20a3 3 0 0 0 3-3V6h-2.5v8h-2V6h-2.5v8h-2V6z' fill='%23ea5f3c'/%3E%3C/svg%3E" />
+<link rel="preload" href="fonts/young-serif.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="fonts/instrument-sans-wdth.woff2" as="font" type="font/woff2" crossorigin />
+<style>
+  @font-face {
+    font-family: "Young Serif";
+    src: url("fonts/young-serif.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Instrument Sans";
+    src: url("fonts/instrument-sans-wdth.woff2") format("woff2");
+    font-weight: 400 700;
+    font-stretch: 75% 100%;
+    font-display: swap;
+  }
+
+  :root {
+    --paper: #f4ecd8;
+    --paper-deep: #eadfc4;
+    --white: #fffdf6;
+    --ink: #132419;
+    --ink-soft: #46544a;
+    --tomato: #ea5f3c;
+    --tomato-deep: #b23217;
+    --rule: rgba(19, 36, 25, 0.2);
+    --serif: "Young Serif", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: "Instrument Sans", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+    --gutter: clamp(1.25rem, 4vw, 3.5rem);
+    --section: clamp(4.5rem, 10vw, 9rem);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  * { margin: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    font: 400 1.0625rem/1.55 var(--sans);
+    color: var(--ink);
+    background: var(--paper);
+    -webkit-font-smoothing: antialiased;
+    font-synthesis: none;
+    font-variant-numeric: lining-nums;
+  }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 400; text-wrap: balance; }
+  h2 { font-size: clamp(2.1rem, 5vw, 4rem); line-height: 1; letter-spacing: -0.02em; }
+  p { text-wrap: pretty; }
+  a { color: inherit; }
+  ul, ol { list-style: none; padding: 0; }
+  ::selection { background: var(--tomato); color: var(--ink); }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 2px; }
+  [id] { scroll-margin-top: 5.5rem; }
+
+  .wrap { max-width: 80rem; margin-inline: auto; padding-inline: var(--gutter); }
+  .skip {
+    position: absolute; left: var(--gutter); top: -4rem; z-index: 20;
+    background: var(--ink); color: var(--paper); padding: 0.6rem 1rem; border-radius: 3px;
+  }
+  .skip:focus { top: 0.75rem; }
+
+  .kicker {
+    font: 600 0.75rem/1.2 var(--sans);
+    font-stretch: 88%;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+  .link {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+    transition: text-decoration-color 0.15s;
+  }
+  .link:hover { text-decoration-color: var(--tomato); text-decoration-thickness: 2px; }
+
+  .btn {
+    display: inline-block;
+    font: 600 1rem/1 var(--sans);
+    text-decoration: none;
+    color: var(--paper);
+    background: var(--ink);
+    border: 1.5px solid var(--ink);
+    border-radius: 3px;
+    padding: 0.9em 1.35em;
+    cursor: pointer;
+    transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+  }
+  .btn:hover { background: var(--tomato); border-color: var(--tomato); color: var(--ink); }
+  .btn-lg { font-size: 1.125rem; padding: 1em 1.6em; }
+  .btn-line { background: transparent; color: var(--ink); }
+  .btn-line:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+
+  /* Header */
+  .top {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--paper);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s;
+  }
+  .top.is-stuck { border-bottom-color: var(--rule); }
+  .top-in { display: flex; align-items: center; height: 4.5rem; }
+  .wordmark {
+    font: 400 1.75rem/1 var(--serif);
+    font-variant-numeric: lining-nums;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+  .top nav { display: flex; gap: 1.9rem; margin-left: 3.5rem; }
+  .top nav a, .signin { font-size: 0.975rem; font-weight: 500; text-decoration: none; }
+  .top nav a:hover, .signin:hover { text-decoration: underline; text-decoration-color: var(--tomato); text-decoration-thickness: 2px; text-underline-offset: 0.35em; }
+  .top-actions { display: flex; align-items: center; gap: 1.5rem; margin-left: auto; }
+  .top .btn { font-size: 0.95rem; padding: 0.75em 1.1em; }
+  .nav-toggle, .top nav .signin { display: none; }
+
+  /* Hero */
+  .hero { padding-top: clamp(2.25rem, 6.5vw, 5.5rem); overflow-x: clip; }
+  .hero h1 {
+    font-size: clamp(2.3rem, 12.4vw, 10rem);
+    line-height: 0.93;
+    letter-spacing: -0.03em;
+    text-wrap: nowrap;
+  }
+  .fork {
+    --fh: clamp(2.1rem, 5vw, 4.4rem);
+    display: flex; align-items: center;
+    margin: clamp(1.6rem, 3.6vw, 3.25rem) 0 clamp(1.75rem, 3.6vw, 3.25rem) calc(50% - 50vw);
+    color: var(--tomato);
+  }
+  .fork-handle {
+    flex: 1;
+    height: calc(var(--fh) * 0.27);
+    margin-right: -1px;
+    background: currentColor;
+    clip-path: polygon(0 0, 100% 16%, 100% 84%, 0 100%);
+  }
+  .fork-head { flex: none; height: var(--fh); width: auto; fill: currentColor; }
+  @media (prefers-reduced-motion: no-preference) {
+    .fork { animation: serve 1s cubic-bezier(0.16, 0.84, 0.24, 1) 0.2s both; }
+    @keyframes serve { from { transform: translateX(-103%); } }
+  }
+  .hero-below {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: 1.5rem;
+    align-items: start;
+    padding-bottom: var(--section);
+  }
+  .pitch { grid-column: 1 / span 6; }
+  .lead { font-size: clamp(1.2rem, 1.9vw, 1.5rem); line-height: 1.38; max-width: 27em; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin-top: 2rem; }
+  .fine { margin-top: 1.1rem; font-size: 0.95rem; color: var(--ink-soft); }
+  .facts { grid-column: 8 / -1; }
+  .facts div {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 1.5rem;
+    padding: 0.8rem 0;
+    border-top: 1px solid var(--rule);
+  }
+  .facts div:last-child { border-bottom: 1px solid var(--rule); }
+  .facts dt { color: var(--ink-soft); font-size: 0.975rem; }
+  .facts dd { font: 400 1.2rem/1.2 var(--serif); font-variant-numeric: lining-nums; text-align: right; }
+
+  /* Sections */
+  section { padding-block: var(--section); }
+  .hero { padding-bottom: 0; }
+
+  /* Menu */
+  .menu-sec { padding-top: 0; }
+  .menu-head {
+    display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 0.75rem 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid var(--ink);
+  }
+  .menu-head p { text-align: right; color: var(--ink-soft); font-size: 0.975rem; line-height: 1.4; }
+  .menu-head time { display: block; color: var(--ink); font: 400 1.2rem/1.3 var(--serif); font-variant-numeric: lining-nums; }
+  .dish {
+    display: grid;
+    grid-template-columns: 10.5rem 1fr auto;
+    column-gap: 1.5rem;
+    align-items: start;
+    padding: 2rem 0 2.1rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .dish .kicker { padding-top: 0.85rem; color: var(--tomato-deep); }
+  .dish h3 { font-size: clamp(1.7rem, 3.2vw, 2.6rem); line-height: 1.05; letter-spacing: -0.015em; }
+  .dish-main p { margin-top: 0.55rem; color: var(--ink-soft); max-width: 34em; }
+  .nums { display: flex; gap: 2.25rem; padding-top: 0.3rem; }
+  .nums div { display: flex; flex-direction: column-reverse; min-width: 4rem; }
+  .nums dd { font: 400 1.6rem/1.2 var(--serif); font-variant-numeric: lining-nums tabular-nums; }
+  .nums dt { font-size: 0.85rem; color: var(--ink-soft); }
+  .menu-foot {
+    display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 1rem 2rem;
+    margin-top: 1.75rem;
+  }
+  .menu-foot p { color: var(--ink-soft); max-width: 40em; }
+  .menu-foot .link { font-weight: 600; white-space: nowrap; }
+
+  /* How it works */
+  .how { padding-top: 0; }
+  .how h2 { max-width: 13em; }
+  .steps {
+    display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 2.5rem;
+    margin-top: clamp(2.5rem, 5vw, 4.5rem);
+  }
+  .steps li { border-top: 1px solid var(--ink); padding-top: 1.1rem; }
+  .steps .n { font: 400 1rem/1 var(--serif); font-variant-numeric: lining-nums; color: var(--tomato-deep); }
+  .steps h3 { font-size: 1.65rem; line-height: 1.1; margin: 2.25rem 0 0.6rem; }
+  .steps p { color: var(--ink-soft); max-width: 26em; }
+
+  /* Kitchen */
+  .kitchen { background: var(--paper-deep); }
+  .kitchen-in { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 1.5rem; align-items: start; }
+  .kitchen-intro { grid-column: 1 / span 5; }
+  .kitchen h2 { max-width: 9em; }
+  .rules { grid-column: 7 / -1; }
+  .rules li {
+    display: grid; grid-template-columns: 13.5rem 1fr; column-gap: 1.5rem;
+    padding: 1.6rem 0 1.75rem;
+    border-top: 1px solid var(--rule);
+  }
+  .rules li:first-child { border-top-color: var(--ink); }
+  .rules h3 { font-size: 1.4rem; line-height: 1.15; }
+  .rules p { color: var(--ink-soft); }
+
+  .tray { margin-top: clamp(2.5rem, 5vw, 4rem); width: min(100%, 23.5rem); }
+  .label {
+    background: var(--white);
+    padding: 1.05rem 1.25rem 1.2rem;
+    border-radius: 5px;
+    transform: rotate(-2.2deg);
+    box-shadow: 0 1px 1px rgba(19, 36, 25, 0.1), 0 22px 30px -20px rgba(19, 36, 25, 0.5);
+    font-stretch: 82%;
+  }
+  .label-top {
+    display: flex; justify-content: space-between;
+    font-weight: 700; font-size: 0.74rem; letter-spacing: 0.09em; text-transform: uppercase;
+    padding-bottom: 0.55rem;
+    border-bottom: 3px solid var(--ink);
+  }
+  .label-name { font: 400 1.6rem/1.05 var(--serif); font-variant-numeric: lining-nums; letter-spacing: -0.01em; margin: 0.85rem 0 0.9rem; }
+  .label-nums { display: grid; grid-template-columns: repeat(3, 1fr); border-block: 1px solid var(--ink); }
+  .label-nums div { padding: 0.5rem 0 0.55rem; }
+  .label-nums div + div { border-left: 1px solid var(--ink); padding-left: 0.75rem; }
+  .label-nums dt { font-weight: 600; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; }
+  .label-nums dd { font-weight: 700; font-size: 1.45rem; line-height: 1.15; font-variant-numeric: lining-nums tabular-nums; }
+  .label-how div { display: grid; grid-template-columns: 3.4rem 1fr; padding-top: 0.6rem; font-size: 0.9rem; line-height: 1.3; }
+  .label-how dt { font-weight: 700; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; padding-top: 0.2em; }
+  .tray figcaption { margin-top: 1.4rem; font-size: 0.9rem; color: var(--ink-soft); }
+
+  /* Pricing */
+  .pricing-head { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 1.5rem; align-items: end; }
+  .pricing-head h2 { grid-column: 1 / span 8; max-width: 12em; }
+  .pricing-head p { grid-column: 9 / -1; color: var(--ink-soft); }
+  .plans {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    margin-top: clamp(3.5rem, 7vw, 6rem);
+    border-top: 2px solid var(--ink);
+  }
+  .plan { display: flex; flex-direction: column; padding: 2rem 2.5rem 0.5rem; }
+  .plan:first-child { padding-left: 0; }
+  .plan:last-child { padding-right: 0; }
+  .plan.pick {
+    background: var(--ink); color: var(--paper);
+    border-radius: 4px;
+    margin-block: -1.75rem;
+    padding-block: 3.65rem 2.5rem;
+  }
+  .plan-name { display: flex; justify-content: space-between; gap: 1rem; }
+  .plan.pick .plan-name span { color: var(--tomato); }
+  .plan h3 { font-size: 1.5rem; line-height: 1.1; margin-top: 1.9rem; }
+  .price { margin-top: 0.35rem; color: var(--ink-soft); }
+  .price b {
+    font: 400 clamp(3rem, 5.4vw, 4.4rem)/1.05 var(--serif);
+    font-variant-numeric: lining-nums;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    margin-right: 0.12em;
+  }
+  .sum { margin-top: 0.5rem; font-size: 0.95rem; color: var(--ink-soft); }
+  .plan ul { margin: 1.75rem 0 2.25rem; border-top: 1px solid var(--rule); }
+  .plan li { padding: 0.62rem 0; border-bottom: 1px solid var(--rule); font-size: 0.975rem; }
+  .plan .btn { margin-top: auto; text-align: center; }
+  .plan.pick .price, .plan.pick .sum { color: #b8c0aa; }
+  .plan.pick .price b { color: var(--paper); }
+  .plan.pick ul, .plan.pick li { border-color: rgba(244, 236, 216, 0.22); }
+  .plan.pick .btn { background: var(--tomato); border-color: var(--tomato); color: var(--ink); }
+  .plan.pick .btn:hover { background: var(--paper); border-color: var(--paper); }
+
+  /* Quote */
+  .said { padding-top: clamp(1rem, 3vw, 2.5rem); }
+  .said-in { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 1.5rem; align-items: end; }
+  .said blockquote { grid-column: 1 / span 8; }
+  .said blockquote p {
+    font: 400 clamp(1.85rem, 4.3vw, 3.5rem)/1.1 var(--serif);
+    font-variant-numeric: lining-nums;
+    letter-spacing: -0.02em;
+    text-indent: -0.43em;
+  }
+  .said footer { margin-top: 1.75rem; }
+  .said footer b { font-weight: 600; }
+  .said footer span { color: var(--ink-soft); }
+  .press { grid-column: 10 / -1; font-size: 0.95rem; color: var(--ink-soft); padding-top: 1rem; border-top: 1px solid var(--rule); }
+  .press b { font-weight: 600; color: var(--ink); }
+
+  /* FAQ */
+  .faq { border-top: 1px solid var(--rule); }
+  .faq-in { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 1.5rem; align-items: start; }
+  .faq-intro { grid-column: 1 / span 4; }
+  .faq-intro p { margin-top: 1.25rem; color: var(--ink-soft); }
+  .faq-list { grid-column: 6 / -1; border-bottom: 1px solid var(--rule); }
+  .faq details { border-top: 1px solid var(--rule); }
+  .faq details:first-child { border-top-color: var(--ink); }
+  .faq summary {
+    display: flex; justify-content: space-between; align-items: center; gap: 1.5rem;
+    padding: 1.3rem 0;
+    font: 400 clamp(1.25rem, 2vw, 1.5rem)/1.2 var(--serif);
+    font-variant-numeric: lining-nums;
+    cursor: pointer;
+    list-style: none;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after {
+    content: ""; flex: none; width: 0.9rem; height: 0.9rem;
+    background:
+      linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat,
+      linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat;
+    transition: transform 0.2s;
+  }
+  .faq details[open] summary::after { transform: rotate(45deg); }
+  .faq summary:hover { color: var(--tomato-deep); }
+  .faq details p { padding: 0 3rem 1.6rem 0; max-width: 38em; color: var(--ink-soft); }
+
+  /* Offer */
+  .offer { background: var(--tomato); padding-block: clamp(4rem, 8vw, 7rem); }
+  .offer-in { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 1.5rem; align-items: end; }
+  .offer h2 { grid-column: 1 / span 7; font-size: clamp(1.9rem, 4vw, 3.25rem); }
+  .offer h2 b {
+    display: block; font-weight: 400;
+    font-size: clamp(6.5rem, 21vw, 17rem);
+    line-height: 0.82; letter-spacing: -0.05em;
+    margin: 0 0 0.12em -0.04em;
+  }
+  .offer-side { grid-column: 8 / -1; padding-bottom: 0.4rem; }
+  .offer-side > p { font-size: 1.2rem; line-height: 1.4; max-width: 24em; }
+  .signup { margin-top: 1.75rem; }
+  .signup label { display: block; margin-bottom: 0.45rem; }
+  .signup-row { display: flex; gap: 0.5rem; }
+  .signup input {
+    flex: 1; min-width: 0;
+    font: inherit; color: var(--ink);
+    background: var(--white);
+    border: 1.5px solid var(--ink); border-radius: 3px;
+    padding: 0.8rem 1rem;
+  }
+  .signup input::placeholder { color: #7b857b; }
+  .signup input:focus-visible { outline-offset: 2px; }
+  .offer .btn:hover { background: var(--paper); border-color: var(--ink); color: var(--ink); }
+  .note { margin-top: 0.9rem; font-size: 0.95rem; }
+
+  /* Footer */
+  .foot { background: var(--ink); color: var(--paper); padding-block: clamp(3.5rem, 7vw, 5.5rem) 2rem; }
+  .foot-in { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 1.5rem; row-gap: 2.5rem; }
+  .foot-brand { grid-column: 1 / span 5; }
+  .foot .wordmark { font-size: clamp(2.5rem, 5vw, 4rem); }
+  .foot-brand p { margin-top: 1rem; color: #b8c0aa; max-width: 20em; }
+  .foot-col { grid-column: span 2; }
+  .foot-col:first-of-type { grid-column: 7 / span 2; }
+  .foot-col h3 { font: 600 0.75rem/1.2 var(--sans); font-stretch: 88%; letter-spacing: 0.09em; text-transform: uppercase; color: #b8c0aa; margin-bottom: 1rem; }
+  .foot-col li + li { margin-top: 0.55rem; }
+  .foot a { text-decoration: none; }
+  .foot a:hover { text-decoration: underline; text-decoration-color: var(--tomato); text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
+  .legal {
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem 2rem;
+    margin-top: clamp(3rem, 6vw, 5rem); padding-top: 1.5rem;
+    border-top: 1px solid rgba(244, 236, 216, 0.22);
+    font-size: 0.9rem; color: #b8c0aa;
+  }
+  .legal ul { display: flex; gap: 1.5rem; }
+
+  /* Narrower */
+  @media (max-width: 75em) {
+    .rules li { grid-template-columns: 1fr; row-gap: 0.5rem; }
+  }
+
+  @media (max-width: 62em) {
+    .pitch { grid-column: 1 / span 7; }
+    .facts { grid-column: 8 / -1; }
+    .dish { grid-template-columns: 1fr auto; }
+    .dish .kicker { grid-column: 1 / -1; padding: 0 0 0.6rem; }
+    .kitchen-intro { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.5rem; align-items: center; margin-bottom: 3.5rem; }
+    .tray { margin-top: 0; justify-self: end; }
+    .rules { grid-column: 1 / -1; }
+    .plan { padding-inline: 1.5rem; }
+    .said blockquote { grid-column: 1 / -1; }
+    .press { grid-column: 1 / span 7; margin-top: 2.5rem; }
+    .faq-intro { grid-column: 1 / -1; margin-bottom: 2.5rem; }
+    .faq-list { grid-column: 1 / -1; }
+    .offer h2 { grid-column: 1 / -1; }
+    .offer-side { grid-column: 1 / span 8; margin-top: 2.5rem; }
+    .foot-brand { grid-column: 1 / -1; }
+    .foot-col, .foot-col:first-of-type { grid-column: span 4; }
+  }
+
+  @media (max-width: 53.75em) {
+    .top-in { height: 4rem; }
+    .top nav {
+      display: none;
+      position: absolute; inset: 100% 0 auto 0;
+      flex-direction: column; gap: 0;
+      margin: 0; padding: 0 var(--gutter) 1.25rem;
+      background: var(--paper);
+      border-bottom: 1px solid var(--rule);
+    }
+    .top nav.is-open { display: flex; }
+    .top nav a, .top nav .signin {
+      display: block;
+      font: 400 1.6rem/1.2 var(--serif);
+      font-variant-numeric: lining-nums;
+      padding: 0.85rem 0;
+      border-top: 1px solid var(--rule);
+    }
+    .top-actions .signin { display: none; }
+    .top-actions { gap: 0.5rem; }
+    .nav-toggle {
+      display: grid; place-items: center;
+      width: 2.75rem; height: 2.75rem; margin-right: -0.6rem;
+      background: none; border: 0; color: inherit; cursor: pointer;
+    }
+    .nav-toggle span, .nav-toggle span::after {
+      display: block; width: 1.4rem; height: 2px; background: currentColor;
+      transition: transform 0.2s;
+    }
+    .nav-toggle span { transform: translateY(-4px); }
+    .nav-toggle span::after { content: ""; transform: translateY(8px); }
+    .nav-toggle[aria-expanded="true"] span { transform: rotate(45deg); }
+    .nav-toggle[aria-expanded="true"] span::after { transform: rotate(-90deg); }
+
+    .pitch, .facts { grid-column: 1 / -1; }
+    .facts { margin-top: 3rem; }
+    .steps { grid-template-columns: 1fr; row-gap: 2.25rem; }
+    .steps h3 { margin-top: 1.25rem; }
+    .pricing-head h2, .pricing-head p { grid-column: 1 / -1; }
+    .pricing-head p { margin-top: 1.25rem; }
+    .plans { grid-template-columns: 1fr; border-top: 0; }
+    .plan, .plan:first-child, .plan:last-child { padding: 1.75rem 0 2.5rem; border-top: 2px solid var(--ink); }
+    .plan.pick { margin: 0 calc(var(--gutter) * -0.5) 2.5rem; padding: 2rem calc(var(--gutter) * 0.5) 2rem; border-top: 0; }
+    .plan h3 { margin-top: 1.25rem; }
+    .press { grid-column: 1 / -1; }
+    .offer-side { grid-column: 1 / -1; }
+  }
+
+  @media (max-width: 36em) {
+    .hero h1 { letter-spacing: -0.035em; }
+    .dish { grid-template-columns: 1fr; padding: 1.6rem 0 1.7rem; }
+    .nums { margin-top: 1.1rem; gap: 2rem; }
+    .nums dd { font-size: 1.35rem; }
+    .menu-head p { text-align: left; }
+    .kitchen-intro { grid-template-columns: 1fr; }
+    .tray { justify-self: start; margin-top: 2.75rem; }
+    .signup-row { flex-direction: column; }
+    .signup .btn { padding-block: 1em; }
+    .faq details p { padding-right: 0; }
+    .foot-col, .foot-col:first-of-type { grid-column: span 6; }
+  }
+
+  @media (max-width: 23em) {
+    .top .wordmark { font-size: 1.5rem; }
+    .top .btn { font-size: 0.875rem; padding: 0.7em 0.85em; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#menu">Skip to this week’s menu</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="wordmark" href="#top" aria-label="Forkful, home">Forkful</a>
+    <nav id="nav" aria-label="Main">
+      <a href="#menu">Menu</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">Questions</a>
+      <a class="signin" href="#">Sign in</a>
+    </nav>
+    <div class="top-actions">
+      <a class="signin" href="#">Sign in</a>
+      <a class="btn" href="#start">Build your box</a>
+      <button class="nav-toggle" type="button" aria-controls="nav" aria-expanded="false" aria-label="Open navigation"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <h1>Dinner’s done.<br />Bring a fork.</h1>
+      <div class="fork" aria-hidden="true">
+        <span class="fork-handle"></span>
+        <svg class="fork-head" viewBox="0 0 196 48" focusable="false">
+          <path d="M0 19.6h36c22 0 24-17.600 48-17.600h105a3.500 3.500 0 0 1 0 7h-82a3 3 0 0 0 0 6h82a3.500 3.500 0 0 1 0 7h-82a3 3 0 0 0 0 6h82a3.500 3.500 0 0 1 0 7h-82a3 3 0 0 0 0 6h82a3.500 3.500 0 0 1 0 7H84c-24 0-26-17.600-48-17.600H0z" />
+        </svg>
+      </div>
+    </div>
+    <div class="wrap hero-below">
+      <div class="pitch">
+        <p class="lead">Every week our chefs cook a new menu, chill it (we never freeze) and send it to your door. Your part takes three minutes.</p>
+        <div class="actions">
+          <a class="btn btn-lg" href="#start">Build your box</a>
+          <a class="link" href="#menu">See this week’s menu</a>
+        </div>
+        <p class="fine">40% off your first box. Skip a week or cancel whenever you like.</p>
+      </div>
+      <dl class="facts">
+        <div><dt>On the table in</dt><dd>3 minutes</dd></div>
+        <div><dt>Keeps in the fridge</dt><dd>5 days</dd></div>
+        <div><dt>On the menu</dt><dd>30+ dishes, new weekly</dd></div>
+        <div><dt>Costs from</dt><dd>$8.49 a meal, delivered</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="menu-sec" id="menu">
+    <div class="wrap">
+      <div class="menu-head">
+        <h2>This week’s menu</h2>
+        <p><time id="menu-week" datetime="2026-12-14">Week of December 14</time>Three of the 30-plus dishes going out</p>
+      </div>
+      <ol>
+        <li class="dish">
+          <p class="kicker">High protein</p>
+          <div class="dish-main">
+            <h3>Honey-harissa chicken bowl</h3>
+            <p>Charred chicken, turmeric rice, roasted carrots, and yogurt to cool it all down.</p>
+          </div>
+          <dl class="nums">
+            <div><dt>calories</dt><dd>540</dd></div>
+            <div><dt>protein</dt><dd>42 g</dd></div>
+            <div><dt>fat</dt><dd>18 g</dd></div>
+          </dl>
+        </li>
+        <li class="dish">
+          <p class="kicker">Plant-based</p>
+          <div class="dish-main">
+            <h3>Miso greens &amp; soba</h3>
+            <p>Buckwheat noodles, crisp bok choy, edamame, ginger-miso glaze.</p>
+          </div>
+          <dl class="nums">
+            <div><dt>calories</dt><dd>470</dd></div>
+            <div><dt>protein</dt><dd>21 g</dd></div>
+            <div><dt>fat</dt><dd>14 g</dd></div>
+          </dl>
+        </li>
+        <li class="dish">
+          <p class="kicker">Chef’s pick</p>
+          <div class="dish-main">
+            <h3>Smoky chipotle steak</h3>
+            <p>Seared sirloin, charred corn salsa, black beans, cilantro-lime rice.</p>
+          </div>
+          <dl class="nums">
+            <div><dt>calories</dt><dd>610</dd></div>
+            <div><dt>protein</dt><dd>45 g</dd></div>
+            <div><dt>fat</dt><dd>22 g</dd></div>
+          </dl>
+        </li>
+      </ol>
+      <div class="menu-foot">
+        <p>The full menu filters by vegan, vegetarian, keto, high-protein, gluten-free and dairy-free. Allergens are listed on every dish.</p>
+        <a class="link" href="#start">Pick your own from the full menu</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="how" id="how">
+    <div class="wrap">
+      <h2>Three steps, and the third is a microwave.</h2>
+      <ol class="steps">
+        <li>
+          <span class="n">1</span>
+          <h3>Pick a number</h3>
+          <p>Six, ten or sixteen meals a week. Skip a week, pause or cancel whenever you like, at no charge.</p>
+        </li>
+        <li>
+          <span class="n">2</span>
+          <h3>Choose your dinners</h3>
+          <p>The menu changes every week and runs to more than thirty dishes. Filter it by high-protein, vegan or keto, or go straight to the chef’s picks.</p>
+        </li>
+        <li>
+          <span class="n">3</span>
+          <h3>Heat and eat</h3>
+          <p>Everything arrives cooked and chilled. A few minutes in the microwave or a pan, and that’s dinner.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="kitchen">
+    <div class="wrap kitchen-in">
+      <div class="kitchen-intro">
+        <h2>A few things we’re stubborn about.</h2>
+        <figure class="tray">
+          <div class="label">
+            <div class="label-top"><span>Forkful</span><span>Keep refrigerated</span></div>
+            <p class="label-name">Honey-harissa chicken bowl</p>
+            <dl class="label-nums">
+              <div><dt>Calories</dt><dd>540</dd></div>
+              <div><dt>Protein</dt><dd>42 g</dd></div>
+              <div><dt>Fat</dt><dd>18 g</dd></div>
+            </dl>
+            <dl class="label-how">
+              <div><dt>Heat</dt><dd>Microwave 3 minutes, or warm through in a pan.</dd></div>
+              <div><dt>Keep</dt><dd>In the fridge. Eat within 5 days.</dd></div>
+            </dl>
+          </div>
+          <figcaption>The label on every tray.</figcaption>
+        </figure>
+      </div>
+      <ul class="rules">
+        <li>
+          <h3>Nothing gets frozen</h3>
+          <p>Ingredients come in from local growers every week and are cooked within 24 hours. Then your meals are chilled, boxed and sent.</p>
+        </li>
+        <li>
+          <h3>Chefs do the cooking</h3>
+          <p>Trained chefs develop every recipe and cook every dish. There is no factory line.</p>
+        </li>
+        <li>
+          <h3>The numbers are on the label</h3>
+          <p>Every meal carries its nutrition facts, and registered dietitians design the plates so they’re balanced before they reach you.</p>
+        </li>
+        <li>
+          <h3>The box gets recycled</h3>
+          <p>The insulated box is fully recyclable and the trays go out with your curbside pickup.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <div class="pricing-head">
+        <h2>The more you order, the less each meal costs.</h2>
+        <p>Delivery is free on every plan, and you can skip a week whenever you need to.</p>
+      </div>
+      <div class="plans">
+        <article class="plan">
+          <p class="kicker plan-name">Starter</p>
+          <h3>6 meals a week</h3>
+          <p class="price"><b>$11.99</b>a meal</p>
+          <p class="sum">$71.94 a week. First box $43.16.</p>
+          <ul>
+            <li>The full weekly menu</li>
+            <li>Free delivery</li>
+            <li>Pause or skip anytime</li>
+          </ul>
+          <a class="btn btn-line" href="#start">Choose Starter</a>
+        </article>
+        <article class="plan pick">
+          <p class="kicker plan-name">Balanced <span>Most popular</span></p>
+          <h3>10 meals a week</h3>
+          <p class="price"><b>$9.99</b>a meal</p>
+          <p class="sum">$99.90 a week. First box $59.94.</p>
+          <ul>
+            <li>Everything in Starter</li>
+            <li>Priority menu access</li>
+            <li>Swap meals up to 48 hours ahead</li>
+            <li>Macro plans built by dietitians</li>
+          </ul>
+          <a class="btn" href="#start">Choose Balanced</a>
+        </article>
+        <article class="plan">
+          <p class="kicker plan-name">Family</p>
+          <h3>16 meals a week</h3>
+          <p class="price"><b>$8.49</b>a meal</p>
+          <p class="sum">$135.84 a week. First box $81.50.</p>
+          <ul>
+            <li>Everything in Balanced</li>
+            <li>Our lowest price per meal</li>
+            <li>Kid-friendly menu add-ons</li>
+          </ul>
+          <a class="btn btn-line" href="#start">Choose Family</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="said">
+    <div class="wrap said-in">
+      <blockquote>
+        <p>“Forkful gave me back about five hours a week and I’m eating better than I ever did cooking for myself.”</p>
+        <footer><b>Maya R.</b> <span>Member since 2024</span></footer>
+      </blockquote>
+      <p class="press">Also written up in <b>Bon Appétit</b>, <b>The Kitchn</b>, <b>Forbes</b>, <b>Well+Good</b> and <b>Eater</b>.</p>
+    </div>
+  </section>
+
+  <section class="faq" id="faq">
+    <div class="wrap faq-in">
+      <div class="faq-intro">
+        <h2>Questions</h2>
+        <p>Not covered here? <a class="link" href="#">Ask us directly.</a></p>
+      </div>
+      <div class="faq-list">
+        <details name="faq" open>
+          <summary>How do the meals arrive?</summary>
+          <p>Fully cooked and chilled, packed with ice packs in an insulated box you can recycle. Nothing is ever frozen. In your fridge they stay fresh for up to five days.</p>
+        </details>
+        <details name="faq">
+          <summary>How do I heat them up?</summary>
+          <p>About three minutes in the microwave, or in a pan on the stove if you’d rather. The instructions are printed on each label.</p>
+        </details>
+        <details name="faq">
+          <summary>Can I skip a week or cancel?</summary>
+          <p>Yes, and there’s no fee for any of it. Skip, pause or cancel from your account any time before your weekly cutoff.</p>
+        </details>
+        <details name="faq">
+          <summary>Do you cover dietary restrictions?</summary>
+          <p>You can filter the menu by vegan, vegetarian, keto, high-protein, gluten-free and dairy-free. Every dish lists its allergens in full.</p>
+        </details>
+        <details name="faq">
+          <summary>Where do you deliver?</summary>
+          <p>Most of the continental U.S. Enter your zip code at checkout and we’ll confirm we can reach you.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="offer" id="start">
+    <div class="wrap offer-in">
+      <h2><b>40%</b>off your first box.</h2>
+      <div class="offer-side">
+        <p>Leave your email and we’ll send the code. More than 40,000 members already get a box every week.</p>
+        <form class="signup" id="signup">
+          <label class="kicker" for="email">Email address</label>
+          <div class="signup-row">
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+            <button class="btn" type="submit">Send my code</button>
+          </div>
+        </form>
+        <p class="note" id="signup-note" role="status">No commitment. Skip or cancel anytime.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-in">
+      <div class="foot-brand">
+        <a class="wordmark" href="#top">Forkful</a>
+        <p>Dinner, cooked by chefs and delivered chilled. Never frozen.</p>
+      </div>
+      <div class="foot-col">
+        <h3>Order</h3>
+        <ul>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#">Gift cards</a></li>
+          <li><a href="#">Refer a friend</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h3>Help</h3>
+        <ul>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Delivery areas</a></li>
+          <li><a href="#">Nutrition</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h3>Company</h3>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <p>© 2026 Forkful, Inc.</p>
+      <ul>
+        <li><a href="#">Privacy</a></li>
+        <li><a href="#">Terms</a></li>
+        <li><a href="#">Cookies</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Header hairline once the page has scrolled
+  const header = document.querySelector('.top');
+  const onScroll = () => header.classList.toggle('is-stuck', window.scrollY > 8);
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Small-screen navigation
+  const nav = document.getElementById('nav');
+  const toggle = document.querySelector('.nav-toggle');
+  const setNav = (open) => {
+    nav.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', open);
+    toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+  };
+  toggle.addEventListener('click', () => setNav(toggle.getAttribute('aria-expanded') !== 'true'));
+  nav.addEventListener('click', (e) => { if (e.target.closest('a')) setNav(false); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') setNav(false); });
+
+  // Date the menu: this week's Monday, or next Monday once the weekend starts
+  const week = document.getElementById('menu-week');
+  const d = new Date();
+  const day = d.getDay();
+  d.setDate(d.getDate() + (day === 0 ? 1 : day === 6 ? 2 : 1 - day));
+  week.textContent = 'Week of ' + d.toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
+  week.dateTime = [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-');
+
+  // Signup. Not wired to anything yet: point this at your email provider.
+  const form = document.getElementById('signup');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const email = form.email.value.trim();
+    document.getElementById('signup-note').textContent = 'Thanks. Your 40% code is on its way to ' + email + '.';
+    form.reset();
+  });
+</script>
+
+</body>
+</html>

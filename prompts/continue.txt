@@ -1,0 +1,1 @@
+You were interrupted: the internet connection dropped and this Mac restarted. Any background processes you had are gone, and files in temporary folders may be gone too. Your project folder is intact. Continue from where you left off and finish the task.

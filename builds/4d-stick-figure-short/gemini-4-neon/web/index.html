@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+  <title>The 2-Minute Rule — Stick-Figure Whiteboard Short</title>
+  <link rel="icon" href="data:," />
+  <style>
+    @font-face {
+      font-family: 'Permanent Marker';
+      src: url('../assets/PermanentMarker-Regular.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: 'Kalam';
+      src: url('../assets/Kalam-Bold.ttf') format('truetype');
+      font-weight: 700;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: 'Patrick Hand';
+      src: url('../assets/PatrickHand-Regular.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: block;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #FAF7F0;
+    }
+    canvas {
+      display: block;
+      width: 1080px;
+      height: 1920px;
+    }
+    /* Hidden font preloader so browser loads all 3 faces before frame 0 */
+    .font-preload {
+      position: absolute;
+      left: -9999px;
+      top: -9999px;
+      visibility: hidden;
+    }
+  </style>
+</head>
+<body>
+  <div class="font-preload">
+    <span style="font-family: 'Permanent Marker', cursive;">2-MINUTE RULE</span>
+    <span style="font-family: 'Kalam', cursive; font-weight: 700;">Start for two minutes</span>
+    <span style="font-family: 'Patrick Hand', cursive;">Procrastination</span>
+  </div>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

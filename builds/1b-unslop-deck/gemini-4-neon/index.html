@@ -1,0 +1,1801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pawpal — Seed Deck 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F5F1E8;
+    --paper-linen: #EDE7DA;
+    --paper-bright: #FAF7F1;
+    --forest: #152B22;
+    --forest-elev: #1C372C;
+    --ink: #181715;
+    --ink-2: #4B463F;
+    --ink-muted: #767066;
+    --cream: #F4F0E6;
+    --cream-2: #CBC6BA;
+    --cream-muted: #8FA096;
+    --accent: #C3562D;
+    --accent-light: #E48C67;
+    --sage: #275341;
+    --live: #2D8A56;
+
+    --rule: rgba(24, 23, 21, 0.13);
+    --rule-strong: rgba(24, 23, 21, 0.26);
+    --rule-dark: rgba(244, 240, 230, 0.16);
+    --rule-dark-strong: rgba(244, 240, 230, 0.3);
+
+    --font-serif: 'Newsreader', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+    --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    --pad-x: clamp(28px, 6vw, 88px);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    height: 100%;
+    background: var(--forest);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow: hidden;
+  }
+
+  /* Subtle top progress hairline */
+  .progress-track {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    z-index: 40;
+    background: rgba(128, 128, 128, 0.14);
+  }
+  .progress-bar {
+    height: 100%;
+    width: 16.666%;
+    background: var(--accent);
+    transition: width 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Deck container */
+  .deck {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    background: var(--paper);
+    color: var(--ink);
+    padding: 0 var(--pad-x);
+    overflow-y: auto;
+  }
+
+  .slide.active {
+    display: flex;
+  }
+  .deck.animated .slide.active {
+    animation: settle 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @keyframes settle {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .slide.active { animation: none; }
+    .progress-bar { transition: none; }
+  }
+
+  .slide.dark {
+    background: var(--forest);
+    color: var(--cream);
+  }
+
+  .slide.linen {
+    background: var(--paper-linen);
+  }
+
+  /* Subtle cardstock grain on dark slides */
+  .slide.dark::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Top folio bar inside each slide */
+  .folio {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 0 16px;
+    border-bottom: 1px solid var(--rule);
+    flex-shrink: 0;
+  }
+  .slide.dark .folio {
+    border-bottom-color: var(--rule-dark);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: inherit;
+    text-decoration: none;
+  }
+  .brand-mark {
+    width: 24px;
+    height: 24px;
+    display: block;
+    flex-shrink: 0;
+  }
+  .brand-name {
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+
+  .folio-meta {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  .slide.dark .folio-meta {
+    color: var(--cream-muted);
+  }
+
+  /* Main slide stage (leaves space for bottom nav) */
+  .stage {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(20px, 3.2vh, 40px) 0 74px;
+    min-height: 0;
+  }
+
+  /* Editorial typography */
+  .kicker {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 14px;
+    display: block;
+  }
+  .slide.dark .kicker {
+    color: var(--accent-light);
+  }
+
+  h1, h2 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: -0.024em;
+    font-optical-sizing: auto;
+  }
+  h1 {
+    font-size: clamp(2.5rem, 4.9vw, 4.35rem);
+    line-height: 1.03;
+  }
+  h2 {
+    font-size: clamp(2rem, 3.5vw, 3.1rem);
+    line-height: 1.08;
+  }
+  h1 em, h2 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .slide.dark h1 em, .slide.dark h2 em {
+    color: var(--accent-light);
+  }
+
+  .lead {
+    font-size: clamp(1rem, 1.35vw, 1.2rem);
+    line-height: 1.55;
+    color: var(--ink-2);
+    max-width: 46ch;
+  }
+  .slide.dark .lead {
+    color: var(--cream-2);
+  }
+
+  /* ========================================
+     SLIDE 1 — COVER
+     ======================================== */
+  .cover-grid {
+    display: grid;
+    grid-template-columns: 1.22fr 0.92fr;
+    gap: clamp(28px, 4.5vw, 72px);
+    align-items: center;
+  }
+
+  .cover-copy .lead {
+    margin-top: 22px;
+  }
+
+  .cover-specs {
+    margin-top: clamp(28px, 4.5vh, 46px);
+    padding-top: 18px;
+    border-top: 1px solid var(--rule-dark);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 26px;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--cream-muted);
+  }
+  .cover-specs span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .cover-specs span::before {
+    content: "";
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--accent-light);
+  }
+
+  /* Live dispatch artifact card on Cover */
+  .dispatch-card {
+    background: var(--paper-bright);
+    color: var(--ink);
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid rgba(244, 240, 230, 0.14);
+    box-shadow: 0 24px 60px rgba(8, 18, 14, 0.42);
+  }
+
+  .dispatch-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 18px;
+    border-bottom: 1px solid var(--rule);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+  .live-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--sage);
+    font-weight: 500;
+  }
+  .live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--live);
+    box-shadow: 0 0 0 3px rgba(45, 138, 86, 0.18);
+  }
+
+  .dispatch-map {
+    position: relative;
+    background: #EBE5D7;
+    border-bottom: 1px solid var(--rule);
+    height: 178px;
+    overflow: hidden;
+  }
+  .dispatch-map svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .dispatch-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-bottom: 1px solid var(--rule);
+  }
+  .dispatch-metric {
+    padding: 12px 16px;
+    border-right: 1px solid var(--rule);
+  }
+  .dispatch-metric:last-child { border-right: none; }
+  .dispatch-metric .v {
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .dispatch-metric .k {
+    font-size: 0.7rem;
+    color: var(--ink-muted);
+    margin-top: 2px;
+  }
+
+  .dispatch-note {
+    padding: 15px 18px 17px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--forest);
+    color: var(--cream);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 500;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .dispatch-note .who {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--ink);
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .dispatch-note .who span {
+    font-weight: 400;
+    font-size: 0.75rem;
+    color: var(--ink-muted);
+  }
+  .dispatch-note blockquote {
+    margin-top: 5px;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 0.95rem;
+    line-height: 1.42;
+    color: var(--ink-2);
+  }
+
+  /* ========================================
+     SLIDE 2 — PROBLEM
+     ======================================== */
+  .problem-head {
+    margin-bottom: clamp(24px, 4.2vh, 44px);
+  }
+  .problem-head h2 {
+    max-width: 24ch;
+  }
+
+  .problem-grid {
+    display: grid;
+    grid-template-columns: 0.88fr 1.25fr;
+    gap: clamp(28px, 5vw, 76px);
+    align-items: start;
+  }
+
+  .problem-stat-block {
+    border-top: 2px solid var(--ink);
+    padding-top: 20px;
+  }
+  .big-num {
+    font-family: var(--font-serif);
+    font-size: clamp(4.2rem, 7.5vw, 6.4rem);
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+    color: var(--accent);
+    font-weight: 400;
+  }
+  .problem-stat-caption {
+    margin-top: 14px;
+    font-size: clamp(1rem, 1.25vw, 1.12rem);
+    line-height: 1.48;
+    color: var(--ink);
+    max-width: 30ch;
+  }
+  .problem-aside {
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px solid var(--rule);
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: var(--ink-muted);
+    max-width: 36ch;
+  }
+
+  .problem-rows {
+    border-top: 1px solid var(--rule-strong);
+  }
+  .problem-row {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 16px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: baseline;
+  }
+  .row-num {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--accent);
+    font-weight: 500;
+  }
+  .problem-row h3 {
+    font-family: var(--font-sans);
+    font-size: 1.08rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .problem-row p {
+    font-size: 0.96rem;
+    line-height: 1.52;
+    color: var(--ink-2);
+    max-width: 48ch;
+  }
+
+  /* ========================================
+     SLIDE 3 — SOLUTION / PRODUCT
+     ======================================== */
+  .product-grid {
+    display: grid;
+    grid-template-columns: 1.22fr 0.92fr;
+    gap: clamp(28px, 4.5vw, 64px);
+    align-items: center;
+  }
+
+  .product-pillars {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px 28px;
+    margin-top: clamp(22px, 3.6vh, 36px);
+  }
+  .pillar {
+    border-top: 1px solid var(--rule-strong);
+    padding-top: 14px;
+  }
+  .pillar-icon {
+    width: 20px;
+    height: 20px;
+    color: var(--sage);
+    margin-bottom: 10px;
+    display: block;
+  }
+  .pillar h3 {
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 5px;
+    letter-spacing: -0.01em;
+  }
+  .pillar p {
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+
+  /* Recessed booking preview frame */
+  .preview-frame {
+    background: var(--paper-linen);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: 20px;
+  }
+  .booking-sheet {
+    background: var(--paper-bright);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 20px;
+    box-shadow: 0 12px 32px rgba(24, 23, 21, 0.06);
+  }
+  .sheet-kicker {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--sage);
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .sitter-head {
+    display: flex;
+    gap: 13px;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .sitter-head .avatar {
+    width: 42px;
+    height: 42px;
+    font-size: 0.82rem;
+    background: var(--sage);
+  }
+  .sitter-name {
+    font-size: 1.02rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .sitter-sub {
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+    margin-top: 2px;
+  }
+  .trust-tags {
+    display: flex;
+    gap: 6px;
+    margin-top: 7px;
+    flex-wrap: wrap;
+  }
+  .trust-tag {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.03em;
+    padding: 3px 7px;
+    background: rgba(39, 83, 65, 0.09);
+    color: var(--sage);
+    border-radius: 3px;
+  }
+
+  .receipt {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--rule);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 0.84rem;
+  }
+  .receipt-row {
+    display: flex;
+    justify-content: space-between;
+    color: var(--ink-2);
+  }
+  .receipt-row .amt {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--ink);
+  }
+  .receipt-row .inc {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--sage);
+  }
+  .receipt-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-top: 12px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--ink);
+  }
+  .receipt-total .amt {
+    font-family: var(--font-mono);
+    font-size: 1.12rem;
+  }
+  .sheet-cta {
+    margin-top: 14px;
+    background: var(--forest);
+    color: var(--cream);
+    text-align: center;
+    padding: 11px 14px;
+    border-radius: 4px;
+    font-size: 0.86rem;
+    font-weight: 500;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .sheet-cta span:last-child {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--cream-2);
+  }
+
+  /* ========================================
+     SLIDE 4 — HOW IT WORKS & TRACTION
+     ======================================== */
+  .steps-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    margin-top: clamp(18px, 2.8vh, 28px);
+    padding-top: 18px;
+    border-top: 1px solid var(--rule-strong);
+  }
+  .step-col .step-tag {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+  }
+  .step-col h3 {
+    font-size: 1.04rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: var(--ink);
+  }
+  .step-col p {
+    font-size: 0.9rem;
+    line-height: 1.48;
+    color: var(--ink-2);
+  }
+
+  .traction-panel {
+    margin-top: clamp(22px, 3.6vh, 36px);
+    background: var(--paper-bright);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    display: grid;
+    grid-template-columns: 1.05fr 1.15fr;
+    overflow: hidden;
+  }
+
+  .chart-box {
+    padding: 20px 24px 18px;
+    border-right: 1px solid var(--rule);
+  }
+  .chart-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 12px;
+  }
+  .chart-head .t {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+  .chart-head .s {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--sage);
+    font-weight: 500;
+  }
+  .chart-svg {
+    width: 100%;
+    height: 124px;
+    display: block;
+  }
+
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: stretch;
+  }
+  .kpi {
+    padding: 22px 20px;
+    border-right: 1px solid var(--rule);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .kpi:last-child { border-right: none; }
+  .kpi-val {
+    font-family: var(--font-serif);
+    font-size: clamp(2.1rem, 3.4vw, 3rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--forest);
+  }
+  .kpi-val .unit {
+    color: var(--accent);
+    font-size: 0.78em;
+  }
+  .kpi-label {
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-top: 14px;
+  }
+  .kpi-sub {
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    margin-top: 3px;
+    line-height: 1.38;
+  }
+
+  /* ========================================
+     SLIDE 5 — BUSINESS MODEL & MARKET
+     ======================================== */
+  .biz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 32px;
+    margin-bottom: clamp(22px, 3.8vh, 38px);
+    flex-wrap: wrap;
+  }
+  .biz-header h2 { max-width: 20ch; }
+  .biz-header .lead { max-width: 38ch; font-size: 0.98rem; }
+
+  .biz-grid {
+    display: grid;
+    grid-template-columns: 0.86fr 1.4fr;
+    gap: 24px;
+    align-items: stretch;
+  }
+
+  .market-card {
+    background: var(--paper-linen);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 22px 22px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .market-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.69rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+  .market-nums {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin: 10px 0 18px;
+  }
+  .market-nums strong {
+    font-family: var(--font-serif);
+    font-size: 2.6rem;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+  .market-nums span {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--sage);
+    font-weight: 500;
+  }
+
+  .split-bar {
+    height: 36px;
+    display: flex;
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid var(--rule-strong);
+  }
+  .split-offline {
+    width: 80%;
+    background: repeating-linear-gradient(
+      -45deg,
+      #DDD5C4,
+      #DDD5C4 6px,
+      #E6DFD0 6px,
+      #E6DFD0 12px
+    );
+    display: flex;
+    align-items: center;
+    padding-left: 12px;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .split-online {
+    width: 20%;
+    background: var(--forest);
+    color: var(--cream);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+  }
+  .split-legend {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+    font-size: 0.76rem;
+    color: var(--ink-muted);
+  }
+  .market-foot {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--rule);
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+
+  .rev-cols {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .rev-col {
+    background: var(--paper-bright);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 22px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+  .rev-col.featured {
+    background: var(--forest);
+    color: var(--cream);
+    border-color: var(--forest);
+  }
+  .rev-tag {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 24px;
+  }
+  .rev-col.featured .rev-tag {
+    color: var(--accent-light);
+  }
+  .rev-val {
+    font-family: var(--font-serif);
+    font-size: clamp(2.1rem, 3.2vw, 2.8rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin: 0 0 8px;
+    color: var(--ink);
+  }
+  .rev-col.featured .rev-val { color: var(--cream); }
+  .rev-title {
+    font-size: 0.94rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .rev-desc {
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+  .rev-col.featured .rev-desc { color: var(--cream-2); }
+
+  /* ========================================
+     SLIDE 6 — THE ASK
+     ======================================== */
+  .ask-grid {
+    display: grid;
+    grid-template-columns: 1.18fr 0.88fr;
+    gap: clamp(32px, 5vw, 76px);
+    align-items: center;
+  }
+
+  .ask-copy .lead {
+    margin-top: 20px;
+  }
+
+  .ask-actions {
+    margin-top: clamp(26px, 4vh, 40px);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 22px;
+    border-radius: 4px;
+    font-family: var(--font-mono);
+    font-size: 0.84rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
+  }
+  .btn-primary {
+    background: var(--cream);
+    color: var(--forest);
+  }
+  .btn-primary:hover {
+    background: #FFFFFF;
+  }
+  .btn-outline {
+    border: 1px solid var(--rule-dark-strong);
+    color: var(--cream);
+  }
+  .btn-outline:hover {
+    border-color: var(--cream);
+    background: rgba(244, 240, 230, 0.06);
+  }
+
+  .funds-card {
+    background: rgba(244, 240, 230, 0.045);
+    border: 1px solid var(--rule-dark);
+    border-radius: 6px;
+    padding: 24px 26px;
+  }
+  .funds-head {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--cream-muted);
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--rule-dark);
+    margin-bottom: 18px;
+  }
+  .fund-item {
+    margin-bottom: 18px;
+  }
+  .fund-item:last-of-type { margin-bottom: 0; }
+  .fund-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 6px;
+  }
+  .fund-name {
+    font-size: 0.94rem;
+    font-weight: 500;
+    color: var(--cream);
+  }
+  .fund-pct {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--accent-light);
+  }
+  .fund-bar {
+    height: 4px;
+    background: rgba(244, 240, 230, 0.12);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 6px;
+  }
+  .fund-fill {
+    height: 100%;
+    background: var(--accent-light);
+    border-radius: 2px;
+  }
+  .fund-desc {
+    font-size: 0.8rem;
+    color: var(--cream-muted);
+    line-height: 1.42;
+  }
+  .funds-foot {
+    margin-top: 20px;
+    padding-top: 14px;
+    border-top: 1px solid var(--rule-dark);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--cream-2);
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  /* ========================================
+     BOTTOM EDITORIAL CHROME
+     ======================================== */
+  .chrome {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 54px;
+    padding: 0 var(--pad-x);
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--paper);
+  }
+  .deck.animated ~ .chrome {
+    transition: background 220ms ease, color 220ms ease;
+  }
+  .chrome::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: var(--pad-x);
+    right: var(--pad-x);
+    height: 1px;
+    background: var(--rule);
+  }
+  .chrome.is-linen {
+    background: var(--paper-linen);
+  }
+  .chrome.is-dark {
+    background: var(--forest);
+  }
+  .chrome.is-dark::before {
+    background: var(--rule-dark);
+  }
+
+  .toc {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .toc::-webkit-scrollbar { display: none; }
+
+  .toc button {
+    all: unset;
+    cursor: pointer;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 6px 9px;
+    border-radius: 3px;
+    color: var(--ink-muted);
+    white-space: nowrap;
+    transition: color 160ms ease, background 160ms ease;
+  }
+  .toc button:hover {
+    color: var(--ink);
+    background: rgba(24, 23, 21, 0.06);
+  }
+  .toc button.on {
+    color: var(--ink);
+    font-weight: 500;
+    background: rgba(24, 23, 21, 0.09);
+  }
+
+  .chrome.is-dark .toc button {
+    color: var(--cream-muted);
+  }
+  .chrome.is-dark .toc button:hover {
+    color: var(--cream);
+    background: rgba(244, 240, 230, 0.08);
+  }
+  .chrome.is-dark .toc button.on {
+    color: var(--cream);
+    background: rgba(244, 240, 230, 0.14);
+  }
+
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .slide-counter {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+    margin-right: 4px;
+  }
+  .chrome.is-dark .slide-counter {
+    color: var(--cream-muted);
+  }
+
+  .ctrl-btn {
+    all: unset;
+    cursor: pointer;
+    width: 30px;
+    height: 30px;
+    border-radius: 3px;
+    border: 1px solid var(--rule-strong);
+    display: grid;
+    place-items: center;
+    color: var(--ink);
+    font-size: 0.9rem;
+    transition: background 150ms ease, opacity 150ms ease;
+  }
+  .ctrl-btn:hover:not(:disabled) {
+    background: rgba(24, 23, 21, 0.07);
+  }
+  .ctrl-btn:disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
+  .chrome.is-dark .ctrl-btn {
+    border-color: var(--rule-dark-strong);
+    color: var(--cream);
+  }
+  .chrome.is-dark .ctrl-btn:hover:not(:disabled) {
+    background: rgba(244, 240, 230, 0.1);
+  }
+
+  /* Responsive adjustments */
+  @media (max-width: 960px) {
+    .cover-grid,
+    .problem-grid,
+    .product-grid,
+    .traction-panel,
+    .biz-grid,
+    .ask-grid {
+      grid-template-columns: 1fr;
+    }
+    .chart-box {
+      border-right: none;
+      border-bottom: 1px solid var(--rule);
+    }
+    .steps-strip,
+    .rev-cols {
+      grid-template-columns: 1fr;
+    }
+    .stage {
+      justify-content: flex-start;
+      padding-top: 24px;
+    }
+    .toc { display: none; }
+  }
+
+  /* Print / PDF export: one crisp landscape slide per page */
+  @media print {
+    @page { size: landscape; margin: 0; }
+    html, body { height: auto; overflow: visible; background: #fff; }
+    .progress-track, .chrome { display: none !important; }
+    .deck { height: auto; width: 100%; }
+    .slide {
+      position: relative;
+      display: flex !important;
+      page-break-after: always;
+      break-after: page;
+      min-height: 100vh;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-track" aria-hidden="true">
+  <div class="progress-bar" id="progress"></div>
+</div>
+
+<!-- Reusable minimal Pawpal brand mark -->
+<svg style="display:none" aria-hidden="true">
+  <symbol id="pawpal-mark" viewBox="0 0 28 28">
+    <ellipse cx="6.6" cy="13.2" rx="2.2" ry="2.9" transform="rotate(-18 6.6 13.2)" fill="currentColor"/>
+    <ellipse cx="11.3" cy="8.8" rx="2.3" ry="3.1" transform="rotate(-6 11.3 8.8)" fill="currentColor"/>
+    <ellipse cx="16.7" cy="8.8" rx="2.3" ry="3.1" transform="rotate(6 16.7 8.8)" fill="currentColor"/>
+    <ellipse cx="21.4" cy="13.2" rx="2.2" ry="2.9" transform="rotate(18 21.4 13.2)" fill="currentColor"/>
+    <path d="M14 14.1c-3.3 0-5.8 2.8-5.2 5.9.4 2.1 2.5 2.7 5.2 1.9 2.7.8 4.8.2 5.2-1.9.6-3.1-1.9-5.9-5.2-5.9Z" fill="currentColor"/>
+  </symbol>
+</svg>
+
+<main class="deck" id="deck">
+
+  <!-- ==================== 01 COVER ==================== -->
+  <section class="slide dark active" data-theme="dark" data-title="Cover">
+    <header class="folio">
+      <div class="brand">
+        <svg class="brand-mark" style="color:var(--accent-light)"><use href="#pawpal-mark"/></svg>
+        <span class="brand-name">Pawpal</span>
+      </div>
+      <div class="folio-meta">
+        <span>Seed Memorandum</span>
+        <span>2026</span>
+      </div>
+    </header>
+
+    <div class="stage">
+      <div class="cover-grid">
+        <div class="cover-copy">
+          <span class="kicker">Neighborhood Pet Care · Seed Round</span>
+          <h1>Pet care down the block, without the <em>leap of faith.</em></h1>
+          <p class="lead">Pawpal connects dog and cat owners with thoroughly vetted, insured sitters who live minutes away — booked in under 60 seconds.</p>
+          <div class="cover-specs">
+            <span>Sitting</span>
+            <span>Daily walks</span>
+            <span>Overnight boarding</span>
+            <span>Live GPS check-ins</span>
+          </div>
+        </div>
+
+        <aside class="dispatch-card" aria-label="Sample live walk dispatch">
+          <div class="dispatch-top">
+            <span class="live-badge"><span class="live-dot"></span>Walk in progress</span>
+            <span>10:14 AM · Biscuit</span>
+          </div>
+          <div class="dispatch-map">
+            <svg viewBox="0 0 400 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <!-- Park patch -->
+              <path d="M210 18 L345 18 L355 110 L225 118 Z" fill="#D5DEC8"/>
+              <!-- Subtle street grid -->
+              <g stroke="#FAF7F1" stroke-width="6" fill="none">
+                <path d="M0 44 L400 38"/>
+                <path d="M0 124 L400 132"/>
+                <path d="M84 0 L76 180"/>
+                <path d="M206 0 L214 180"/>
+                <path d="M336 0 L346 180"/>
+              </g>
+              <g stroke="#DDD6C5" stroke-width="1" fill="none">
+                <path d="M0 44 L400 38"/>
+                <path d="M0 124 L400 132"/>
+                <path d="M84 0 L76 180"/>
+                <path d="M206 0 L214 180"/>
+              </g>
+              <!-- Street labels -->
+              <text x="16" y="34" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#7D776C" letter-spacing="1">MAPLE ST</text>
+              <text x="278" y="34" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#4C6755" letter-spacing="1">CEDAR PARK</text>
+              <!-- Walk route -->
+              <path d="M78 126 L82 43 L208 41 L252 40 C276 40 288 64 268 79 C248 94 282 114 304 94"
+                    fill="none" stroke="#C3562D" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Home start -->
+              <circle cx="78" cy="126" r="5" fill="#152B22" stroke="#FAF7F1" stroke-width="2"/>
+              <!-- Current position -->
+              <circle cx="304" cy="94" r="11" fill="#C3562D" opacity="0.2"/>
+              <circle cx="304" cy="94" r="5.5" fill="#C3562D" stroke="#FAF7F1" stroke-width="2"/>
+            </svg>
+          </div>
+          <div class="dispatch-metrics">
+            <div class="dispatch-metric">
+              <div class="v">1.4 mi</div>
+              <div class="k">Distance</div>
+            </div>
+            <div class="dispatch-metric">
+              <div class="v">32 min</div>
+              <div class="k">Elapsed</div>
+            </div>
+            <div class="dispatch-metric">
+              <div class="v">0.3 mi</div>
+              <div class="k">From home</div>
+            </div>
+          </div>
+          <div class="dispatch-note">
+            <div class="avatar">HK</div>
+            <div>
+              <div class="who">Hannah K. <span>4 blocks away · 118 stays</span></div>
+              <blockquote>“Biscuit did great by the fountain. Water bowl refilled and back gate latched.”</blockquote>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 02 PROBLEM ==================== -->
+  <section class="slide" data-theme="light" data-title="Problem">
+    <header class="folio">
+      <div class="brand">
+        <svg class="brand-mark" style="color:var(--forest)"><use href="#pawpal-mark"/></svg>
+        <span class="brand-name">Pawpal</span>
+      </div>
+      <div class="folio-meta">
+        <span>01 / The Problem</span>
+        <span>02 — 06</span>
+      </div>
+    </header>
+
+    <div class="stage">
+      <div class="problem-head">
+        <span class="kicker">Why pet care still feels broken</span>
+        <h2>Handing over your keys shouldn’t feel like a <em>gamble.</em></h2>
+      </div>
+
+      <div class="problem-grid">
+        <div class="problem-stat-block">
+          <div class="big-num">70%</div>
+          <p class="problem-stat-caption">of pet owners have cancelled or skipped a trip because they couldn’t find care they trusted.</p>
+          <p class="problem-aside">First-generation directories solved discovery, not reliability. When it actually matters, most owners still fall back to frantic neighborhood group texts.</p>
+        </div>
+
+        <div class="problem-rows">
+          <div class="problem-row">
+            <div class="row-num">01</div>
+            <div>
+              <h3>Shallow vetting</h3>
+              <p>Anyone can upload a friendly profile. Generic checks and inflated five-star scores don’t tell you who is genuinely dependable with a spare key and an anxious dog.</p>
+            </div>
+          </div>
+          <div class="problem-row">
+            <div class="row-num">02</div>
+            <div>
+              <h3>Last-minute breakdowns</h3>
+              <p>Flights slip and work runs late. Cold-calling kennels or texting a friend-of-a-friend at 9 p.m. rarely ends well.</p>
+            </div>
+          </div>
+          <div class="problem-row">
+            <div class="row-num">03</div>
+            <div>
+              <h3>Pricing that drifts</h3>
+              <p>Kennels stack holiday and medication fees; independent sitters text informal quotes that shift once the trip starts.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 03 PRODUCT ==================== -->
+  <section class="slide" data-theme="light" data-title="Product">
+    <header class="folio">
+      <div class="brand">
+        <svg class="brand-mark" style="color:var(--forest)"><use href="#pawpal-mark"/></svg>
+        <span class="brand-name">Pawpal</span>
+      </div>
+      <div class="folio-meta">
+        <span>02 / The Product</span>
+        <span>03 — 06</span>
+      </div>
+    </header>
+
+    <div class="stage">
+      <div class="product-grid">
+        <div>
+          <span class="kicker">One app for sitting, walking &amp; boarding</span>
+          <h2>Built like a neighbor’s referral. Run with <em>real accountability.</em></h2>
+
+          <div class="product-pillars">
+            <div class="pillar">
+              <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6l7-3z"/>
+                <path d="M9.5 12.2l1.8 1.8 3.6-3.8"/>
+              </svg>
+              <h3>Vetted &amp; $1M insured</h3>
+              <p>ID, background, and reference checks — backed by $1M veterinary and home protection on every booking.</p>
+            </div>
+
+            <div class="pillar">
+              <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 7v5l3.5 2"/>
+              </svg>
+              <h3>Booked in under 60s</h3>
+              <p>Live neighborhood calendars. Match, pay, and confirm on the spot — including same-day requests.</p>
+            </div>
+
+            <div class="pillar">
+              <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/>
+                <circle cx="12" cy="11" r="2.2"/>
+              </svg>
+              <h3>Proof, not radio silence</h3>
+              <p>Live GPS walk routes, lock-up timestamps, and candid photo notes throughout the stay.</p>
+            </div>
+
+            <div class="pillar">
+              <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="5" width="18" height="14" rx="2"/>
+                <path d="M3 10h18"/>
+                <path d="M7 15h4"/>
+              </svg>
+              <h3>One flat price up front</h3>
+              <p>Full total shown before you confirm. Zero surprise holiday surcharges, cashless in-app.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="preview-frame" aria-label="Sample transparent booking checkout">
+          <div class="booking-sheet">
+            <div class="sheet-kicker">
+              <span>Instant match · 6 min away</span>
+              <span>Fri–Sun</span>
+            </div>
+
+            <div class="sitter-head">
+              <div class="avatar">ML</div>
+              <div>
+                <div class="sitter-name">Maya Lin</div>
+                <div class="sitter-sub">4.96 ★ · 94 stays · 78% repeat clients</div>
+                <div class="trust-tags">
+                  <span class="trust-tag">ID + Ref Checked</span>
+                  <span class="trust-tag">Pet First Aid</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="receipt">
+              <div class="receipt-row">
+                <span>Overnight sitting (2 nights × $55)</span>
+                <span class="amt">$110.00</span>
+              </div>
+              <div class="receipt-row">
+                <span>Pawpal $1M Care Guarantee</span>
+                <span class="inc">Included</span>
+              </div>
+              <div class="receipt-row">
+                <span>Service fee</span>
+                <span class="amt">$14.00</span>
+              </div>
+            </div>
+
+            <div class="receipt-total">
+              <span>Total</span>
+              <span class="amt">$124.00</span>
+            </div>
+
+            <div class="sheet-cta">
+              <span>Confirm booking</span>
+              <span>47s avg</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 04 TRACTION ==================== -->
+  <section class="slide linen" data-theme="light" data-title="Traction">
+    <header class="folio">
+      <div class="brand">
+        <svg class="brand-mark" style="color:var(--forest)"><use href="#pawpal-mark"/></svg>
+        <span class="brand-name">Pawpal</span>
+      </div>
+      <div class="folio-meta">
+        <span>03 / How It Works &amp; Traction</span>
+        <span>04 — 06</span>
+      </div>
+    </header>
+
+    <div class="stage">
+      <span class="kicker">Simple habit, strong retention</span>
+      <h2>Once owners find their sitter, they <em>come back every month.</em></h2>
+
+      <div class="steps-strip">
+        <div class="step-col">
+          <div class="step-tag">01 · SAVE THE ROUTINE</div>
+          <h3>Tell us about your pet once</h3>
+          <p>Breed, feeding schedule, leash quirks, vet contact, and dates — stored for every future booking.</p>
+        </div>
+        <div class="step-col">
+          <div class="step-tag">02 · PICK A NEIGHBOR</div>
+          <h3>Compare real track records</h3>
+          <p>Filter nearby sitters by repeat-client rate, verified stay count, and flat upfront pricing. Book instantly.</p>
+        </div>
+        <div class="step-col">
+          <div class="step-tag">03 · FOLLOW ALONG</div>
+          <h3>Stay in the loop until home</h3>
+          <p>Live walk routes, arrival timestamps, and photo check-ins — with seamless in-app payout.</p>
+        </div>
+      </div>
+
+      <div class="traction-panel">
+        <div class="chart-box">
+          <div class="chart-head">
+            <span class="t">Quarterly Bookings · 3 Pilot Cities</span>
+            <span class="s">42,000 cumulative</span>
+          </div>
+          <svg class="chart-svg" viewBox="0 0 420 128" aria-label="Quarterly bookings chart totaling 42,000 across 6 quarters">
+            <!-- Horizontal guide lines -->
+            <line x1="0" y1="22" x2="420" y2="22" stroke="#E2DCD0" stroke-width="1" stroke-dasharray="2 3"/>
+            <line x1="0" y1="62" x2="420" y2="62" stroke="#E2DCD0" stroke-width="1" stroke-dasharray="2 3"/>
+            <line x1="0" y1="102" x2="420" y2="102" stroke="#C8C1B4" stroke-width="1"/>
+
+            <!-- Bars: 1.5k + 3.0k + 5.2k + 7.8k + 10.7k + 13.8k = 42.0k -->
+            <g font-family="IBM Plex Mono, monospace" font-size="9.5" text-anchor="middle">
+              <!-- Q1 '25: 1.5k -->
+              <rect x="16" y="92" width="42" height="10" rx="2" fill="#9BB1A5"/>
+              <text x="37" y="86" fill="#767066">1.5k</text>
+              <text x="37" y="119" fill="#767066">Q1 ’25</text>
+
+              <!-- Q2 '25: 3.0k -->
+              <rect x="84" y="82" width="42" height="20" rx="2" fill="#7C9A8B"/>
+              <text x="105" y="76" fill="#767066">3.0k</text>
+              <text x="105" y="119" fill="#767066">Q2 ’25</text>
+
+              <!-- Q3 '25: 5.2k -->
+              <rect x="152" y="68" width="42" height="34" rx="2" fill="#567C6B"/>
+              <text x="173" y="62" fill="#767066">5.2k</text>
+              <text x="173" y="119" fill="#767066">Q3 ’25</text>
+
+              <!-- Q4 '25: 7.8k -->
+              <rect x="220" y="52" width="42" height="50" rx="2" fill="#35614E"/>
+              <text x="241" y="46" fill="#4B463F">7.8k</text>
+              <text x="241" y="119" fill="#767066">Q4 ’25</text>
+
+              <!-- Q1 '26: 10.7k -->
+              <rect x="288" y="34" width="42" height="68" rx="2" fill="#1E4335"/>
+              <text x="309" y="28" fill="#4B463F">10.7k</text>
+              <text x="309" y="119" fill="#767066">Q1 ’26</text>
+
+              <!-- Q2 '26: 13.8k -->
+              <rect x="356" y="16" width="42" height="86" rx="2" fill="#C3562D"/>
+              <text x="377" y="10" fill="#C3562D" font-weight="500">13.8k</text>
+              <text x="377" y="119" fill="#181715" font-weight="500">Q2 ’26</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="kpi-row">
+          <div class="kpi">
+            <div class="kpi-val">42k</div>
+            <div>
+              <div class="kpi-label">Completed bookings</div>
+              <div class="kpi-sub">Across 3 pilot cities</div>
+            </div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-val">4.9<span class="unit">★</span></div>
+            <div>
+              <div class="kpi-label">Average rating</div>
+              <div class="kpi-sub">Verified post-stay scores</div>
+            </div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-val">63<span class="unit">%</span></div>
+            <div>
+              <div class="kpi-label">Monthly repeat</div>
+              <div class="kpi-sub">Organic rebooking rate</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 05 BUSINESS ==================== -->
+  <section class="slide" data-theme="light" data-title="Business">
+    <header class="folio">
+      <div class="brand">
+        <svg class="brand-mark" style="color:var(--forest)"><use href="#pawpal-mark"/></svg>
+        <span class="brand-name">Pawpal</span>
+      </div>
+      <div class="folio-meta">
+        <span>04 / Business Model &amp; Market</span>
+        <span>05 — 06</span>
+      </div>
+    </header>
+
+    <div class="stage">
+      <div class="biz-header">
+        <div>
+          <span class="kicker">The wedge &amp; unit economics</span>
+          <h2>A $34B services market still run on <em>text messages.</em></h2>
+        </div>
+        <p class="lead">Inside the $280B pet economy, care services grow 9% a year — yet four out of five bookings still happen offline.</p>
+      </div>
+
+      <div class="biz-grid">
+        <div class="market-card">
+          <div>
+            <div class="market-kicker">Pet care services · Annual spend</div>
+            <div class="market-nums">
+              <strong>$34B</strong>
+              <span>+9% YoY</span>
+            </div>
+            <div class="split-bar" role="img" aria-label="80 percent offline, 20 percent online">
+              <div class="split-offline">80% Offline · $27.2B</div>
+              <div class="split-online">20%</div>
+            </div>
+            <div class="split-legend">
+              <span>Texts, cash &amp; spreadsheets</span>
+              <span>Online platforms</span>
+            </div>
+          </div>
+          <p class="market-foot">Independent sitters want dependable payouts and insurance; owners want instant reliability. Pawpal brings both sides onto one ledger.</p>
+        </div>
+
+        <div class="rev-cols">
+          <div class="rev-col">
+            <span class="rev-tag">Core marketplace</span>
+            <div>
+              <div class="rev-val">18%</div>
+              <div class="rev-title">Blended take rate</div>
+              <p class="rev-desc">Service fee split across owner and sitter sides on every completed walk, sit, or stay.</p>
+            </div>
+          </div>
+
+          <div class="rev-col featured">
+            <span class="rev-tag">Recurring membership</span>
+            <div>
+              <div class="rev-val">$12<span style="font-size:0.46em;opacity:0.75">/mo</span></div>
+              <div class="rev-title">Pawpal+</div>
+              <p class="rev-desc">Priority same-day matching, fee-free cancellations, and member rates for weekly regulars.</p>
+            </div>
+          </div>
+
+          <div class="rev-col">
+            <span class="rev-tag">High-margin attach</span>
+            <div>
+              <div class="rev-val">+$4</div>
+              <div class="rev-title">Care add-ons</div>
+              <p class="rev-desc">Incremental margin per booking from extended insurance, grooming, and vet-telehealth upsells.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 06 THE ASK ==================== -->
+  <section class="slide dark" data-theme="dark" data-title="The Ask">
+    <header class="folio">
+      <div class="brand">
+        <svg class="brand-mark" style="color:var(--accent-light)"><use href="#pawpal-mark"/></svg>
+        <span class="brand-name">Pawpal</span>
+      </div>
+      <div class="folio-meta">
+        <span>05 / The Ask</span>
+        <span>06 — 06</span>
+      </div>
+    </header>
+
+    <div class="stage">
+      <div class="ask-grid">
+        <div class="ask-copy">
+          <span class="kicker">Seed round · 2026</span>
+          <h1>Raising <em>$3M</em> to bring Pawpal to 20 cities.</h1>
+          <p class="lead">Our pilot cities proved neighborhood density and 63% monthly repeat. This round funds our next 17 launches, sitter vetting operations, and core product team.</p>
+
+          <div class="ask-actions">
+            <a class="btn btn-primary" href="mailto:hello@pawpal.app">hello@pawpal.app</a>
+            <a class="btn btn-outline" href="https://pawpal.app/investors" target="_blank" rel="noopener">pawpal.app/investors ↗</a>
+          </div>
+        </div>
+
+        <aside class="funds-card" aria-label="Use of funds allocation">
+          <div class="funds-head">
+            <span>Use of funds</span>
+            <span>18-mo runway</span>
+          </div>
+
+          <div class="fund-item">
+            <div class="fund-top">
+              <span class="fund-name">City launches &amp; sitter supply</span>
+              <span class="fund-pct">50%</span>
+            </div>
+            <div class="fund-bar"><div class="fund-fill" style="width:50%"></div></div>
+            <p class="fund-desc">Neighborhood acquisition playbooks across 17 new metro markets.</p>
+          </div>
+
+          <div class="fund-item">
+            <div class="fund-top">
+              <span class="fund-name">Product &amp; engineering</span>
+              <span class="fund-pct">35%</span>
+            </div>
+            <div class="fund-bar"><div class="fund-fill" style="width:35%"></div></div>
+            <p class="fund-desc">Instant matching, live walk telemetry, and Pawpal+ membership tools.</p>
+          </div>
+
+          <div class="fund-item">
+            <div class="fund-top">
+              <span class="fund-name">Trust, safety &amp; operations</span>
+              <span class="fund-pct">15%</span>
+            </div>
+            <div class="fund-bar"><div class="fund-fill" style="width:15%"></div></div>
+            <p class="fund-desc">Multi-step sitter vetting pipeline and 24/7 live stay support.</p>
+          </div>
+
+          <div class="funds-foot">
+            <span>Target · Series A milestone</span>
+            <span>20 cities · 250k annual bookings</span>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<nav class="chrome" id="chrome" aria-label="Slide navigation">
+  <div class="toc" id="toc"></div>
+  <div class="controls">
+    <span class="slide-counter" id="counter">01 / 06</span>
+    <button class="ctrl-btn" id="prev" aria-label="Previous slide">←</button>
+    <button class="ctrl-btn" id="next" aria-label="Next slide">→</button>
+  </div>
+</nav>
+
+<script>
+  (function () {
+    const deck = document.getElementById('deck');
+    const slides = [...document.querySelectorAll('.slide')];
+    const toc = document.getElementById('toc');
+    const chrome = document.getElementById('chrome');
+    const counter = document.getElementById('counter');
+    const progress = document.getElementById('progress');
+    const prevBtn = document.getElementById('prev');
+    const nextBtn = document.getElementById('next');
+
+    let index = 0;
+
+    // Build editorial table of contents buttons
+    const tocBtns = slides.map((s, n) => {
+      const btn = document.createElement('button');
+      btn.textContent = String(n + 1).padStart(2, '0') + ' ' + (s.dataset.title || '');
+      btn.addEventListener('click', () => go(n));
+      toc.appendChild(btn);
+      return btn;
+    });
+
+    function go(n, updateHash = true) {
+      if (updateHash) deck.classList.add('animated');
+      index = Math.max(0, Math.min(slides.length - 1, n));
+      slides.forEach((s, k) => s.classList.toggle('active', k === index));
+      tocBtns.forEach((b, k) => b.classList.toggle('on', k === index));
+
+      const activeSlide = slides[index];
+      const isDark = activeSlide.dataset.theme === 'dark';
+      const isLinen = activeSlide.classList.contains('linen');
+      chrome.classList.toggle('is-dark', isDark);
+      chrome.classList.toggle('is-linen', isLinen);
+      document.body.style.background = isDark
+        ? 'var(--forest)'
+        : (isLinen ? 'var(--paper-linen)' : 'var(--paper)');
+
+      counter.textContent =
+        String(index + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
+      progress.style.width = (((index + 1) / slides.length) * 100) + '%';
+
+      prevBtn.disabled = index === 0;
+      nextBtn.disabled = index === slides.length - 1;
+
+      if (updateHash && history.replaceState) {
+        history.replaceState(null, '', '#' + (index + 1));
+      }
+    }
+
+    prevBtn.addEventListener('click', () => go(index - 1));
+    nextBtn.addEventListener('click', () => go(index + 1));
+
+    document.addEventListener('keydown', (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ' || e.key === 'PageDown') {
+        e.preventDefault();
+        go(index + 1);
+      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp') {
+        e.preventDefault();
+        go(index - 1);
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        go(0);
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        go(slides.length - 1);
+      } else if (e.key >= '1' && e.key <= String(slides.length)) {
+        go(Number(e.key) - 1);
+      }
+    });
+
+    // Touch swipe navigation
+    let touchX = null;
+    document.addEventListener('touchstart', (e) => {
+      touchX = e.changedTouches[0].clientX;
+    }, { passive: true });
+    document.addEventListener('touchend', (e) => {
+      if (touchX === null) return;
+      const dx = e.changedTouches[0].clientX - touchX;
+      touchX = null;
+      if (Math.abs(dx) > 48) go(index + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+
+    // Sync initial hash without entrance flash; transitions activate on navigation
+    const hashNum = parseInt(location.hash.replace('#', ''), 10);
+    go(Number.isFinite(hashNum) && hashNum >= 1 && hashNum <= slides.length ? hashNum - 1 : 0, false);
+
+    window.addEventListener('hashchange', () => {
+      const h = parseInt(location.hash.replace('#', ''), 10);
+      if (Number.isFinite(h) && h >= 1 && h <= slides.length) go(h - 1, false);
+    });
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+Create a studio-grade, **30-second animated 3D explainer video (`out.mp4`, 1920×1080, 30 fps)** explaining **Systems Design: How a Modern Backend Works** — tracing a single user click from the browser all the way through DNS/CDN, Load Balancer, API Server, Cache, Database, Async Queue, and back to the screen.
+
+Work autonomously inside this folder. Use **free tools only** (no paid APIs, no paid stock, no AI video generators). Deliver a clean, playable `out.mp4` with **full voiceover narration + timed sound effects**, plus all reproducible code and a `CREDITS.md` listing any free assets/voices used.
+
+---
+
+## 1. Visual Direction & 3D Craft (Three.js — Zero AI Slop)
+- **Engine:** Build the visuals using **Three.js** (rendered deterministically frame-by-frame to PNGs via headless Chromium/Playwright/Puppeteer and encoded with `ffmpeg` into `out.mp4` so motion is silky-smooth 30 fps with zero dropped frames).
+- **Theme & Taste:** Choose **one cohesive, refined visual theme** and hold it consistently from frame 1 to the end — e.g., warm architectural studio lighting, crisp matte physical materials, clean shadows, refined typography, and generous negative space.
+  - **STRICTLY NO AI SLOP:** No generic dark-navy + glowing purple/cyan neon boxes, no cheesy floating emojis, no unreadable walls of tiny text, and no static flat slides disguised as 3D.
+- **3D Elements & Real Tech Icons/Logos:**
+  - Build genuine 3D geometric architecture for each backend layer (browser/client, CDN edge node, load balancer, API servers, cache layer, relational database cylinder/rack, message queue/worker) with smooth animated 3D camera moves and flowing data packets between them.
+  - Incorporate recognizable **3D-extruded or cleanly textured real open-source / industry tech logos & icons** where accurate (e.g., Cloudflare/CDN, NGINX, Node/Python API, Redis, PostgreSQL, RabbitMQ/Kafka, Docker) using clean SVG paths extruded in Three.js or official open brand SVGs (no mangled or misspelled logos).
+- **Transitions & Pacing (30 Seconds Exact, ±2s):**
+  - Structure cleanly into 5–6 brisk beats (title hook -> request enters CDN/Load Balancer -> API server & Cache hit/miss -> Database & Async Queue -> instant response back to user -> crisp 1-line closing takeaway).
+  - Use intentional physical easing, smooth continuous camera tracking between 3D stations, and large, punchy kinetic captions that stay readable even on a phone screen.
+
+---
+
+## 2. Voiceover & Sound Effects (100% Free Tools)
+- **Voiceover Narration:**
+  - Write a tight, punchy **~65–80 word** spoken script (so every beat breathes naturally across ~30 seconds — never rushed or robotic).
+  - Generate the voiceover using a **free tool you can run locally** — prefer **free neural TTS** such as Python `edge-tts` (e.g. a crisp natural English voice) or local `kokoro`/`piper`, falling back to macOS `say` (`-v Samantha` or enhanced system voice) only if network/packages are unavailable.
+  - Time the 3D scene cuts and camera transitions directly to the actual audio duration of each spoken beat!
+- **Sound Effects & Mix:**
+  - Download and use **real free CC0 / royalty-free sound effects** (e.g. Kenney.nl CC0 packs, Mixkit free SFX, Freesound CC0) — or craft clean layered procedural SFX via Python/FFmpeg if downloads fail — timed precisely to clicks, packet hops, camera whooshes, cache hits, and the final reveal.
+  - Mix narration + SFX (plus optional very subtle ambient bed) cleanly in `ffmpeg` with proper loudness normalization (`loudnorm`) so the **voiceover is always loud, clear, and never drowned out by SFX**.
+  - Document the exact TTS voice/tool and every SFX source URL & licence in `CREDITS.md`.
+
+---
+
+## 3. Verification & Deliverables
+- Render `out.mp4` (`1920×1080`, `30 fps`, H.264 + AAC stereo, ~28–32 seconds).
+- **Self-Check Before Stopping:**
+  - Extract key frames across every beat (0s, 5s, 10s, 15s, 20s, 25s, 29s) — and if your model supports native video/audio, watch and listen to `out.mp4` directly — checking for clipped/overlapping text, awkward blank frames, desynced audio, or ugly framing.
+  - Verify `ffprobe` confirms exact resolution, frame rate, non-silent audio track, and duration.
+- **Deliver:** `out.mp4`, `script.txt`, `CREDITS.md`, `README.md`, and the reproducible render script(s).

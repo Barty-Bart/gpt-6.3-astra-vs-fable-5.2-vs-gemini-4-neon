@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forkful — Fresh, fully cooked meals delivered weekly</title>
+  <meta name="description" content="Pick 6, 10 or 16 meals from Forkful’s weekly menu. We cook and deliver them chilled. Dinner is ready in about three minutes.">
+  <meta name="theme-color" content="#fffaf1">
+  <link rel="icon" href="assets/fork.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="forkful.js" defer></script>
+</head>
+<body id="top">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+    <symbol id="bag" viewBox="0 0 24 24"><path d="M5 7h14l1 14H4L5 7Zm3 2V6a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+    <symbol id="minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+    <symbol id="bars" viewBox="0 0 24 24"><path d="M2 7h20M2 17h20"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap navbar">
+      <button class="toggle" aria-controls="navigation" aria-label="Navigation" aria-expanded="false"><svg class="icon"><use href="#bars"/></svg></button>
+      <a href="#top" class="logo">Forkful</a>
+      <nav id="navigation" aria-label="Main navigation">
+        <a href="#menu">This week’s menu</a>
+        <a href="#how">How it works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <button class="pill cart" data-box><svg class="icon"><use href="#bag"/></svg>Your box (<span id="count">0</span>)</button>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="copy">
+          <h1>Dinner’s in<br>the fridge.</h1>
+          <p>Fresh, fully cooked meals delivered to your door every week. All you need is a fork and three minutes.</p>
+          <div class="actions">
+            <button class="pill" data-box>Build your box <svg class="icon"><use href="#arrow"/></svg></button>
+            <a class="link" href="#menu">See the menu</a>
+          </div>
+        </div>
+      </div>
+      <div class="spread">
+        <picture>
+          <source media="(max-width: 700px), (min-width: 2100px)" srcset="assets/chicken-mobile.webp">
+          <img class="dinner" src="assets/chicken-wide.webp" width="1536" height="1024" alt="Sliced harissa chicken over turmeric rice with roasted carrots, yogurt and pickled onions" fetchpriority="high">
+        </picture>
+        <a class="offer" href="#pricing" aria-label="40% off your first box. See pricing.">
+          <svg aria-hidden="true" viewBox="0 0 160 160"><path id="seal"/></svg>
+          <strong>40%</strong><span>off your<br>first box</span>
+        </a>
+        <button class="caption" data-dish="harissa">
+          Honey-harissa<br>chicken
+          <svg aria-hidden="true" viewBox="0 0 97 72"><path d="M3 63Q59 76 82 6M63 16C72 13 79 7 83 4L91 26"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <section class="menu wrap" id="menu" aria-label="Weekly meals" aria-roledescription="carousel">
+      <div class="section-head">
+        <h2>This week’s menu</h2>
+        <div class="controls">
+          <button class="link" id="show-all" aria-controls="meals" aria-expanded="false">View all meals</button>
+          <button class="circle prev" aria-label="Previous meals"><svg class="icon"><use href="#arrow"/></svg></button>
+          <button class="circle next" aria-label="Next meals"><svg class="icon"><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+      <div class="meals" id="meals"></div>
+    </section>
+
+    <section class="how" id="how">
+      <div class="wrap">
+        <h2>How it works</h2>
+        <ol>
+          <li>
+            <svg class="sketch" viewBox="0 0 120 100" aria-hidden="true">
+              <path d="M25 17 85 9l9 76-60 7zM30 22l50-7 9 65-51 6zM52 29l13-2M54 33l11-2M40 44l4 3 5-9m5 5 19-3m-31 17 4 3 6-10m5 6 18-3M44 70l4 3 6-9m5 5 17-3"/>
+              <path d="m75 49 26-36q5-3 9 6L83 55l-12 6zM75 49l8 6m14-36 8 6M78 51l22-28M11 31l9 3m-4-17 5 8M9 47l10-4"/>
+            </svg>
+            <h3>Pick your dinners</h3>
+            <p>Choose 6, 10 or 16 meals. Get a little of everything or order enough rigatoni for the whole table.</p>
+          </li>
+          <li>
+            <svg class="sketch" viewBox="0 0 120 100" aria-hidden="true">
+              <path d="m21 38 47 8 36-18-48-7zM21 38l2 39 46 11 35-21V28M68 46l1 42M21 38 9 22l35-14 12 13M68 46l12 16 34-19-10-15M56 21l-1 12M21 38 8 50l14 3m47 35 2-1M33 70l24 5M6 61l8 2M9 71l6 1"/>
+              <path d="M33 31q3-12 15-5 6-10 14 1 8-7 14 1M45 35C34 19 57 10 56 31c3-16 20-16 6 5M39 57q1 9 6 9t6-7M42 67v4m6-4 1 5"/>
+            </svg>
+            <h3>We cook and deliver</h3>
+            <p>Our chefs cook each dish from scratch. It arrives chilled in an insulated box, ready for the fridge.</p>
+          </li>
+          <li>
+            <svg class="sketch" viewBox="0 0 120 100" aria-hidden="true">
+              <path d="M23 50C26 8 90 11 94 51 98 102 17 100 23 50Zm7 2C31 17 85 20 87 53 90 90 25 89 30 52ZM12 23C-1 55 12 56 12 49l-9 35q0 4 5 2l7-37q6 3 7-24m-7-1-3 17m7-16-3 16m87-12q-7 9-2 33l4-1 1 23q2 5 5 0l-5-58z"/>
+              <path d="M43 48c-4-8 7-12 8-6 2-9 14-9 15 1 14-9 19 11 7 12 6 11-11 15-13 9-12 12-23-1-15-7-9 0-8-8-2-9Zm9 3c-2-6 6-7 6-1m-6 7q1 7 7 0m6-9q9 3 2 9M44 15Q39 10 43 6M59 14Q66 8 61 3m13 14 5-8"/>
+            </svg>
+            <h3>Give it three minutes</h3>
+            <p>Heat your meal in the microwave or on the stove. The instructions are right on the label.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="pricing" class="split wrap">
+      <div>
+        <h2>Weekly pricing</h2>
+        <p>Take 40% off your first box. Delivery is always free. Skip a week, pause or cancel before your weekly cutoff.</p>
+      </div>
+      <div>
+        <div id="plans"></div>
+        <p class="fine">The price per meal is based on the regular weekly total.</p>
+      </div>
+    </section>
+
+    <section class="split wrap" id="faq">
+      <h2>Questions?</h2>
+      <div>
+        <details>
+          <summary>How long do meals keep?</summary>
+          <p>They arrive chilled, never frozen, and keep in the fridge for up to five days. Check the date on each label when you unpack your box.</p>
+        </details>
+        <details>
+          <summary>What if I’m away for a week?</summary>
+          <p>You can skip a delivery in your account before the weekly cutoff. If you’re away for longer, you can pause or cancel without a fee.</p>
+        </details>
+        <details>
+          <summary>What’s different about the bigger boxes?</summary>
+          <p>All three plans include the full weekly menu. With 10 or 16 meals, you get early access, meal plans from our dietitians and the option to swap dishes up to 48 hours before delivery. The 16-meal box also has add-ons for kids.</p>
+        </details>
+        <details>
+          <summary>Do you have options for different diets?</summary>
+          <p>Our weekly menus include vegan, vegetarian, keto, high-protein, gluten-free and dairy-free options. Check the full ingredient and allergen information for each dish before ordering.</p>
+        </details>
+        <details>
+          <summary>Where do you deliver?</summary>
+          <p>We deliver to most of the contiguous United States. Delivery is included in the price of every box.</p>
+        </details>
+        <details>
+          <summary>What can I recycle?</summary>
+          <p>The box and meal trays are recyclable. Check your local curbside guidelines before putting them out.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <a class="logo" href="#top">Forkful</a>
+      <nav aria-label="Footer">
+        <a href="#menu">Menu</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+      </nav>
+      <small>© 2026 Forkful, Inc.</small>
+    </div>
+  </footer>
+  <dialog id="dish" aria-labelledby="dish-name"></dialog>
+  <dialog id="box" aria-labelledby="box-title"></dialog>
+</body>
+</html>

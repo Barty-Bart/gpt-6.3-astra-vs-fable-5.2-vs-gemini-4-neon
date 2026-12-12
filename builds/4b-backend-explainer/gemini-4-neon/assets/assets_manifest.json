@@ -1,0 +1,31 @@
+{
+  "three": {
+    "three.module.js": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "SVGLoader.js": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/SVGLoader.js",
+    "RoomEnvironment.js": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/environments/RoomEnvironment.js",
+    "RoundedBoxGeometry.js": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/geometries/RoundedBoxGeometry.js"
+  },
+  "icons": {
+    "cloudflare": "https://cdn.simpleicons.org/cloudflare",
+    "nginx": "https://cdn.simpleicons.org/nginx",
+    "nodedotjs": "https://cdn.simpleicons.org/nodedotjs",
+    "docker": "https://cdn.simpleicons.org/docker",
+    "redis": "https://cdn.simpleicons.org/redis",
+    "postgresql": "https://cdn.simpleicons.org/postgresql",
+    "rabbitmq": "https://cdn.simpleicons.org/rabbitmq"
+  },
+  "fonts": {
+    "plus-jakarta-sans-500.woff2": "https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans@5.1.0/files/plus-jakarta-sans-latin-500-normal.woff2",
+    "plus-jakarta-sans-700.woff2": "https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans@5.1.0/files/plus-jakarta-sans-latin-700-normal.woff2",
+    "plus-jakarta-sans-800.woff2": "https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans@5.1.0/files/plus-jakarta-sans-latin-800-normal.woff2",
+    "jetbrains-mono-500.woff2": "https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.1.0/files/jetbrains-mono-latin-500-normal.woff2",
+    "jetbrains-mono-700.woff2": "https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.1.0/files/jetbrains-mono-latin-700-normal.woff2"
+  },
+  "sfx": {
+    "interface-sounds": {
+      "page_url": "https://kenney.nl/assets/interface-sounds",
+      "zip_url": "https://github.com/Calinou/kenney-interface-sounds/archive/refs/heads/master.zip",
+      "files": 100
+    }
+  }
+}

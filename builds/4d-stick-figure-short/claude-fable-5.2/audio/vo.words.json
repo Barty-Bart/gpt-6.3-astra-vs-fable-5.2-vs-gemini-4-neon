@@ -1,0 +1,321 @@
+{
+ "voice": "en-US-AndrewNeural",
+ "rate": "+3%",
+ "words": [
+  {
+   "text": "Starting",
+   "start": 0.1,
+   "end": 0.622
+  },
+  {
+   "text": "is",
+   "start": 0.634,
+   "end": 0.755
+  },
+  {
+   "text": "ten",
+   "start": 0.767,
+   "end": 1.01
+  },
+  {
+   "text": "times",
+   "start": 1.022,
+   "end": 1.338
+  },
+  {
+   "text": "harder",
+   "start": 1.35,
+   "end": 1.702
+  },
+  {
+   "text": "than",
+   "start": 1.714,
+   "end": 1.835
+  },
+  {
+   "text": "continuing",
+   "start": 1.848,
+   "end": 2.43
+  },
+  {
+   "text": "Your",
+   "start": 2.781,
+   "end": 2.95
+  },
+  {
+   "text": "brain",
+   "start": 2.963,
+   "end": 3.315
+  },
+  {
+   "text": "sees",
+   "start": 3.327,
+   "end": 3.533
+  },
+  {
+   "text": "the",
+   "start": 3.545,
+   "end": 3.618
+  },
+  {
+   "text": "whole",
+   "start": 3.63,
+   "end": 3.921
+  },
+  {
+   "text": "mountain",
+   "start": 3.933,
+   "end": 4.31
+  },
+  {
+   "text": "and",
+   "start": 4.625,
+   "end": 4.686
+  },
+  {
+   "text": "freezes",
+   "start": 4.698,
+   "end": 5.317
+  },
+  {
+   "text": "So",
+   "start": 5.669,
+   "end": 5.875
+  },
+  {
+   "text": "don't",
+   "start": 5.887,
+   "end": 6.094
+  },
+  {
+   "text": "climb",
+   "start": 6.106,
+   "end": 6.397
+  },
+  {
+   "text": "it",
+   "start": 6.409,
+   "end": 6.518
+  },
+  {
+   "text": "Shrink",
+   "start": 6.87,
+   "end": 7.234
+  },
+  {
+   "text": "it",
+   "start": 7.247,
+   "end": 7.38
+  },
+  {
+   "text": "Slice",
+   "start": 7.732,
+   "end": 8.181
+  },
+  {
+   "text": "off",
+   "start": 8.193,
+   "end": 8.302
+  },
+  {
+   "text": "a",
+   "start": 8.315,
+   "end": 8.375
+  },
+  {
+   "text": "piece",
+   "start": 8.387,
+   "end": 8.642
+  },
+  {
+   "text": "so",
+   "start": 8.654,
+   "end": 8.8
+  },
+  {
+   "text": "tiny",
+   "start": 8.812,
+   "end": 9.249
+  },
+  {
+   "text": "it",
+   "start": 9.443,
+   "end": 9.516
+  },
+  {
+   "text": "takes",
+   "start": 9.528,
+   "end": 9.771
+  },
+  {
+   "text": "just",
+   "start": 9.783,
+   "end": 9.965
+  },
+  {
+   "text": "two",
+   "start": 9.977,
+   "end": 10.123
+  },
+  {
+   "text": "minutes",
+   "start": 10.135,
+   "end": 10.535
+  },
+  {
+   "text": "Not",
+   "start": 10.887,
+   "end": 11.215
+  },
+  {
+   "text": "write",
+   "start": 11.543,
+   "end": 11.737
+  },
+  {
+   "text": "the",
+   "start": 11.749,
+   "end": 11.834
+  },
+  {
+   "text": "report",
+   "start": 11.846,
+   "end": 12.283
+  },
+  {
+   "text": "Just",
+   "start": 12.635,
+   "end": 12.938
+  },
+  {
+   "text": "write",
+   "start": 13.048,
+   "end": 13.29
+  },
+  {
+   "text": "one",
+   "start": 13.302,
+   "end": 13.448
+  },
+  {
+   "text": "sentence",
+   "start": 13.46,
+   "end": 13.982
+  },
+  {
+   "text": "Two",
+   "start": 14.334,
+   "end": 14.577
+  },
+  {
+   "text": "minutes",
+   "start": 14.589,
+   "end": 14.892
+  },
+  {
+   "text": "is",
+   "start": 14.941,
+   "end": 15.086
+  },
+  {
+   "text": "too",
+   "start": 15.099,
+   "end": 15.366
+  },
+  {
+   "text": "small",
+   "start": 15.378,
+   "end": 15.681
+  },
+  {
+   "text": "to",
+   "start": 15.693,
+   "end": 15.766
+  },
+  {
+   "text": "dread",
+   "start": 15.778,
+   "end": 16.191
+  },
+  {
+   "text": "And",
+   "start": 16.543,
+   "end": 16.737
+  },
+  {
+   "text": "once",
+   "start": 16.749,
+   "end": 16.931
+  },
+  {
+   "text": "you're",
+   "start": 16.943,
+   "end": 17.028
+  },
+  {
+   "text": "moving",
+   "start": 17.04,
+   "end": 17.356
+  },
+  {
+   "text": "Momentum",
+   "start": 17.708,
+   "end": 18.217
+  },
+  {
+   "text": "does",
+   "start": 18.23,
+   "end": 18.375
+  },
+  {
+   "text": "the",
+   "start": 18.387,
+   "end": 18.472
+  },
+  {
+   "text": "rest",
+   "start": 18.484,
+   "end": 18.873
+  },
+  {
+   "text": "That's",
+   "start": 19.225,
+   "end": 19.48
+  },
+  {
+   "text": "the",
+   "start": 19.492,
+   "end": 19.589
+  },
+  {
+   "text": "two-minute",
+   "start": 19.601,
+   "end": 20.038
+  },
+  {
+   "text": "rule",
+   "start": 20.05,
+   "end": 20.341
+  },
+  {
+   "text": "Start",
+   "start": 20.693,
+   "end": 21.045
+  },
+  {
+   "text": "tiny",
+   "start": 21.057,
+   "end": 21.421
+  },
+  {
+   "text": "Start",
+   "start": 21.773,
+   "end": 22.101
+  },
+  {
+   "text": "now",
+   "start": 22.113,
+   "end": 22.356
+  }
+ ]
+}

@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920, height=1080, initial-scale=1.0" />
+  <link rel="icon" href="data:," />
+  <title>Systems Design: How a Modern Backend Works</title>
+  <style>
+    @font-face {
+      font-family: 'Plus Jakarta Sans';
+      src: url('../assets/fonts/plus-jakarta-sans-500.woff2') format('woff2');
+      font-weight: 500;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: 'Plus Jakarta Sans';
+      src: url('../assets/fonts/plus-jakarta-sans-700.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: 'Plus Jakarta Sans';
+      src: url('../assets/fonts/plus-jakarta-sans-800.woff2') format('woff2');
+      font-weight: 800;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: 'JetBrains Mono';
+      src: url('../assets/fonts/jetbrains-mono-500.woff2') format('woff2');
+      font-weight: 500;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: 'JetBrains Mono';
+      src: url('../assets/fonts/jetbrains-mono-700.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+      font-display: block;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #F4F0E8;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      color: #1B1E23;
+    }
+
+    #canvas-wrap {
+      position: fixed;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+    }
+
+    canvas {
+      display: block;
+      width: 1920px;
+      height: 1080px;
+    }
+
+    /* Subtle photographic warm studio vignette (ultra-restrained) */
+    #vignette {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(
+        ellipse 82% 80% at 50% 48%,
+        rgba(244, 240, 232, 0) 58%,
+        rgba(186, 174, 155, 0.22) 100%
+      );
+    }
+
+    /* Opening editorial title block (top-left generous negative space) */
+    #hero-title {
+      position: fixed;
+      top: 76px;
+      left: 88px;
+      max-width: 780px;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(18px);
+    }
+
+    #hero-title .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #D64F34;
+      margin-bottom: 16px;
+    }
+
+    #hero-title .kicker-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #D64F34;
+      display: inline-block;
+    }
+
+    #hero-title h1 {
+      font-size: 74px;
+      font-weight: 800;
+      line-height: 1.03;
+      letter-spacing: -0.032em;
+      color: #181B20;
+    }
+
+    #hero-title .subtitle {
+      margin-top: 16px;
+      font-size: 24px;
+      font-weight: 500;
+      color: #59554E;
+      letter-spacing: -0.01em;
+    }
+
+    /* Architectural stage badge (top-left during beats 1-4) */
+    #stage-pill {
+      position: fixed;
+      top: 40px;
+      left: 58px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      background: rgba(252, 250, 246, 0.92);
+      border: 1.5px solid rgba(27, 30, 35, 0.09);
+      box-shadow: 0 10px 28px rgba(36, 31, 22, 0.08);
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+
+    #stage-pill .stage-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #E85D3F;
+      flex-shrink: 0;
+    }
+
+    #stage-pill .stage-step {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #7A7368;
+    }
+
+    #stage-pill .stage-sep {
+      width: 1px;
+      height: 15px;
+      background: rgba(27, 30, 35, 0.14);
+    }
+
+    #stage-pill .stage-name {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #1B1E23;
+    }
+
+    /* Live telemetry chip (top-right, restrained & architectural) */
+    #telemetry-pill {
+      position: fixed;
+      top: 40px;
+      right: 58px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      background: rgba(252, 250, 246, 0.92);
+      border: 1.5px solid rgba(27, 30, 35, 0.09);
+      box-shadow: 0 10px 28px rgba(36, 31, 22, 0.08);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 15px;
+      font-weight: 700;
+      color: #2B3038;
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    #telemetry-pill .tel-key {
+      color: #847C70;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+    }
+
+    #telemetry-pill .tel-val {
+      color: #1B1E23;
+      min-width: 66px;
+      text-align: right;
+    }
+
+    #telemetry-pill .tel-status {
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      background: rgba(232, 93, 63, 0.12);
+      color: #C9462B;
+    }
+
+    /* Floating 3D-projected station callout tags (subtle architectural pins) */
+    #callout-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .station-tag {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      padding: 8px 16px;
+      border-radius: 10px;
+      background: rgba(253, 251, 247, 0.92);
+      border: 1.5px solid rgba(27, 30, 35, 0.10);
+      box-shadow: 0 8px 24px rgba(36, 31, 22, 0.09);
+      white-space: nowrap;
+      opacity: 0;
+    }
+
+    .station-tag .tag-title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: #1A1D22;
+      line-height: 1.15;
+    }
+
+    .station-tag .tag-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #777065;
+      margin-top: 2px;
+    }
+
+    /* Punchy kinetic caption bar (bottom safe area — phone readable) */
+    #caption-wrap {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 34px;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    #caption-pill {
+      max-width: 1520px;
+      padding: 16px 36px;
+      border-radius: 18px;
+      background: rgba(253, 251, 247, 0.94);
+      border: 1.5px solid rgba(27, 30, 35, 0.09);
+      box-shadow: 0 14px 40px rgba(38, 32, 22, 0.11);
+      font-size: 35px;
+      font-weight: 700;
+      line-height: 1.22;
+      letter-spacing: -0.022em;
+      color: #1B1E23;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(14px);
+    }
+
+    #caption-pill .hl-coral { color: #D44B30; font-weight: 800; }
+    #caption-pill .hl-green { color: #0E7C5B; font-weight: 800; }
+    #caption-pill .hl-blue  { color: #2E5BC7; font-weight: 800; }
+    #caption-pill .hl-amber { color: #C96A16; font-weight: 800; }
+    #caption-pill .hl-red   { color: #C92A22; font-weight: 800; }
+
+    /* Closing hero takeaway overlay (generous upper-third negative space) */
+    #closing-hero {
+      position: fixed;
+      top: 72px;
+      left: 0;
+      right: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    #closing-hero .closing-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #0E7C5B;
+      margin-bottom: 18px;
+    }
+
+    #closing-hero .closing-line {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 26px;
+      font-size: 62px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #181B20;
+    }
+
+    #closing-hero .closing-seg {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(16px);
+    }
+
+    #closing-hero .closing-seg.accent {
+      color: #0E7C5B;
+    }
+
+    #closing-hero .closing-bar {
+      margin-top: 22px;
+      height: 4px;
+      width: 120px;
+      border-radius: 99px;
+      background: #1B1E23;
+      opacity: 0.16;
+    }
+
+    /* Ultra-thin bottom progress rail */
+    #progress-rail {
+      position: fixed;
+      left: 0;
+      bottom: 0;
+      height: 5px;
+      width: 0%;
+      background: linear-gradient(90deg, #E85D3F 0%, #D9822B 55%, #1A936F 100%);
+      pointer-events: none;
+    }
+  </style>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "../assets/vendor/three.module.js",
+        "three/addons/": "../assets/vendor/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="canvas-wrap"></div>
+  <div id="vignette"></div>
+  <div id="callout-layer"></div>
+
+  <div id="hero-title">
+    <div class="kicker"><span class="kicker-dot"></span>SYSTEMS DESIGN</div>
+    <h1>How a Modern<br/>Backend Works</h1>
+    <div class="subtitle">Tracing one click across seven layers</div>
+  </div>
+
+  <div id="stage-pill">
+    <span class="stage-dot" id="stage-dot"></span>
+    <span class="stage-step" id="stage-step">01 / 07</span>
+    <span class="stage-sep"></span>
+    <span class="stage-name" id="stage-name">CLIENT REQUEST</span>
+  </div>
+
+  <div id="telemetry-pill">
+    <span class="tel-key">ELAPSED</span>
+    <span class="tel-val" id="tel-ms">0.0 ms</span>
+    <span class="tel-status" id="tel-status">GET /api/order</span>
+  </div>
+
+  <div id="caption-wrap">
+    <div id="caption-pill"></div>
+  </div>
+
+  <div id="closing-hero">
+    <div class="closing-kicker">MODERN BACKEND ARCHITECTURE</div>
+    <div class="closing-line">
+      <span class="closing-seg" id="close-seg-1">One click.</span>
+      <span class="closing-seg" id="close-seg-2">Seven layers.</span>
+      <span class="closing-seg accent" id="close-seg-3">Under 100ms.</span>
+    </div>
+    <div class="closing-bar"></div>
+  </div>
+
+  <div id="progress-rail"></div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

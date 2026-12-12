@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>How Undersea Internet Cables Power 99% of Global Traffic</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="../vendor/fonts.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="stage">
+    <canvas id="webgl" width="1920" height="1080"></canvas>
+
+    <!-- Precision Editorial SVG Layer (grease-pencil crossout, drafting calipers, leader lines, frame) -->
+    <svg id="svg-overlay" viewBox="0 0 1920 1080" width="1920" height="1080" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <!-- Subtle organic brush turbulence for red grease-pencil cross-out -->
+        <filter id="pencil-roughen" x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="7" result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="5.5" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+        <filter id="soft-shadow" x="-15%" y="-15%" width="130%" height="130%">
+          <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#14191F" flood-opacity="0.22" />
+        </filter>
+      </defs>
+
+      <!-- Editorial Archival Plate Frame (subtle registration hairlines) -->
+      <g id="archival-frame">
+        <rect id="frame-border" x="44" y="40" width="1832" height="1000" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.24" />
+        <!-- Corner registration ticks -->
+        <path d="M 44 64 L 44 40 L 68 40 M 1852 40 L 1876 40 L 1876 64 M 44 1016 L 44 1040 L 68 1040 M 1852 1040 L 1876 1040 L 1876 1016"
+              fill="none" stroke="currentColor" stroke-width="2.2" opacity="0.55" />
+      </g>
+
+      <!-- BEAT 1: Orbital diagram rings + Hand-drawn Crimson Grease-Pencil X over Satellite -->
+      <g id="svg-beat1" opacity="0">
+        <!-- Subtle celestial cartography arcs around satellite -->
+        <g id="b1-orbit-guides" stroke="#1B2026" fill="none" opacity="0.18">
+          <ellipse cx="960" cy="495" rx="340" ry="118" stroke-width="1.4" stroke-dasharray="6 8" transform="rotate(-14 960 495)" />
+          <circle cx="960" cy="495" r="225" stroke-width="1" stroke-dasharray="3 9" />
+          <line x1="600" y1="495" x2="1320" y2="495" stroke-width="0.9" opacity="0.45" />
+          <line x1="960" y1="220" x2="960" y2="770" stroke-width="0.9" opacity="0.45" />
+        </g>
+
+        <!-- Bold crimson grease-pencil cross-out strokes -->
+        <g id="b1-crossout" filter="url(#pencil-roughen)">
+          <path id="x-stroke-1"
+                d="M 735 315 C 835 405, 1020 555, 1190 678"
+                fill="none" stroke="#C83E2B" stroke-width="24" stroke-linecap="round"
+                stroke-dasharray="720" stroke-dashoffset="720" />
+          <path id="x-stroke-2"
+                d="M 1185 308 C 1070 408, 880 555, 725 685"
+                fill="none" stroke="#C83E2B" stroke-width="24" stroke-linecap="round"
+                stroke-dasharray="720" stroke-dashoffset="720" />
+        </g>
+
+        <!-- Depth vertical ruler on right side during ocean plunge -->
+        <g id="b1-depth-ruler" opacity="0">
+          <line x1="1792" y1="160" x2="1792" y2="910" stroke="#F3ECE0" stroke-width="1.5" opacity="0.45" />
+          <line x1="1776" y1="160" x2="1792" y2="160" stroke="#F3ECE0" stroke-width="1.5" opacity="0.65" />
+          <line x1="1780" y1="347" x2="1792" y2="347" stroke="#F3ECE0" stroke-width="1.2" opacity="0.45" />
+          <line x1="1780" y1="535" x2="1792" y2="535" stroke="#F3ECE0" stroke-width="1.2" opacity="0.45" />
+          <line x1="1780" y1="722" x2="1792" y2="722" stroke="#F3ECE0" stroke-width="1.2" opacity="0.45" />
+          <line x1="1776" y1="910" x2="1792" y2="910" stroke="#E59A2E" stroke-width="2" opacity="0.95" />
+          <circle id="b1-depth-marker" cx="1792" cy="160" r="6" fill="#E59A2E" stroke="#1B2026" stroke-width="1.5" />
+        </g>
+      </g>
+
+      <!-- BEAT 2: Cartographic Compass Rose & Landing Station Markers -->
+      <g id="svg-beat2" opacity="0">
+        <!-- Minimal archival compass rose in bottom-right -->
+        <g transform="translate(1775, 925)" stroke="#F3ECE0" fill="none" opacity="0.58">
+          <circle cx="0" cy="0" r="42" stroke-width="1" stroke-dasharray="2 4" />
+          <circle cx="0" cy="0" r="28" stroke-width="0.9" />
+          <path d="M 0 -52 L 7 -8 L 0 -14 L -7 -8 Z" fill="#E59A2E" stroke="none" />
+          <path d="M 0 52 L 5 10 L 0 15 L -5 10 Z M -52 0 L -10 -5 L -15 0 L -10 5 Z M 52 0 L 10 -5 L 15 0 L 10 5 Z"
+                fill="#F3ECE0" opacity="0.65" stroke="none" />
+          <text x="0" y="-58" text-anchor="middle" fill="#F3ECE0" stroke="none" font-family="IBM Plex Mono" font-size="13" font-weight="600">N</text>
+        </g>
+        <!-- Dynamic projected coastal landing station labels populated via JS -->
+        <g id="b2-station-labels"></g>
+      </g>
+
+      <!-- BEAT 3: Technical Drafting Caliper & Precision Callout Leaders -->
+      <g id="svg-beat3" opacity="0">
+        <!-- Architectural drafting grid lines (faint warm pencil) -->
+        <g stroke="#1B2026" opacity="0.065" stroke-width="1">
+          <line x1="44" y1="270" x2="1876" y2="270" />
+          <line x1="44" y1="540" x2="1876" y2="540" />
+          <line x1="44" y1="810" x2="1876" y2="810" />
+          <line x1="480" y1="40" x2="480" y2="1040" />
+          <line x1="960" y1="40" x2="960" y2="1040" />
+          <line x1="1440" y1="40" x2="1440" y2="1040" />
+        </g>
+
+        <!-- Dynamic 3D-projected leader lines updated each frame in app.js -->
+        <g id="b3-leaders">
+          <!-- Dimension caliper for 21mm outer sheath -->
+          <g id="b3-caliper" opacity="0">
+            <line id="caliper-stem" x1="260" y1="450" x2="260" y2="700" stroke="#C83E2B" stroke-width="2" />
+            <line id="caliper-top" x1="244" y1="450" x2="276" y2="450" stroke="#C83E2B" stroke-width="2" />
+            <line id="caliper-bot" x1="244" y1="700" x2="276" y2="700" stroke="#C83E2B" stroke-width="2" />
+          </g>
+
+          <!-- Leader 1: Steel Armor -->
+          <g id="leader-steel" opacity="0">
+            <polyline id="leader-steel-path" points="700,450 700,260 540,260" fill="none" stroke="#1B2026" stroke-width="1.8" />
+            <circle id="leader-steel-dot" cx="700" cy="450" r="5" fill="#C83E2B" stroke="#F3ECE0" stroke-width="2" />
+          </g>
+
+          <!-- Leader 2: Copper Power Sleeve -->
+          <g id="leader-copper" opacity="0">
+            <polyline id="leader-copper-path" points="980,620 980,825 790,825" fill="none" stroke="#1B2026" stroke-width="1.8" />
+            <circle id="leader-copper-dot" cx="980" cy="620" r="5" fill="#B86B43" stroke="#F3ECE0" stroke-width="2" />
+          </g>
+
+          <!-- Leader 3: Hair-Thin Glass Fibers -->
+          <g id="leader-glass" opacity="0">
+            <polyline id="leader-glass-path" points="1340,510 1440,320 1640,320" fill="none" stroke="#1B2026" stroke-width="1.8" />
+            <circle id="leader-glass-dot" cx="1340" cy="510" r="5" fill="#E59A2E" stroke="#1B2026" stroke-width="2" />
+          </g>
+        </g>
+      </g>
+
+      <!-- BEAT 4: Anchor Snag Tension Indicator & Repair Ship Telemetry -->
+      <g id="svg-beat4" opacity="0">
+        <g id="b4-fault-ring" opacity="0" transform="translate(640, 770)">
+          <circle id="b4-fault-c1" cx="0" cy="0" r="24" fill="none" stroke="#C83E2B" stroke-width="3" />
+          <circle id="b4-fault-c2" cx="0" cy="0" r="46" fill="none" stroke="#C83E2B" stroke-width="1.8" stroke-dasharray="6 6" />
+          <line x1="28" y1="-28" x2="110" y2="-110" stroke="#F3ECE0" stroke-width="1.6" />
+          <line x1="110" y1="-110" x2="360" y2="-110" stroke="#F3ECE0" stroke-width="1.6" />
+        </g>
+
+        <g id="b4-splice-ring" opacity="0" transform="translate(1150, 385)">
+          <circle id="b4-splice-c1" cx="0" cy="0" r="22" fill="none" stroke="#F4BE5B" stroke-width="2.5" />
+          <circle id="b4-splice-c2" cx="0" cy="0" r="42" fill="none" stroke="#F4BE5B" stroke-width="1.4" stroke-dasharray="5 5" />
+        </g>
+      </g>
+    </svg>
+
+    <!-- Editorial Typography & Documentary Caption Layer -->
+    <div id="hud-layer">
+      <!-- Persistent Minimal Archival Top Strip -->
+      <div id="top-bar">
+        <div class="plate-tag">
+          <span class="plate-dot"></span>
+          <span id="plate-label">FIG. 01 — ORBIT VS. SEABED</span>
+        </div>
+        <div class="telemetry-tag" id="telemetry-label">ALTITUDE · 35,786 KM</div>
+      </div>
+
+      <!-- BEAT 1 CAPTIONS -->
+      <div id="cap-b1-myth" class="editorial-block">
+        <div class="eyebrow crimson">COMMON MYTH</div>
+        <div class="headline-md">Satellites carry <span class="mono-num">&lt;1%</span> of global data</div>
+      </div>
+
+      <div id="cap-b1-hero" class="editorial-block">
+        <div class="hero-stat-row">
+          <span class="hero-number" id="b1-pct-num">99%</span>
+          <div class="hero-stat-side">
+            <div class="eyebrow amber">INTERCONTINENTAL TRAFFIC</div>
+            <div class="headline-sm light">Travels along the<br />deep ocean floor.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BEAT 2 CAPTIONS -->
+      <div id="cap-b2-card" class="archival-card">
+        <div class="card-kicker">GLOBAL SUBSEA NETWORK</div>
+        <div class="stat-pair">
+          <div class="stat-col">
+            <div class="stat-big" id="b2-cables-num">500+</div>
+            <div class="stat-sub">ACTIVE CABLES</div>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-col">
+            <div class="stat-big accent-crimson" id="b2-km-num">1.4M <span class="unit">km</span></div>
+            <div class="stat-sub">SPANNING EVERY OCEAN</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BEAT 3 CAPTIONS (Drafting Table Callouts) -->
+      <div id="cap-b3-title" class="editorial-block">
+        <div class="eyebrow crimson">ACTUAL SCALE · Ø 21 MM</div>
+        <div class="headline-md dark">Barely wider than a garden hose.</div>
+      </div>
+
+      <div id="b3-tag-caliper" class="drafting-tag crimson-tag">
+        <div class="tag-title">Ø 21 mm</div>
+        <div class="tag-sub">GARDEN-HOSE WIDTH</div>
+      </div>
+      <div id="b3-tag-steel" class="drafting-tag">
+        <div class="tag-title">STEEL ARMOR</div>
+        <div class="tag-sub">CRUSH &amp; ABRASION SHIELD</div>
+      </div>
+      <div id="b3-tag-copper" class="drafting-tag">
+        <div class="tag-title">COPPER SLEEVE</div>
+        <div class="tag-sub">HIGH-VOLTAGE REPEATER POWER</div>
+      </div>
+      <div id="b3-tag-glass" class="drafting-tag amber-tag">
+        <div class="tag-title">GLASS FIBERS</div>
+        <div class="tag-sub">HAIR-THIN · PULSING PURE LIGHT</div>
+      </div>
+
+      <!-- BEAT 4 CAPTIONS -->
+      <div id="cap-b4-danger" class="editorial-block">
+        <div class="eyebrow crimson-pill">70% OF SUBSEA FAULTS</div>
+        <div class="headline-md light">One dragging ship anchor<br />can snap a nation's lifeline.</div>
+      </div>
+
+      <div id="cap-b4-fault-tag" class="mono-callout crimson-border">
+        SIGNAL LOST · LINE SEVERED
+      </div>
+
+      <div id="cap-b4-repair" class="editorial-block">
+        <div class="eyebrow amber">DEEP-SEA RECOVERY</div>
+        <div class="headline-md light">Repair ships haul &amp; splice<br />glass threads at sea.</div>
+      </div>
+
+      <div id="cap-b4-splice-tag" class="mono-callout amber-border">
+        OPTICAL SPLICE · TRAFFIC RESTORED
+      </div>
+
+      <!-- BEAT 5 CLOSING PUNCH (Lower-third archival band exposing full glowing Earth above!) -->
+      <div id="cap-b5-takeaway">
+        <div class="closing-card">
+          <div class="closing-lines">
+            <span class="closing-line-1" id="b5-line1">The cloud isn't in the sky.</span>
+            <span class="closing-line-2" id="b5-line2">It sleeps on the <span class="italic-accent">ocean floor.</span></span>
+          </div>
+          <div class="closing-footer">
+            <span class="closing-rule"></span>
+            <span class="closing-meta">99% OF INTERCONTINENTAL DATA &nbsp;·&nbsp; 500+ CABLES &nbsp;·&nbsp; 1.4 MILLION KM</span>
+            <span class="closing-rule"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle bottom documentary progress / subtitle-free clean bar -->
+      <div id="bottom-caption-bar">
+        <span id="bottom-coord">38.90°N · 28.60°W</span>
+        <span class="bottom-sep">|</span>
+        <span id="bottom-note">ARCHIVAL CARTOGRAPHY · NATURAL EARTH</span>
+      </div>
+    </div>
+
+    <!-- Tactile Paper Grain Overlay -->
+    <canvas id="grain-overlay" width="1920" height="1080"></canvas>
+    <!-- Soft tactile archival paper transition veil between documentary plates -->
+    <div id="transition-veil"></div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

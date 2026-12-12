@@ -1,0 +1,405 @@
+{
+  "voice": "en-US-AndrewNeural",
+  "rate": "+2%",
+  "pitch": "-2Hz",
+  "fps": 30,
+  "total_duration": 30.0,
+  "total_frames": 900,
+  "beats": [
+    {
+      "id": "beat1_hook",
+      "text": "Forget satellites. Ninety-nine percent of intercontinental data runs along the ocean floor.",
+      "start": 0.2,
+      "end": 5.0799,
+      "duration": 4.8799,
+      "words": [
+        {
+          "word": "Forget",
+          "start": 0.3,
+          "end": 0.6554
+        },
+        {
+          "word": "satellites",
+          "start": 0.6677,
+          "end": 1.354
+        },
+        {
+          "word": "Ninety-nine",
+          "start": 1.7083,
+          "end": 2.2108
+        },
+        {
+          "word": "percent",
+          "start": 2.223,
+          "end": 2.5907
+        },
+        {
+          "word": "of",
+          "start": 2.603,
+          "end": 2.6888
+        },
+        {
+          "word": "intercontinental",
+          "start": 2.701,
+          "end": 3.375
+        },
+        {
+          "word": "data",
+          "start": 3.3873,
+          "end": 3.6201
+        },
+        {
+          "word": "runs",
+          "start": 3.6446,
+          "end": 3.8774
+        },
+        {
+          "word": "along",
+          "start": 3.8897,
+          "end": 4.1716
+        },
+        {
+          "word": "the",
+          "start": 4.1838,
+          "end": 4.2696
+        },
+        {
+          "word": "ocean",
+          "start": 4.2819,
+          "end": 4.5883
+        },
+        {
+          "word": "floor",
+          "start": 4.6005,
+          "end": 5.0049
+        }
+      ]
+    },
+    {
+      "id": "beat2_scale",
+      "text": "Over five hundred subsea cables span one point four million kilometers across every ocean.",
+      "start": 5.3999,
+      "end": 10.7104,
+      "duration": 5.3105,
+      "words": [
+        {
+          "word": "Over",
+          "start": 5.4999,
+          "end": 5.8185
+        },
+        {
+          "word": "five",
+          "start": 5.8308,
+          "end": 6.1372
+        },
+        {
+          "word": "hundred",
+          "start": 6.1494,
+          "end": 6.4067
+        },
+        {
+          "word": "subsea",
+          "start": 6.419,
+          "end": 6.8847
+        },
+        {
+          "word": "cables",
+          "start": 6.8969,
+          "end": 7.3749
+        },
+        {
+          "word": "span",
+          "start": 7.3994,
+          "end": 7.7303
+        },
+        {
+          "word": "one",
+          "start": 7.7426,
+          "end": 7.9999
+        },
+        {
+          "word": "point",
+          "start": 8.0121,
+          "end": 8.294
+        },
+        {
+          "word": "four",
+          "start": 8.3063,
+          "end": 8.5514
+        },
+        {
+          "word": "million",
+          "start": 8.5636,
+          "end": 8.9067
+        },
+        {
+          "word": "kilometers",
+          "start": 8.919,
+          "end": 9.495
+        },
+        {
+          "word": "across",
+          "start": 9.5195,
+          "end": 9.9607
+        },
+        {
+          "word": "every",
+          "start": 10.0219,
+          "end": 10.267
+        },
+        {
+          "word": "ocean",
+          "start": 10.2793,
+          "end": 10.6224
+        }
+      ]
+    },
+    {
+      "id": "beat3_cross_section",
+      "text": "Barely garden-hose wide, steel armor and copper shield hair-thin glass fibers pulsing pure light.",
+      "start": 11.0304,
+      "end": 16.814,
+      "duration": 5.7836,
+      "words": [
+        {
+          "word": "Barely",
+          "start": 11.1304,
+          "end": 11.4735
+        },
+        {
+          "word": "garden-hose",
+          "start": 11.4858,
+          "end": 12.0741
+        },
+        {
+          "word": "wide",
+          "start": 12.0863,
+          "end": 12.4662
+        },
+        {
+          "word": "steel",
+          "start": 12.8216,
+          "end": 13.1647
+        },
+        {
+          "word": "armor",
+          "start": 13.177,
+          "end": 13.5692
+        },
+        {
+          "word": "and",
+          "start": 13.6672,
+          "end": 13.7652
+        },
+        {
+          "word": "copper",
+          "start": 13.7774,
+          "end": 14.1941
+        },
+        {
+          "word": "shield",
+          "start": 14.2064,
+          "end": 14.4883
+        },
+        {
+          "word": "hair-thin",
+          "start": 14.5005,
+          "end": 14.9294
+        },
+        {
+          "word": "glass",
+          "start": 14.9417,
+          "end": 15.2848
+        },
+        {
+          "word": "fibers",
+          "start": 15.2971,
+          "end": 15.7505
+        },
+        {
+          "word": "pulsing",
+          "start": 15.7627,
+          "end": 16.1549
+        },
+        {
+          "word": "pure",
+          "start": 16.1672,
+          "end": 16.4123
+        },
+        {
+          "word": "light",
+          "start": 16.4245,
+          "end": 16.7431
+        }
+      ]
+    },
+    {
+      "id": "beat4_danger",
+      "text": "Yet one dragging ship anchor can snap a lifeline, sending deep-sea repair ships to haul and splice it.",
+      "start": 17.2,
+      "end": 22.7927,
+      "duration": 5.5927,
+      "words": [
+        {
+          "word": "Yet",
+          "start": 17.3,
+          "end": 17.5206
+        },
+        {
+          "word": "one",
+          "start": 17.5328,
+          "end": 17.6553
+        },
+        {
+          "word": "dragging",
+          "start": 17.6677,
+          "end": 18.0231
+        },
+        {
+          "word": "ship",
+          "start": 18.0353,
+          "end": 18.2804
+        },
+        {
+          "word": "anchor",
+          "start": 18.2927,
+          "end": 18.5991
+        },
+        {
+          "word": "can",
+          "start": 18.6113,
+          "end": 18.7829
+        },
+        {
+          "word": "snap",
+          "start": 18.7951,
+          "end": 19.126
+        },
+        {
+          "word": "a",
+          "start": 19.1383,
+          "end": 19.1873
+        },
+        {
+          "word": "lifeline",
+          "start": 19.1995,
+          "end": 19.8858
+        },
+        {
+          "word": "sending",
+          "start": 20.1677,
+          "end": 20.4496
+        },
+        {
+          "word": "deep-sea",
+          "start": 20.4618,
+          "end": 20.903
+        },
+        {
+          "word": "repair",
+          "start": 20.9152,
+          "end": 21.2829
+        },
+        {
+          "word": "ships",
+          "start": 21.2951,
+          "end": 21.5647
+        },
+        {
+          "word": "to",
+          "start": 21.577,
+          "end": 21.6628
+        },
+        {
+          "word": "haul",
+          "start": 21.675,
+          "end": 22.0304
+        },
+        {
+          "word": "and",
+          "start": 22.0427,
+          "end": 22.1285
+        },
+        {
+          "word": "splice",
+          "start": 22.1407,
+          "end": 22.5574
+        },
+        {
+          "word": "it",
+          "start": 22.5696,
+          "end": 22.7166
+        }
+      ]
+    },
+    {
+      "id": "beat5_takeaway",
+      "text": "The cloud isn't in the sky. It sleeps on the ocean floor.",
+      "start": 24.4,
+      "end": 27.804,
+      "duration": 3.404,
+      "words": [
+        {
+          "word": "The",
+          "start": 24.5,
+          "end": 24.6716
+        },
+        {
+          "word": "cloud",
+          "start": 24.6838,
+          "end": 25.0637
+        },
+        {
+          "word": "isn't",
+          "start": 25.076,
+          "end": 25.2721
+        },
+        {
+          "word": "in",
+          "start": 25.2843,
+          "end": 25.3333
+        },
+        {
+          "word": "the",
+          "start": 25.3456,
+          "end": 25.4069
+        },
+        {
+          "word": "sky",
+          "start": 25.4191,
+          "end": 25.8235
+        },
+        {
+          "word": "It",
+          "start": 26.178,
+          "end": 26.3496
+        },
+        {
+          "word": "sleeps",
+          "start": 26.3618,
+          "end": 26.7785
+        },
+        {
+          "word": "on",
+          "start": 26.7907,
+          "end": 26.852
+        },
+        {
+          "word": "the",
+          "start": 26.8642,
+          "end": 26.9622
+        },
+        {
+          "word": "ocean",
+          "start": 26.9745,
+          "end": 27.2931
+        },
+        {
+          "word": "floor",
+          "start": 27.3054,
+          "end": 27.7221
+        }
+      ]
+    }
+  ]
+}

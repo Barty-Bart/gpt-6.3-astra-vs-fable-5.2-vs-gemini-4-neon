@@ -1,0 +1,62 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Undersea cables — documentary explainer</title>
+<style>
+@font-face { font-family: "Fraunces"; src: url("fonts/fraunces-full-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; }
+@font-face { font-family: "Fraunces"; src: url("fonts/fraunces-full-italic.woff2") format("woff2"); font-weight: 100 900; font-style: italic; }
+@font-face { font-family: "Plex Mono"; src: url("fonts/plex-mono-400.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "Plex Mono"; src: url("fonts/plex-mono-500.woff2") format("woff2"); font-weight: 500; }
+@font-face { font-family: "Plex Mono"; src: url("fonts/plex-mono-600.woff2") format("woff2"); font-weight: 600; }
+
+:root {
+  --cream: #efe6d2; --ink: #23211e; --slate: #4e6772; --crimson: #c8362b; --amber: #f0a63a;
+}
+html, body { margin: 0; padding: 0; background: #111; overflow: hidden; }
+#stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #efe6d2; }
+#gl { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: block; }
+#overlay { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; }
+.scene-ui { position: absolute; inset: 0; display: none; }
+
+.cap { position: absolute; font-family: "Fraunces", serif; font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 0; font-weight: 640; letter-spacing: -0.012em; line-height: 1.04; color: var(--ink); white-space: nowrap; opacity: 0; will-change: transform, opacity; }
+.cap .line { display: block; overflow: hidden; padding: 0.06em 0.06em 0.16em 0.02em; margin: -0.06em 0 -0.16em 0; }
+.cap .w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.08em 0.02em 0.2em 0; margin: -0.08em 0.2em -0.2em 0; }
+.cap .w:last-child { margin-right: 0; }
+.cap .wi { display: inline-block; will-change: transform; }
+.cap .accent { color: var(--crimson); }
+.cap.on-dark { color: #f3ead6; }
+.cap.on-dark .accent { color: #f6b24a; }
+.cap.ink { mix-blend-mode: multiply; }
+.cap.italic { font-style: italic; font-weight: 480; }
+
+.mono { position: absolute; font-family: "Plex Mono", monospace; font-weight: 500; font-size: 26px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); white-space: nowrap; opacity: 0; }
+.mono.on-dark { color: #e9dfca; }
+.mono.crimson { color: var(--crimson); }
+.mono b { font-weight: 600; }
+.rule { position: absolute; height: 3px; background: var(--ink); transform-origin: left center; opacity: 0; }
+.rule.on-dark { background: #e9dfca; }
+.rule.crimson { background: var(--crimson); }
+
+/* chapter marker, top-left on every beat */
+.chapter { position: absolute; left: 100px; top: 70px; display: flex; align-items: center; gap: 20px; font-family: "Plex Mono", monospace; font-weight: 500; font-size: 27px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink); opacity: 0; }
+.chapter .num { font-weight: 600; }
+.chapter .bar { width: 60px; height: 3px; background: currentColor; transform-origin: left center; }
+.chapter.on-dark { color: #e9dfca; }
+
+/* callout label that tracks a 3-D point */
+.callout { position: absolute; opacity: 0; }
+.callout .tag { position: absolute; white-space: nowrap; font-family: "Plex Mono", monospace; font-weight: 600; font-size: 31px; letter-spacing: 0.13em; text-transform: uppercase; color: var(--ink); }
+.callout .sub { position: absolute; white-space: nowrap; font-family: "Fraunces", serif; font-style: italic; font-weight: 440; font-size: 33px; color: #4a4640; font-variation-settings: "opsz" 36; }
+.callout svg { position: absolute; left: 0; top: 0; overflow: visible; }
+svg.ov { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="gl" width="1920" height="1080"></canvas>
+  <div id="overlay"></div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

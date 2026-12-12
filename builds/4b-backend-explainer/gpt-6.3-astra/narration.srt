@@ -1,0 +1,41 @@
+1
+00:00:00,240 --> 00:00:03,361
+You click to check a price.
+What happens behind the screen?
+
+2
+00:00:03,781 --> 00:00:08,083
+DNS gives your browser the
+address of a nearby CDN edge.
+
+3
+00:00:08,443 --> 00:00:11,225
+The edge forwards your
+request to a load balancer.
+
+4
+00:00:11,605 --> 00:00:13,667
+It picks an available API server.
+
+5
+00:00:14,057 --> 00:00:16,642
+The server checks the cache.
+No price there?
+
+6
+00:00:17,072 --> 00:00:19,049
+It reads the price from the database.
+
+7
+00:00:20,289 --> 00:00:22,421
+The server queues a
+job to log the view.
+
+8
+00:00:23,441 --> 00:00:25,840
+You get the price without
+waiting for the worker.
+
+9
+00:00:27,350 --> 00:00:29,070
+Respond now. Log later.

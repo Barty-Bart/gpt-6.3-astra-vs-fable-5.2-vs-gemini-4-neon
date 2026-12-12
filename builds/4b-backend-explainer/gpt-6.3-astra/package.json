@@ -1,0 +1,20 @@
+{
+  "name": "backend-explainer",
+  "version": "1.0.0",
+  "description": "Systems Design — How a Modern Backend Works. A 30-second Three.js film.",
+  "scripts": {
+    "render": "sh render.sh",
+    "verify": ".venv/bin/python src/verify.py",
+    "test": "npm run verify"
+  },
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "playwright-core": "^1.58.2",
+    "simple-icons": "^13.21.0",
+    "three": "^0.180.0"
+  },
+  "private": true
+}

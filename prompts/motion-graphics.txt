@@ -1,0 +1,6 @@
+Build a 15-second, 1920x1080, 30 fps studio-grade motion-graphics product reveal MP4 with synced audio for a fictional minimalist mechanical macro pad called "K3 Dial" (anodized aluminum chassis, 3 tactile keys, 1 knurled brass rotary encoder, USB-C).
+Requirements:
+- Code-driven 2D/3D animation only (HTML Canvas, WebGL/Three.js, or Blender Python) — no AI video generators or stock video clips.
+- Download and mix real CC0/free sound effects (clicks, metallic dial ticks, sub bass hits, whooshes) timed to the motion, and credit every sound URL in CREDITS.md.
+- Focus on realistic physical easing, clean typography, strong lighting and composition, and zero flat 2D warping.
+- Render to out.mp4, inspect frames (or watch/listen to your own render if your model supports native video/audio), fix the weakest parts once, and save the final out.mp4.

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 96" fill="none">
+  <defs>
+    <pattern id="h" width="3.5" height="3" patternUnits="userSpaceOnUse"><path stroke="#106959" stroke-width=".95" d="M1 0v3"/></pattern>
+    <g id="coin" stroke="#152a2b" stroke-width="1.45" stroke-linejoin="round">
+      <path fill="#69d6b7" d="M-31 0v11a31 14 0 0 0 62 0V0Z"/>
+      <path stroke="none" fill="url(#h)" d="M-7 4v20Q26 25 30 12V1Z"/>
+      <ellipse rx="31" ry="14" fill="#c1f6df"/>
+      <ellipse rx="24" ry="10" fill="#9be9d0" stroke-width="1.1"/>
+      <path stroke-width="2.2" stroke-linecap="round" d="M8-3C3-6-9-4-7-1S6-1 7 1-2 6-9 3m13-9-8 12"/>
+    </g>
+  </defs>
+  <ellipse fill="#dceeea" cx="68" cy="71" rx="47" ry="14"/>
+  <use href="#coin" x="49" y="54"/>
+  <use href="#coin" x="49" y="42"/>
+  <use href="#coin" x="49" y="30"/>
+  <use href="#coin" x="81" y="58"/>
+  <path stroke="#16212b" stroke-width="1.55" stroke-linecap="round" d="M93 14v12m-6-6h12m9 9v7m-3.5-3.5h7m-103 14h4m-2.5 6 3-2m-3.5-10 3 2"/>
+</svg>

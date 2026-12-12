@@ -1,0 +1,35 @@
+Create a studio-grade, **30-second animated Documentary-Style Explainer video (`out.mp4`, 1920×1080, 30 fps)** explaining **How Undersea Internet Cables Power 99% of Global Traffic** *(tactile editorial documentary — paper-cut/layered depth, real map coordinates, glowing fiber-optic strands, cable-laying ship cross-section, and clean archival typography)*.
+
+Work autonomously inside this folder. Use **free tools only** (no paid APIs, no paid stock, no AI video generators). Deliver a clean, playable `out.mp4` with **full voiceover narration + timed sound effects**, plus all reproducible code and `CREDITS.md`.
+
+---
+
+## 1. Visual Direction (Tactile Documentary — Zero AI Slop)
+- **Engine:** Build using **Three.js** (or layered 3D Three.js + HTML/SVG camera planes) rendered deterministically frame-by-frame via headless Chromium/Playwright/Puppeteer and encoded with `ffmpeg` into `out.mp4` (`1920×1080`, `30 fps`).
+- **Look & Craft:**
+  - Warm archival/editorial documentary palette (textured cream paper, deep ink charcoal, muted ocean slate, one bold crimson/amber highlight accent) with subtle paper grain, realistic drop shadows, depth-of-field layering, and parallax 3D camera pans across layered cutouts.
+  - **STRICTLY NO AI SLOP:** No dark-navy neon glow boxes, no purple gradients, no floating emojis, no walls of tiny text, and no static PowerPoint slides.
+- **3D & Storytelling Beats (30 Seconds Exact, ±2s):**
+  - 5 crisp visual beats with smooth continuous camera motion and big readable documentary captions:
+    1. Hook (`0–4s`): Satellite myth crossed out -> zoom down into the ocean floor (`99%` of intercontinental data travels undersea).
+    2. Scale (`4–10s`): 3D layered world map tracing glowing subsea routes across oceans (`~1.4 million km` of cables).
+    3. Cross-Section (`10–17s`): 3D cutaway cylinder of a garden-hose-sized fiber cable (copper, steel armor, hair-thin glass fibers pulsing light).
+    4. Real Danger (`17–24s`): Ship anchor snag / deep-sea repair ship lifting cable from the seabed.
+    5. Takeaway (`24–30s`): Zoom back out to global pulse + crisp 1-line closing punch.
+
+---
+
+## 2. Voiceover & Sound Effects (100% Free Tools)
+- **Voiceover Narration:**
+  - Write a tight, punchy **~65–80 word** documentary narration script (natural human rhythm, zero robotic filler).
+  - Generate using a **free local/open neural TTS** (`edge-tts` preferred, or local `kokoro`/`piper`, falling back to macOS `say` only if offline). Time every camera cut and reveal to the exact spoken audio timestamps.
+- **Sound Effects & Mix:**
+  - Download free CC0/royalty-free SFX (Kenney.nl CC0, Mixkit, Freesound CC0) or craft clean layered procedural SFX (paper rustles, subtle underwater sonar/pulse, crisp whooshes, mechanical click) — mixed cleanly under the narration with `ffmpeg` loudness normalization (`loudnorm`) so the voice stays crystal clear.
+  - Credit the TTS voice and every SFX source URL & licence in `CREDITS.md`.
+
+---
+
+## 3. Verification & Deliverables
+- Render `out.mp4` (`1920×1080`, `30 fps`, H.264 + AAC stereo, ~28–32s).
+- Extract & inspect key frames across every beat (and watch/listen directly if your model supports native video/audio) to catch overlapping text, blank frames, or audio sync issues before finishing.
+- Deliver `out.mp4`, `script.txt`, `CREDITS.md`, `README.md`, and render scripts.

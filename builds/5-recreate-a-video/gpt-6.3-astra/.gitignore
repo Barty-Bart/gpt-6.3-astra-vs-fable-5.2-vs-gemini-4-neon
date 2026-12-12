@@ -1,0 +1,9 @@
+.ear/
+.speech/
+.venv/
+__pycache__/
+node_modules/
+assets/
+cache/
+review/
+frames/

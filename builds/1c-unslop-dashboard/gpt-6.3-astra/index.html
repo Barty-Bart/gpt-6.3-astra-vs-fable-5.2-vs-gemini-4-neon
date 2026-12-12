@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Revenue overview · NexaPulse</title>
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="dashboard.css">
+  <script src="dashboard.js" defer></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.7"/><path d="M2 20v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1m0-15.5a3.6 3.6 0 0 1 0 7m2 3a5 5 0 0 1 4 5V20"/></symbol>
+  <symbol id="layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7Zm-10 10 10 5 10-5M2 17l10 5 10-5"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="bell" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 5 2.5 6 2.5 7.5a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1C3.5 15 6 14 6 9Zm4 11.5q2 2 4 0"/></symbol>
+  <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4m8-4v4M3 10h18"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+  <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></symbol>
+  <symbol id="filter" viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+  <symbol id="line" viewBox="0 0 24 24"><path d="M3 17l6-7 5 4 7-9M3 21h18"/></symbol>
+  <symbol id="bars" viewBox="0 0 24 24"><path d="M5 20v-7m7 7V5m7 15V9" stroke-width="3"/></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="#overview" class="brand"><img src="assets/mark.svg" alt="" width="33" height="33">NexaPulse</a>
+    <nav aria-label="Main">
+      <a href="#overview" aria-current="page"><svg><use href="#grid"/></svg>Overview</a>
+      <a href="#accounts"><svg><use href="#users"/></svg>Accounts</a>
+      <a href="#plans"><svg><use href="#layers"/></svg>Plans</a>
+    </nav>
+    <div class="tools">
+      <button type="button" class="search" aria-label="Search accounts" aria-haspopup="dialog">
+        <svg><use href="#search"/></svg><span>Search accounts</span><kbd></kbd>
+      </button>
+      <button type="button" class="icon-btn notifications" aria-label="November notes" title="November notes" aria-haspopup="dialog">
+        <svg><use href="#bell"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="page-heading">
+    <h1>Revenue overview</h1>
+    <div class="date"><svg><use href="#calendar"/></svg>November 2026</div>
+    <button class="export"><svg><use href="#download"/></svg>Export<span> report</span></button>
+  </div>
+  <div class="dashboard">
+    <section class="trend panel" aria-labelledby="trend-title">
+      <div class="chart-header">
+        <div>
+          <h2 id="trend-title">Monthly recurring revenue <button class="info" aria-label="About monthly recurring revenue"><svg><use href="#info"/></svg></button></h2>
+          <div class="headline">
+            <strong>$142,850</strong>
+            <span class="delta"><svg><use href="#up"/></svg>14.2%</span> <span>vs Oct</span>
+          </div>
+        </div>
+        <div class="chart-controls">
+          <div class="chart-type" role="group" aria-label="Chart type">
+            <button data-type="line" aria-pressed="true" aria-label="Line chart" title="Line chart"><svg><use href="#line"/></svg></button>
+            <button data-type="bar" aria-pressed="false" aria-label="Bar chart" title="Bar chart"><svg><use href="#bars"/></svg></button>
+          </div>
+          <label class="range">
+            <select aria-label="Chart period">
+              <option value="7">May – Nov</option>
+              <option value="6">Jun – Nov</option>
+              <option value="3">Sep – Nov</option>
+            </select>
+            <svg><use href="#down"/></svg>
+          </label>
+        </div>
+      </div>
+      <div class="chart"></div>
+    </section>
+    <div class="metrics">
+      <section class="metric panel">
+        <div>
+          <h2>Paid workspaces</h2>
+          <strong>1,284</strong>
+          <p><span class="delta"><svg><use href="#up"/></svg>94</span> vs Oct</p>
+        </div>
+        <img src="assets/workspaces.svg" alt="">
+      </section>
+      <section class="metric panel">
+        <div>
+          <h2>Monthly churn <button class="info" aria-label="About monthly churn"><svg><use href="#info"/></svg></button></h2>
+          <strong>4.8%</strong>
+          <p><span class="delta bad"><svg><use href="#up"/></svg>1.1 pp</span> vs Oct</p>
+        </div>
+        <img src="assets/churn.svg" alt="">
+      </section>
+      <section class="metric panel">
+        <div>
+          <h2>Net revenue retention <button class="info" aria-label="About net revenue retention"><svg><use href="#info"/></svg></button></h2>
+          <strong>108.4%</strong>
+          <p><span class="delta">+8.4%</span> from existing accounts</p>
+        </div>
+        <img src="assets/retention.svg" alt="">
+      </section>
+    </div>
+
+    <section class="accounts panel" aria-labelledby="accounts-heading">
+      <div class="section-heading">
+        <h2 id="accounts-heading">Accounts to review <span class="count"></span></h2>
+        <div class="filters">
+          <button class="filter-btn" aria-expanded="false" aria-controls="filter-box"><svg><use href="#filter"/></svg>Filter</button>
+          <form id="filter-box" hidden>
+            <label>Status<select name="status"><option value="">All statuses</option><option>At risk</option><option>Upgrade ready</option><option>Watch</option></select></label>
+            <label>Plan<select name="plan"><option value="">All plans</option><option>Enterprise</option><option>Pro</option><option>Starter</option></select></label>
+            <div><button type="reset">Reset</button><button type="submit">Done</button></div>
+          </form>
+        </div>
+      </div>
+      <table>
+        <thead><tr><th>Account</th><th class="extra">Plan</th><th>MRR</th><th>Renewal</th><th class="extra">Reason for review</th><th>Status</th><th aria-label="Details"></th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p class="empty" hidden>No accounts match these filters. <button>Clear filters</button></p>
+    </section>
+
+    <section class="plans panel" aria-labelledby="plans-heading">
+      <div class="section-heading">
+        <h2 id="plans-heading">Revenue by plan</h2>
+        <a href="#plans" aria-label="View plan details" title="View plan details" class="icon-btn"><svg><use href="#right"/></svg></a>
+      </div>
+      <div class="breakdown"></div>
+      <p class="mix-note">Pro accounts make up <b>38%</b> of paid workspaces and bring in <b>51%</b> of monthly revenue.</p>
+    </section>
+
+    <section class="notes panel" aria-labelledby="notes-heading">
+      <div class="section-heading"><h2 id="notes-heading">November notes</h2></div>
+      <div class="notes-list">
+        <article><h3>Upcoming renewals</h3><p>19 annual contracts worth $38,600 renew in the next 21 days. Four accounts still have open P1 support tickets.</p></article>
+        <article><h3>Five-seat limit</h3><p>41% of accounts that cancelled did so within two weeks of reaching the five-seat limit.</p></article>
+        <article><h3>Slack setup</h3><p>Accounts that skip the Slack integration churn at 3.2 times the baseline rate. They represent $9,420 in monthly revenue at risk.</p></article>
+      </div>
+    </section>
+  </div>
+</main>
+<dialog aria-labelledby="dialog-heading">
+  <div class="section-heading"><h2 id="dialog-heading"></h2><button class="icon-btn close" aria-label="Close"><svg><use href="#close"/></svg></button></div>
+  <div class="dialog-content"></div>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,119 @@
+{
+  "fps": 30,
+  "total_frames": 450,
+  "duration_sec": 15.0,
+  "shots": [
+    {
+      "id": 1,
+      "name": "silhouette_reveal",
+      "start_f": 1,
+      "end_f": 78
+    },
+    {
+      "id": 2,
+      "name": "tactile_keys",
+      "start_f": 79,
+      "end_f": 186
+    },
+    {
+      "id": 3,
+      "name": "knurled_dial",
+      "start_f": 187,
+      "end_f": 288
+    },
+    {
+      "id": 4,
+      "name": "usbc_connect",
+      "start_f": 289,
+      "end_f": 354
+    },
+    {
+      "id": 5,
+      "name": "hero_lockup",
+      "start_f": 355,
+      "end_f": 450
+    }
+  ],
+  "events": {
+    "intro_sub_hit": 0.15,
+    "intro_light_whoosh": 0.45,
+    "cut_to_keys_whoosh": 2.55,
+    "key_presses": [
+      {
+        "key": 0,
+        "time": 3.15,
+        "frame": 95
+      },
+      {
+        "key": 1,
+        "time": 3.65,
+        "frame": 110
+      },
+      {
+        "key": 2,
+        "time": 4.15,
+        "frame": 125
+      },
+      {
+        "key": 0,
+        "time": 4.85,
+        "frame": 146
+      },
+      {
+        "key": 2,
+        "time": 5.2,
+        "frame": 156
+      }
+    ],
+    "cut_to_dial_whoosh": 6.15,
+    "dial_detents": [
+      {
+        "step": 1,
+        "time": 6.65,
+        "frame": 200,
+        "deg": -20.0
+      },
+      {
+        "step": 2,
+        "time": 6.95,
+        "frame": 209,
+        "deg": -40.0
+      },
+      {
+        "step": 3,
+        "time": 7.25,
+        "frame": 218,
+        "deg": -60.0
+      },
+      {
+        "step": 4,
+        "time": 7.55,
+        "frame": 227,
+        "deg": -80.0
+      },
+      {
+        "step": 5,
+        "time": 7.9,
+        "frame": 237,
+        "deg": -100.0
+      },
+      {
+        "step": 6,
+        "time": 8.25,
+        "frame": 248,
+        "deg": -120.0
+      }
+    ],
+    "dial_push_click": {
+      "time": 8.8,
+      "frame": 264
+    },
+    "cut_to_usbc_whoosh": 9.55,
+    "usbc_plug_snap": {
+      "time": 10.7,
+      "frame": 321
+    },
+    "cut_to_hero_whoosh": 11.75,
+    "hero_sub_drop": 11.95
+  }
+}

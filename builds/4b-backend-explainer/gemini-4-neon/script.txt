@@ -1,0 +1,19 @@
+# Systems Design: How a Modern Backend Works — Voiceover Script (77 words)
+
+[Beat 0: Hook & Click]
+What happens behind a single mouse click?
+
+[Beat 1: DNS / CDN & Load Balancer]
+First, DNS and a CDN edge route your request to a load balancer, spreading traffic across healthy servers.
+
+[Beat 2: API Server & Cache]
+An API server checks an in-memory Redis cache first—serving hot data in under a millisecond.
+
+[Beat 3: Database & Async Queue]
+On a miss, it queries PostgreSQL while sending slow background jobs to an async message queue.
+
+[Beat 4: Instant Response]
+The response races back to your browser, updating the screen instantly.
+
+[Beat 5: Closing Takeaway]
+One click. Seven layers. Under a hundred milliseconds.

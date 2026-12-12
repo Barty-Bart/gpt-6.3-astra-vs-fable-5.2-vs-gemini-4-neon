@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Revenue, November · NexaPulse</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%232c54e0'/%3E%3Cpath d='M3 9h2.4l1.5-4 2.1 6 1.5-3H13' fill='none' stroke='white' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #fcfcfa;
+    --raised: #ffffff;
+    --ink: #16181b;
+    --ink-2: #5b5f66;
+    --line: #e8e8e3;
+    --line-2: #d2d2cc;
+    --wash: rgba(22, 24, 27, 0.04);
+    --accent: #2c54e0;
+    --accent-soft: #dde4fa;
+    --bar-quiet: #b9bcc3;
+    --good: #0b7a35;
+    --bad: #c2302e;
+    --warn: #c98a0c;
+    --tip-bg: #16181b;
+    --tip-ink: #fcfcfa;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --bg: #111214;
+      --raised: #1b1c1f;
+      --ink: #ededea;
+      --ink-2: #a1a4aa;
+      --line: #25272b;
+      --line-2: #3b3e44;
+      --wash: rgba(255, 255, 255, 0.05);
+      --accent: #7f9cff;
+      --accent-soft: #262e4d;
+      --bar-quiet: #50545b;
+      --good: #5cc46a;
+      --bad: #f2736f;
+      --warn: #f0b429;
+      --tip-bg: #ededea;
+      --tip-ink: #111214;
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, p, dl, dd, ol, figure { margin: 0; }
+  ol { padding: 0; list-style: none; }
+  ::selection { background: var(--accent-soft); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+  .num { font-variant-numeric: tabular-nums; }
+  .good { color: var(--good); }
+  .bad { color: var(--bad); }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip-path: inset(50%); white-space: nowrap;
+  }
+
+  /* Top bar */
+  .bar { border-bottom: 1px solid var(--line); }
+  .bar .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -0.01em; }
+  .brand svg { display: block; }
+  .brand .crumb { color: var(--ink-2); font-weight: 400; }
+  .brand .crumb::before { content: "/"; margin-right: 10px; color: var(--line-2); }
+  .btn {
+    font: inherit; font-size: 13.5px; font-weight: 500; color: var(--ink);
+    background: var(--raised); border: 1px solid var(--line-2); border-radius: 7px;
+    padding: 6px 12px; cursor: pointer;
+    transition: background-color .12s, border-color .12s;
+  }
+  .btn:hover { border-color: var(--ink-2); }
+  .btn:active { background: var(--wash); }
+
+  /* Intro */
+  .intro { padding: 60px 0 52px; }
+  .eyebrow { font-size: 13.5px; color: var(--ink-2); margin-bottom: 14px; }
+  h1 {
+    font-size: clamp(30px, 4.4vw, 46px); line-height: 1.06; font-weight: 650;
+    letter-spacing: -0.024em; word-spacing: 0.04em; text-wrap: balance;
+  }
+  .lead {
+    margin-top: 18px; max-width: 62ch;
+    font-size: 17px; line-height: 1.55; color: var(--ink-2); text-wrap: pretty;
+  }
+  .lead b { font-weight: 500; color: var(--ink); }
+
+  /* Sections: a rail on the left, the content on the right */
+  .row {
+    display: grid; grid-template-columns: 300px minmax(0, 1fr); column-gap: 56px;
+    padding: 36px 0 44px; border-top: 1px solid var(--line);
+  }
+  .rail h2, .chart h2 { font-size: 15px; font-weight: 600; letter-spacing: -0.005em; }
+  .rail p, .chart-head p { margin-top: 6px; font-size: 14px; color: var(--ink-2); text-wrap: pretty; }
+
+  /* Headline number and the three supporting stats */
+  .label { font-size: 14px; color: var(--ink-2); }
+  .hero-val {
+    margin-top: 6px;
+    font-size: clamp(44px, 5vw, 56px); line-height: 1; font-weight: 650; letter-spacing: -0.035em;
+  }
+  .hero-delta { margin-top: 12px; font-size: 14px; color: var(--ink-2); }
+  .hero-delta b { font-weight: 600; }
+  .substats { margin-top: 30px; }
+  .substats > div {
+    display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 16px;
+    padding: 13px 0; border-top: 1px solid var(--line);
+  }
+  .substats dt { font-size: 14px; }
+  .substats .note { grid-column: 1; font-size: 13px; color: var(--ink-2); }
+  .substats .note b { font-weight: 500; }
+  .substats .val {
+    grid-column: 2; grid-row: 1 / span 2;
+    font-size: 22px; font-weight: 600; letter-spacing: -0.02em;
+  }
+
+  /* Chart */
+  .chart-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+  .seg { display: flex; flex: none; padding: 2px; border-radius: 8px; background: var(--wash); }
+  .seg button {
+    font: inherit; font-size: 12.5px; font-weight: 500; color: var(--ink-2);
+    background: none; border: 0; border-radius: 6px; padding: 4px 10px; cursor: pointer;
+  }
+  .seg button:hover { color: var(--ink); }
+  .seg button[aria-pressed="true"] {
+    color: var(--ink); background: var(--raised);
+    box-shadow: 0 0 0 1px var(--line), 0 1px 2px rgba(0, 0, 0, 0.06);
+  }
+  .view { margin-top: 28px; min-height: 284px; }
+  .plot { position: relative; height: 248px; margin: 8px 0 28px 44px; }
+  .grid span {
+    position: absolute; left: 0; right: 0; bottom: calc(var(--y) / 150 * 100%);
+    border-top: 1px solid var(--line);
+  }
+  .grid span[style*="--y:0"] { border-color: var(--line-2); }
+  .grid i {
+    position: absolute; right: 100%; top: -0.75em; padding-right: 10px;
+    font-style: normal; font-size: 12px; line-height: 1.5; color: var(--ink-2);
+    font-variant-numeric: tabular-nums; white-space: nowrap;
+  }
+  .cols { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(7, 1fr); }
+  .cols li { position: relative; border-radius: 6px 6px 0 0; cursor: default; }
+  .cols li:hover, .cols li:focus-visible { background: var(--wash); outline: 0; }
+  .cols li:focus-visible .col-bar { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .col-bar {
+    position: absolute; bottom: 0; left: 50%; width: min(24px, 56%); margin-left: max(-12px, -28%);
+    height: calc(var(--v) / 150000 * 100%);
+    background: var(--bar-quiet); border-radius: 4px 4px 0 0;
+    animation: rise .6s cubic-bezier(.2, .7, .2, 1) backwards;
+    animation-delay: calc(var(--i) * 45ms);
+  }
+  .cols .now .col-bar { background: var(--accent); }
+  .col-x {
+    position: absolute; top: 100%; left: 0; right: 0; margin-top: 8px;
+    text-align: center; font-size: 12px; color: var(--ink-2);
+  }
+  .cols .now .col-x { color: var(--ink); font-weight: 600; }
+  .col-val {
+    position: absolute; left: 50%; bottom: calc(var(--v) / 150000 * 100% + 7px);
+    transform: translateX(-50%); white-space: nowrap;
+    padding: 0 5px; background: var(--bg);
+    font-size: 12px; font-weight: 500; color: var(--ink-2); font-variant-numeric: tabular-nums;
+    transition: opacity .1s;
+  }
+  .cols .now .col-val { color: var(--ink); font-weight: 600; }
+  .cols li:hover .col-val, .cols li:focus-visible .col-val { opacity: 0; }
+  @keyframes rise { from { height: 0; } }
+
+  .tip {
+    position: absolute; z-index: 2; pointer-events: none;
+    transform: translateX(-50%); white-space: nowrap;
+    padding: 7px 10px 8px; border-radius: 7px;
+    background: var(--tip-bg); color: var(--tip-ink);
+    font-size: 12px; line-height: 1.35;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+    opacity: 0; transition: opacity .1s;
+  }
+  .tip.on { opacity: 1; }
+  .tip b { display: block; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .tip span { opacity: .72; }
+
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th {
+    padding: 0 16px 10px 0; text-align: left; vertical-align: bottom;
+    font-size: 12.5px; font-weight: 500; color: var(--ink-2);
+    border-bottom: 1px solid var(--line-2);
+  }
+  td { padding: 14px 16px 14px 0; vertical-align: top; border-bottom: 1px solid var(--line); }
+  th:last-child, td:last-child { padding-right: 0; }
+  th.r, td.r { text-align: right; }
+  td.r, .data td { font-variant-numeric: tabular-nums; }
+  .sub { display: block; font-size: 13px; color: var(--ink-2); }
+  .name { font-weight: 600; }
+
+  .data td { padding-top: 8px; padding-bottom: 8px; }
+  .data tr:last-child td { font-weight: 600; }
+
+  .plans th:nth-child(1) { width: 40%; }
+  .plans th:nth-child(2) { width: 23%; }
+  .plans th:nth-child(3) { width: 23%; }
+  .plans td:nth-child(2), .plans th:nth-child(2) { padding-right: 32px; }
+  .plans .price { margin-left: 6px; font-weight: 400; color: var(--ink-2); }
+  .metric-top { display: flex; justify-content: space-between; align-items: baseline; }
+  .metric-top .pct { font-size: 13px; color: var(--ink-2); }
+  .meter { height: 4px; margin-top: 8px; border-radius: 2px; background: var(--accent-soft); }
+  .meter span { display: block; height: 100%; width: calc(var(--p) * 1%); border-radius: 2px; background: var(--accent); }
+  .plans tfoot td { border-bottom: 0; font-weight: 600; }
+
+  .accounts tbody tr:hover td { background: var(--wash); }
+  .accounts td:first-child { width: 28%; }
+  .accounts td:last-child, .accounts th:last-child { padding-left: 12px; }
+  .accounts tfoot td { border-bottom: 0; color: var(--ink-2); font-size: 13px; }
+  .accounts tfoot .r { color: var(--ink); font-size: 14px; font-weight: 600; }
+  .status { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+  .status i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+  .status span { color: var(--ink); }
+  .status.risk { color: var(--bad); }
+  .status.watch { color: var(--warn); }
+  .status.watch i { background: none; box-shadow: inset 0 0 0 2px currentColor; }
+  .status.ready { color: var(--good); }
+
+  /* Findings */
+  .findings li {
+    display: grid; grid-template-columns: 128px minmax(0, 1fr); column-gap: 24px;
+    padding: 20px 0; border-top: 1px solid var(--line);
+  }
+  .findings li:first-child { padding-top: 0; border-top: 0; }
+  .findings li:last-child { padding-bottom: 0; }
+  .findings .fig { font-size: 30px; line-height: 1.1; font-weight: 650; letter-spacing: -0.03em; }
+  .findings h3 { font-size: 15px; font-weight: 600; }
+  .findings p { margin-top: 4px; max-width: 58ch; font-size: 14px; color: var(--ink-2); text-wrap: pretty; }
+
+  footer { border-top: 1px solid var(--line); }
+  footer .wrap {
+    display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+    padding-top: 20px; padding-bottom: 40px; font-size: 13px; color: var(--ink-2);
+  }
+
+  @media (max-width: 900px) {
+    .wrap { padding: 0 24px; }
+    .intro { padding: 44px 0 40px; }
+    .row { grid-template-columns: minmax(0, 1fr); row-gap: 28px; padding: 32px 0 36px; }
+  }
+  @media (max-width: 600px) {
+    .wrap { padding: 0 20px; }
+    .lead { font-size: 16px; }
+    .plot { margin-left: 40px; }
+    .cols .now .col-val { left: auto; right: 0; transform: none; }
+    .findings li { grid-template-columns: minmax(0, 1fr); row-gap: 8px; }
+
+    /* Tables fold into stacked rows */
+    .fold thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .fold tr { display: grid; gap: 4px 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .fold tfoot tr { border-bottom: 0; }
+    .fold td { padding: 0 !important; border: 0; width: auto !important; }
+    .fold tbody tr:hover td { background: none; }
+
+    .plans tr { grid-template-columns: 1fr 1fr auto; }
+    .plans td:first-child { grid-column: 1 / -1; margin-bottom: 6px; }
+    .plans td[data-l]::before { content: attr(data-l); display: block; font-size: 12.5px; color: var(--ink-2); }
+
+    .accounts tr { grid-template-columns: 1fr auto; }
+    .accounts td:nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
+    .accounts td:nth-child(3) { grid-column: 1; grid-row: 3; text-align: left; color: var(--ink-2); }
+    .accounts td:nth-child(3)::before { content: "Renews "; }
+    .accounts td:nth-child(4) { grid-column: 2; grid-row: 3; }
+    .accounts td:nth-child(4)::after { content: " MRR"; color: var(--ink-2); }
+    .accounts td:nth-child(5) { grid-column: 2; grid-row: 1; justify-self: end; }
+    .accounts tfoot td:first-child { grid-column: 1; grid-row: 1; }
+    .accounts tfoot td.r { grid-column: 2; grid-row: 1; }
+    .accounts tfoot td.r::after { content: none; }
+    .accounts tfoot td:empty { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .col-bar { animation: none; }
+    * { transition: none !important; }
+  }
+
+  @media print {
+    :root {
+      color-scheme: light;
+      --bg: #fff; --raised: #fff; --ink: #16181b; --ink-2: #5b5f66;
+      --line: #e8e8e3; --line-2: #d2d2cc; --wash: transparent;
+      --accent: #2c54e0; --accent-soft: #dde4fa; --bar-quiet: #b9bcc3;
+      --good: #0b7a35; --bad: #c2302e; --warn: #c98a0c;
+    }
+    body { font-size: 12px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .btn, .seg, .tip { display: none; }
+    .col-bar { animation: none; }
+    .intro { padding: 24px 0; }
+    .row { padding: 20px 0 24px; break-inside: avoid; grid-template-columns: 220px minmax(0, 1fr); column-gap: 32px; }
+    #mrr-table[hidden] { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <div class="brand">
+      <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true">
+        <rect width="16" height="16" rx="4" fill="var(--accent)"/>
+        <path d="M3 9h2.4l1.5-4 2.1 6 1.5-3H13" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>NexaPulse</span>
+      <span class="crumb">Revenue</span>
+    </div>
+    <button class="btn" id="export" type="button" title="Opens the print dialog. Choose “Save as PDF” to keep a copy.">Export report</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="intro">
+    <p class="eyebrow">November report</p>
+    <h1>Revenue jumped in November. So did churn.</h1>
+    <p class="lead">MRR rose <b>$17,750</b> to <b>$142,850</b>, more than the previous three months of growth combined, mostly on Pro upgrades. Logo churn climbed <b>1.1 points</b> to <b>4.8%</b>, and 19 annual renewals worth <b>$38,600</b> come due in the next 21 days.</p>
+  </section>
+
+  <section class="row" aria-label="Overview">
+    <div>
+      <p class="label">Monthly recurring revenue</p>
+      <p class="hero-val">$142,850</p>
+      <p class="hero-delta"><b class="good">+14.2%</b> vs October, up $17,750</p>
+
+      <dl class="substats">
+        <div>
+          <dt>Paid workspaces</dt>
+          <dd class="val">1,284</dd>
+          <dd class="note"><b class="good">+94</b> this month</dd>
+        </div>
+        <div>
+          <dt>Logo churn</dt>
+          <dd class="val">4.8%</dd>
+          <dd class="note"><b class="bad">+1.1 pts</b> vs October</dd>
+        </div>
+        <div>
+          <dt>Net revenue retention</dt>
+          <dd class="val">108.4%</dd>
+          <dd class="note"><b class="good">Healthy</b>, above 100%</dd>
+        </div>
+      </dl>
+    </div>
+
+    <figure class="chart" aria-labelledby="mrr-title">
+      <div class="chart-head">
+        <div>
+          <h2 id="mrr-title">MRR by month</h2>
+          <p>October added just $1,600. November added $17,750.</p>
+        </div>
+        <div class="seg" role="group" aria-label="Show as">
+          <button type="button" data-show="mrr-chart" aria-pressed="true">Chart</button>
+          <button type="button" data-show="mrr-table" aria-pressed="false">Table</button>
+        </div>
+      </div>
+
+      <div class="view" id="mrr-chart">
+        <div class="plot">
+          <div class="grid" aria-hidden="true">
+            <span style="--y:150"><i>$150K</i></span>
+            <span style="--y:100"><i>$100K</i></span>
+            <span style="--y:50"><i>$50K</i></span>
+            <span style="--y:0"><i>$0</i></span>
+          </div>
+          <ol class="cols">
+            <li tabindex="0" data-month="May" data-v="98400" style="--v:98400; --i:0"><span class="col-bar"></span><span class="col-val">$98.4K</span><span class="col-x">May</span></li>
+            <li tabindex="0" data-month="June" data-v="104200" style="--v:104200; --i:1"><span class="col-bar"></span><span class="col-x">Jun</span></li>
+            <li tabindex="0" data-month="July" data-v="111900" style="--v:111900; --i:2"><span class="col-bar"></span><span class="col-x">Jul</span></li>
+            <li tabindex="0" data-month="August" data-v="118000" style="--v:118000; --i:3"><span class="col-bar"></span><span class="col-x">Aug</span></li>
+            <li tabindex="0" data-month="September" data-v="123500" style="--v:123500; --i:4"><span class="col-bar"></span><span class="col-x">Sep</span></li>
+            <li tabindex="0" data-month="October" data-v="125100" style="--v:125100; --i:5"><span class="col-bar"></span><span class="col-x">Oct</span></li>
+            <li tabindex="0" data-month="November" data-v="142850" style="--v:142850; --i:6" class="now"><span class="col-bar"></span><span class="col-val">$142.85K</span><span class="col-x">Nov</span></li>
+          </ol>
+          <div class="tip" role="status"></div>
+        </div>
+      </div>
+
+      <div class="view" id="mrr-table" hidden>
+        <table class="data">
+          <thead>
+            <tr><th scope="col">Month</th><th scope="col" class="r">MRR</th><th scope="col" class="r">Change</th><th scope="col" class="r">Change, %</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>May</td><td class="r">$98,400</td><td class="r">–</td><td class="r">–</td></tr>
+            <tr><td>June</td><td class="r">$104,200</td><td class="r">+$5,800</td><td class="r">+5.9%</td></tr>
+            <tr><td>July</td><td class="r">$111,900</td><td class="r">+$7,700</td><td class="r">+7.4%</td></tr>
+            <tr><td>August</td><td class="r">$118,000</td><td class="r">+$6,100</td><td class="r">+5.5%</td></tr>
+            <tr><td>September</td><td class="r">$123,500</td><td class="r">+$5,500</td><td class="r">+4.7%</td></tr>
+            <tr><td>October</td><td class="r">$125,100</td><td class="r">+$1,600</td><td class="r">+1.3%</td></tr>
+            <tr><td>November</td><td class="r">$142,850</td><td class="r">+$17,750</td><td class="r">+14.2%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </figure>
+  </section>
+
+  <section class="row" aria-labelledby="act-title">
+    <div class="rail">
+      <h2 id="act-title">What to act on</h2>
+      <p>Three patterns in the churn and renewal data.</p>
+    </div>
+    <ol class="findings">
+      <li>
+        <div class="fig">41%</div>
+        <div>
+          <h3>The 5-seat limit is where accounts leave</h3>
+          <p>41% of churned accounts cancelled within 14 days of hitting it. An upgrade prompt at the limit is the first thing to test.</p>
+        </div>
+      </li>
+      <li>
+        <div class="fig">3.2×</div>
+        <div>
+          <h3>Skipping Slack triples churn</h3>
+          <p>Users who skip the Slack integration churn at 3.2× the baseline rate. That puts $9,420 a month at risk.</p>
+        </div>
+      </li>
+      <li>
+        <div class="fig">4 of 19</div>
+        <div>
+          <h3>Renewals are landing on open tickets</h3>
+          <p>19 annual renewals worth $38,600 are due in the next 21 days. Four of them have an unresolved P1 support ticket.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="row" aria-labelledby="plans-title">
+    <div class="rail">
+      <h2 id="plans-title">By plan</h2>
+      <p>Starter is 58% of accounts and 15% of MRR, and it churns fastest. Pro carries half the revenue.</p>
+    </div>
+    <table class="plans fold">
+      <thead>
+        <tr><th scope="col">Plan</th><th scope="col">Accounts</th><th scope="col">MRR</th><th scope="col" class="r">Monthly churn</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="name">Starter</span><span class="price">$29/mo</span><span class="sub">Highest ticket volume per dollar</span></td>
+          <td data-l="Accounts"><div class="metric-top"><span class="num">742</span><span class="pct num">58%</span></div><div class="meter" style="--p:57.8"><span></span></div></td>
+          <td data-l="MRR"><div class="metric-top"><span class="num">$21,518</span><span class="pct num">15%</span></div><div class="meter" style="--p:15.1"><span></span></div></td>
+          <td class="r" data-l="Churn">6.9%</td>
+        </tr>
+        <tr>
+          <td><span class="name">Pro</span><span class="price">$149/mo</span><span class="sub">Where most expansion comes from</span></td>
+          <td data-l="Accounts"><div class="metric-top"><span class="num">488</span><span class="pct num">38%</span></div><div class="meter" style="--p:38"><span></span></div></td>
+          <td data-l="MRR"><div class="metric-top"><span class="num">$72,712</span><span class="pct num">51%</span></div><div class="meter" style="--p:50.9"><span></span></div></td>
+          <td class="r" data-l="Churn">3.1%</td>
+        </tr>
+        <tr>
+          <td><span class="name">Enterprise</span><span class="price">$899/mo</span><span class="sub">4 accounts flagged for renewal risk</span></td>
+          <td data-l="Accounts"><div class="metric-top"><span class="num">54</span><span class="pct num">4%</span></div><div class="meter" style="--p:4.2"><span></span></div></td>
+          <td data-l="MRR"><div class="metric-top"><span class="num">$48,620</span><span class="pct num">34%</span></div><div class="meter" style="--p:34"><span></span></div></td>
+          <td class="r" data-l="Churn">0.9%</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td>All plans</td>
+          <td data-l="Accounts" class="num">1,284</td>
+          <td data-l="MRR" class="num">$142,850</td>
+          <td class="r" data-l="Churn">4.8%</td>
+        </tr>
+      </tfoot>
+    </table>
+  </section>
+
+  <section class="row" aria-labelledby="accounts-title">
+    <div class="rail">
+      <h2 id="accounts-title">Renewals to watch</h2>
+      <p>Five accounts renew between Dec&nbsp;19 and Jan&nbsp;3. Four need a call, and one is ready for a bigger plan.</p>
+    </div>
+    <table class="accounts fold">
+      <thead>
+        <tr><th scope="col">Account</th><th scope="col">Signal</th><th scope="col" class="r">Renews</th><th scope="col" class="r">MRR</th><th scope="col">Status</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="name">Kestrel Logistics</span><span class="sub">Enterprise</span></td>
+          <td>API timeout ticket open for 9 days</td>
+          <td class="r">Dec 19</td>
+          <td class="r">$1,798</td>
+          <td><span class="status risk"><i></i><span>At risk</span></span></td>
+        </tr>
+        <tr>
+          <td><span class="name">Harborline Health</span><span class="sub">Enterprise</span></td>
+          <td>Admin seats down from 18 to 6</td>
+          <td class="r">Dec 22</td>
+          <td class="r">$899</td>
+          <td><span class="status risk"><i></i><span>At risk</span></span></td>
+        </tr>
+        <tr>
+          <td><span class="name">Verve Studio Co</span><span class="sub">Pro</span></td>
+          <td>Hit the 5-seat limit twice this week</td>
+          <td class="r">Dec 26</td>
+          <td class="r">$298</td>
+          <td><span class="status ready"><i></i><span>Upgrade ready</span></span></td>
+        </tr>
+        <tr>
+          <td><span class="name">Bramble Freight</span><span class="sub">Enterprise</span></td>
+          <td>SSO setup ticket open for 6 days</td>
+          <td class="r">Dec 29</td>
+          <td class="r">$1,798</td>
+          <td><span class="status risk"><i></i><span>At risk</span></span></td>
+        </tr>
+        <tr>
+          <td><span class="name">Northpine Dental</span><span class="sub">Pro</span></td>
+          <td>Slack integration disconnected</td>
+          <td class="r">Jan 3</td>
+          <td class="r">$149</td>
+          <td><span class="status watch"><i></i><span>Watch</span></span></td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr><td>5 accounts</td><td></td><td></td><td class="r">$4,942</td><td></td></tr>
+      </tfoot>
+    </table>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>All figures in USD. Churn is monthly logo churn. Changes compare November with October.</span>
+    <span>NexaPulse</span>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const usd = n => '$' + Math.abs(n).toLocaleString('en-US');
+  const signed = (n, text) => (n < 0 ? '−' : '+') + text;
+
+  // Chart tooltip: same content on hover and on keyboard focus.
+  const cols = [...document.querySelectorAll('.cols li')];
+  const tip = document.querySelector('.tip');
+  const plot = document.querySelector('.plot');
+
+  cols.forEach((li, i) => {
+    const value = +li.dataset.v;
+    const prev = cols[i - 1];
+    let change = '';
+    if (prev) {
+      const diff = value - +prev.dataset.v;
+      const pct = Math.abs(diff / +prev.dataset.v * 100).toFixed(1) + '%';
+      change = `${signed(diff, usd(diff))} (${signed(diff, pct)}) vs ${prev.dataset.month}`;
+    }
+    li.setAttribute('aria-label', `${li.dataset.month}: ${usd(value)}${change ? ', ' + change : ''}`);
+
+    const show = () => {
+      const b = document.createElement('b');
+      b.textContent = usd(value);
+      const s = document.createElement('span');
+      s.textContent = change ? `${li.dataset.month} · ${change}` : li.dataset.month;
+      tip.replaceChildren(b, s);
+
+      const half = tip.offsetWidth / 2;
+      const centre = li.offsetLeft + li.offsetWidth / 2;
+      const min = half - parseFloat(getComputedStyle(plot).marginLeft); // may reach into the axis gutter
+      const max = plot.clientWidth - half;
+      tip.style.left = Math.max(min, Math.min(max, centre)) + 'px';
+      tip.style.bottom = li.querySelector('.col-bar').offsetHeight + 10 + 'px';
+      tip.classList.add('on');
+    };
+    const hide = () => tip.classList.remove('on');
+
+    li.addEventListener('pointerenter', show);
+    li.addEventListener('pointerleave', hide);
+    li.addEventListener('focus', show);
+    li.addEventListener('blur', hide);
+    li.addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
+  });
+
+  // Chart / table switch.
+  const switches = [...document.querySelectorAll('.seg button')];
+  switches.forEach(btn => btn.addEventListener('click', () => {
+    switches.forEach(b => {
+      const on = b === btn;
+      b.setAttribute('aria-pressed', on);
+      document.getElementById(b.dataset.show).hidden = !on;
+    });
+  }));
+
+  document.getElementById('export').addEventListener('click', () => window.print());
+})();
+</script>
+</body>
+</html>

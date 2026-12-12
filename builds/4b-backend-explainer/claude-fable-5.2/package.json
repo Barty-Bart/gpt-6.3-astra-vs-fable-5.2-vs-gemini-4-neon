@@ -1,0 +1,23 @@
+{
+  "name": "backend-explainer",
+  "version": "1.0.0",
+  "description": "30-second Three.js explainer: how a modern backend works",
+  "scripts": {
+    "build": "./make.sh",
+    "render": "node render.mjs",
+    "still": "node tools/still.mjs",
+    "assets": "node tools/build_assets.mjs"
+  },
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@fontsource/bricolage-grotesque": "^5.3.1",
+    "@fontsource/instrument-serif": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "opentype.js": "^1.3.4",
+    "playwright": "^1.66.0",
+    "simple-icons": "^16.40.0",
+    "three": "^0.187.0"
+  },
+  "private": true
+}

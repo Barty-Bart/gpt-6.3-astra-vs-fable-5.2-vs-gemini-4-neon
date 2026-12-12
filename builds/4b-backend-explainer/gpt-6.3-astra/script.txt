@@ -1,0 +1,9 @@
+You click to check a price. What happens behind the screen?
+DNS gives your browser the address of a nearby CDN edge.
+The edge forwards your request to a load balancer.
+It picks an available API server.
+The server checks the cache. No price there?
+It reads the price from the database.
+The server queues a job to log the view.
+You get the price without waiting for the worker.
+Respond now. Log later.

@@ -1,0 +1,19 @@
+{
+  "name": "reverse-engineer",
+  "version": "1.0.0",
+  "description": "Frame-accurate local rendering pipeline for the Astra reconstruction",
+  "scripts": {
+    "render": "./render.sh",
+    "build": "./build.sh",
+    "verify": ".venv/bin/python verify.py"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "playwright-core": "^1.66.0",
+    "three": "^0.187.0"
+  },
+  "private": true
+}

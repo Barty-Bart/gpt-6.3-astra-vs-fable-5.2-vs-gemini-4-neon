@@ -1,0 +1,879 @@
+{
+  "voice": "en-US-AndrewNeural",
+  "rate": "+7%",
+  "pitch": "+2Hz",
+  "total_duration": 24.587,
+  "fps": 30,
+  "total_frames": 738,
+  "beats": [
+    {
+      "id": "hook",
+      "text": "Why can you stare at a task for hours... without starting?",
+      "start": 0.25,
+      "speech_end": 3.025,
+      "end": 3.305,
+      "words": [
+        {
+          "word": "Why",
+          "start": 0.35,
+          "end": 0.5486,
+          "beat": "hook"
+        },
+        {
+          "word": "can",
+          "start": 0.5603,
+          "end": 0.6888,
+          "beat": "hook"
+        },
+        {
+          "word": "you",
+          "start": 0.7005,
+          "end": 0.7939,
+          "beat": "hook"
+        },
+        {
+          "word": "stare",
+          "start": 0.8056,
+          "end": 1.0626,
+          "beat": "hook"
+        },
+        {
+          "word": "at",
+          "start": 1.0743,
+          "end": 1.1444,
+          "beat": "hook"
+        },
+        {
+          "word": "a",
+          "start": 1.1561,
+          "end": 1.1911,
+          "beat": "hook"
+        },
+        {
+          "word": "task",
+          "start": 1.2028,
+          "end": 1.4948,
+          "beat": "hook"
+        },
+        {
+          "word": "for",
+          "start": 1.5065,
+          "end": 1.6234,
+          "beat": "hook"
+        },
+        {
+          "word": "hours",
+          "start": 1.635,
+          "end": 2.0205,
+          "beat": "hook"
+        },
+        {
+          "word": "without",
+          "start": 2.2542,
+          "end": 2.5346,
+          "beat": "hook"
+        },
+        {
+          "word": "starting",
+          "start": 2.5463,
+          "end": 2.885,
+          "beat": "hook"
+        }
+      ]
+    },
+    {
+      "id": "friction",
+      "text": "Because starting takes ten times more energy than continuing.",
+      "start": 3.305,
+      "speech_end": 6.1385,
+      "end": 6.3885,
+      "words": [
+        {
+          "word": "Because",
+          "start": 3.405,
+          "end": 3.7088,
+          "beat": "friction"
+        },
+        {
+          "word": "starting",
+          "start": 3.7205,
+          "end": 3.9892,
+          "beat": "friction"
+        },
+        {
+          "word": "takes",
+          "start": 4.0008,
+          "end": 4.2228,
+          "beat": "friction"
+        },
+        {
+          "word": "ten",
+          "start": 4.2345,
+          "end": 4.4565,
+          "beat": "friction"
+        },
+        {
+          "word": "times",
+          "start": 4.4681,
+          "end": 4.7602,
+          "beat": "friction"
+        },
+        {
+          "word": "more",
+          "start": 4.7719,
+          "end": 4.9938,
+          "beat": "friction"
+        },
+        {
+          "word": "energy",
+          "start": 5.0055,
+          "end": 5.2975,
+          "beat": "friction"
+        },
+        {
+          "word": "than",
+          "start": 5.3092,
+          "end": 5.4261,
+          "beat": "friction"
+        },
+        {
+          "word": "continuing",
+          "start": 5.4377,
+          "end": 5.9985,
+          "beat": "friction"
+        }
+      ]
+    },
+    {
+      "id": "twist",
+      "text": "The fix? The Two-Minute Rule.",
+      "start": 6.3885,
+      "speech_end": 8.4827,
+      "end": 8.7827,
+      "words": [
+        {
+          "word": "The",
+          "start": 6.4885,
+          "end": 6.6404,
+          "beat": "twist"
+        },
+        {
+          "word": "fix",
+          "start": 6.652,
+          "end": 7.096,
+          "beat": "twist"
+        },
+        {
+          "word": "The",
+          "start": 7.4315,
+          "end": 7.6067,
+          "beat": "twist"
+        },
+        {
+          "word": "Two-Minute",
+          "start": 7.6184,
+          "end": 8.0507,
+          "beat": "twist"
+        },
+        {
+          "word": "Rule",
+          "start": 8.0623,
+          "end": 8.3427,
+          "beat": "twist"
+        }
+      ]
+    },
+    {
+      "id": "slice",
+      "text": "Shrink any dreaded mountain down to a two-minute first step.",
+      "start": 8.7827,
+      "speech_end": 11.6862,
+      "end": 11.9262,
+      "words": [
+        {
+          "word": "Shrink",
+          "start": 8.8827,
+          "end": 9.2449,
+          "beat": "slice"
+        },
+        {
+          "word": "any",
+          "start": 9.3032,
+          "end": 9.4434,
+          "beat": "slice"
+        },
+        {
+          "word": "dreaded",
+          "start": 9.4551,
+          "end": 9.7355,
+          "beat": "slice"
+        },
+        {
+          "word": "mountain",
+          "start": 9.7472,
+          "end": 10.0276,
+          "beat": "slice"
+        },
+        {
+          "word": "down",
+          "start": 10.0392,
+          "end": 10.2846,
+          "beat": "slice"
+        },
+        {
+          "word": "to",
+          "start": 10.2962,
+          "end": 10.4014,
+          "beat": "slice"
+        },
+        {
+          "word": "a",
+          "start": 10.4131,
+          "end": 10.4949,
+          "beat": "slice"
+        },
+        {
+          "word": "two-minute",
+          "start": 10.5065,
+          "end": 10.9154,
+          "beat": "slice"
+        },
+        {
+          "word": "first",
+          "start": 10.9271,
+          "end": 11.2425,
+          "beat": "slice"
+        },
+        {
+          "word": "step",
+          "start": 11.2542,
+          "end": 11.5462,
+          "beat": "slice"
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "text": "Don't write the report\u2014open the doc. Don't run five miles\u2014tie your shoes.",
+      "start": 11.9262,
+      "speech_end": 16.3569,
+      "end": 16.6169,
+      "words": [
+        {
+          "word": "Don't",
+          "start": 12.0262,
+          "end": 12.2716,
+          "beat": "examples"
+        },
+        {
+          "word": "write",
+          "start": 12.2832,
+          "end": 12.4818,
+          "beat": "examples"
+        },
+        {
+          "word": "the",
+          "start": 12.4935,
+          "end": 12.5753,
+          "beat": "examples"
+        },
+        {
+          "word": "report",
+          "start": 12.587,
+          "end": 12.9959,
+          "beat": "examples"
+        },
+        {
+          "word": "open",
+          "start": 13.2762,
+          "end": 13.4865,
+          "beat": "examples"
+        },
+        {
+          "word": "the",
+          "start": 13.4982,
+          "end": 13.5683,
+          "beat": "examples"
+        },
+        {
+          "word": "doc",
+          "start": 13.58,
+          "end": 13.9422,
+          "beat": "examples"
+        },
+        {
+          "word": "Don't",
+          "start": 14.2777,
+          "end": 14.5113,
+          "beat": "examples"
+        },
+        {
+          "word": "run",
+          "start": 14.523,
+          "end": 14.6748,
+          "beat": "examples"
+        },
+        {
+          "word": "five",
+          "start": 14.6865,
+          "end": 14.9903,
+          "beat": "examples"
+        },
+        {
+          "word": "miles",
+          "start": 15.002,
+          "end": 15.3992,
+          "beat": "examples"
+        },
+        {
+          "word": "tie",
+          "start": 15.4809,
+          "end": 15.6211,
+          "beat": "examples"
+        },
+        {
+          "word": "your",
+          "start": 15.6328,
+          "end": 15.7496,
+          "beat": "examples"
+        },
+        {
+          "word": "shoes",
+          "start": 15.7613,
+          "end": 16.2169,
+          "beat": "examples"
+        }
+      ]
+    },
+    {
+      "id": "snowball",
+      "text": "Cross two minutes, friction vanishes, and momentum snowballs downhill.",
+      "start": 16.6169,
+      "speech_end": 20.3732,
+      "end": 20.6732,
+      "words": [
+        {
+          "word": "Cross",
+          "start": 16.7169,
+          "end": 17.1141,
+          "beat": "snowball"
+        },
+        {
+          "word": "two",
+          "start": 17.1258,
+          "end": 17.301,
+          "beat": "snowball"
+        },
+        {
+          "word": "minutes",
+          "start": 17.3127,
+          "end": 17.6982,
+          "beat": "snowball"
+        },
+        {
+          "word": "friction",
+          "start": 17.8034,
+          "end": 18.1305,
+          "beat": "snowball"
+        },
+        {
+          "word": "vanishes",
+          "start": 18.1422,
+          "end": 18.7029,
+          "beat": "snowball"
+        },
+        {
+          "word": "and",
+          "start": 18.8197,
+          "end": 18.9132,
+          "beat": "snowball"
+        },
+        {
+          "word": "momentum",
+          "start": 18.9249,
+          "end": 19.287,
+          "beat": "snowball"
+        },
+        {
+          "word": "snowballs",
+          "start": 19.2987,
+          "end": 19.801,
+          "beat": "snowball"
+        },
+        {
+          "word": "downhill",
+          "start": 19.8127,
+          "end": 20.2332,
+          "beat": "snowball"
+        }
+      ]
+    },
+    {
+      "id": "punchline",
+      "text": "Stop waiting for motivation. Just start for two minutes.",
+      "start": 20.6732,
+      "speech_end": 23.7371,
+      "end": 24.5871,
+      "words": [
+        {
+          "word": "Stop",
+          "start": 20.7732,
+          "end": 21.1354,
+          "beat": "punchline"
+        },
+        {
+          "word": "waiting",
+          "start": 21.1471,
+          "end": 21.369,
+          "beat": "punchline"
+        },
+        {
+          "word": "for",
+          "start": 21.3807,
+          "end": 21.4858,
+          "beat": "punchline"
+        },
+        {
+          "word": "motivation",
+          "start": 21.4975,
+          "end": 22.07,
+          "beat": "punchline"
+        },
+        {
+          "word": "Just",
+          "start": 22.4055,
+          "end": 22.6391,
+          "beat": "punchline"
+        },
+        {
+          "word": "start",
+          "start": 22.6508,
+          "end": 22.8494,
+          "beat": "punchline"
+        },
+        {
+          "word": "for",
+          "start": 22.8611,
+          "end": 22.9779,
+          "beat": "punchline"
+        },
+        {
+          "word": "two",
+          "start": 22.9896,
+          "end": 23.1765,
+          "beat": "punchline"
+        },
+        {
+          "word": "minutes",
+          "start": 23.1882,
+          "end": 23.5971,
+          "beat": "punchline"
+        }
+      ]
+    }
+  ],
+  "words": [
+    {
+      "word": "Why",
+      "start": 0.35,
+      "end": 0.5486,
+      "beat": "hook"
+    },
+    {
+      "word": "can",
+      "start": 0.5603,
+      "end": 0.6888,
+      "beat": "hook"
+    },
+    {
+      "word": "you",
+      "start": 0.7005,
+      "end": 0.7939,
+      "beat": "hook"
+    },
+    {
+      "word": "stare",
+      "start": 0.8056,
+      "end": 1.0626,
+      "beat": "hook"
+    },
+    {
+      "word": "at",
+      "start": 1.0743,
+      "end": 1.1444,
+      "beat": "hook"
+    },
+    {
+      "word": "a",
+      "start": 1.1561,
+      "end": 1.1911,
+      "beat": "hook"
+    },
+    {
+      "word": "task",
+      "start": 1.2028,
+      "end": 1.4948,
+      "beat": "hook"
+    },
+    {
+      "word": "for",
+      "start": 1.5065,
+      "end": 1.6234,
+      "beat": "hook"
+    },
+    {
+      "word": "hours",
+      "start": 1.635,
+      "end": 2.0205,
+      "beat": "hook"
+    },
+    {
+      "word": "without",
+      "start": 2.2542,
+      "end": 2.5346,
+      "beat": "hook"
+    },
+    {
+      "word": "starting",
+      "start": 2.5463,
+      "end": 2.885,
+      "beat": "hook"
+    },
+    {
+      "word": "Because",
+      "start": 3.405,
+      "end": 3.7088,
+      "beat": "friction"
+    },
+    {
+      "word": "starting",
+      "start": 3.7205,
+      "end": 3.9892,
+      "beat": "friction"
+    },
+    {
+      "word": "takes",
+      "start": 4.0008,
+      "end": 4.2228,
+      "beat": "friction"
+    },
+    {
+      "word": "ten",
+      "start": 4.2345,
+      "end": 4.4565,
+      "beat": "friction"
+    },
+    {
+      "word": "times",
+      "start": 4.4681,
+      "end": 4.7602,
+      "beat": "friction"
+    },
+    {
+      "word": "more",
+      "start": 4.7719,
+      "end": 4.9938,
+      "beat": "friction"
+    },
+    {
+      "word": "energy",
+      "start": 5.0055,
+      "end": 5.2975,
+      "beat": "friction"
+    },
+    {
+      "word": "than",
+      "start": 5.3092,
+      "end": 5.4261,
+      "beat": "friction"
+    },
+    {
+      "word": "continuing",
+      "start": 5.4377,
+      "end": 5.9985,
+      "beat": "friction"
+    },
+    {
+      "word": "The",
+      "start": 6.4885,
+      "end": 6.6404,
+      "beat": "twist"
+    },
+    {
+      "word": "fix",
+      "start": 6.652,
+      "end": 7.096,
+      "beat": "twist"
+    },
+    {
+      "word": "The",
+      "start": 7.4315,
+      "end": 7.6067,
+      "beat": "twist"
+    },
+    {
+      "word": "Two-Minute",
+      "start": 7.6184,
+      "end": 8.0507,
+      "beat": "twist"
+    },
+    {
+      "word": "Rule",
+      "start": 8.0623,
+      "end": 8.3427,
+      "beat": "twist"
+    },
+    {
+      "word": "Shrink",
+      "start": 8.8827,
+      "end": 9.2449,
+      "beat": "slice"
+    },
+    {
+      "word": "any",
+      "start": 9.3032,
+      "end": 9.4434,
+      "beat": "slice"
+    },
+    {
+      "word": "dreaded",
+      "start": 9.4551,
+      "end": 9.7355,
+      "beat": "slice"
+    },
+    {
+      "word": "mountain",
+      "start": 9.7472,
+      "end": 10.0276,
+      "beat": "slice"
+    },
+    {
+      "word": "down",
+      "start": 10.0392,
+      "end": 10.2846,
+      "beat": "slice"
+    },
+    {
+      "word": "to",
+      "start": 10.2962,
+      "end": 10.4014,
+      "beat": "slice"
+    },
+    {
+      "word": "a",
+      "start": 10.4131,
+      "end": 10.4949,
+      "beat": "slice"
+    },
+    {
+      "word": "two-minute",
+      "start": 10.5065,
+      "end": 10.9154,
+      "beat": "slice"
+    },
+    {
+      "word": "first",
+      "start": 10.9271,
+      "end": 11.2425,
+      "beat": "slice"
+    },
+    {
+      "word": "step",
+      "start": 11.2542,
+      "end": 11.5462,
+      "beat": "slice"
+    },
+    {
+      "word": "Don't",
+      "start": 12.0262,
+      "end": 12.2716,
+      "beat": "examples"
+    },
+    {
+      "word": "write",
+      "start": 12.2832,
+      "end": 12.4818,
+      "beat": "examples"
+    },
+    {
+      "word": "the",
+      "start": 12.4935,
+      "end": 12.5753,
+      "beat": "examples"
+    },
+    {
+      "word": "report",
+      "start": 12.587,
+      "end": 12.9959,
+      "beat": "examples"
+    },
+    {
+      "word": "open",
+      "start": 13.2762,
+      "end": 13.4865,
+      "beat": "examples"
+    },
+    {
+      "word": "the",
+      "start": 13.4982,
+      "end": 13.5683,
+      "beat": "examples"
+    },
+    {
+      "word": "doc",
+      "start": 13.58,
+      "end": 13.9422,
+      "beat": "examples"
+    },
+    {
+      "word": "Don't",
+      "start": 14.2777,
+      "end": 14.5113,
+      "beat": "examples"
+    },
+    {
+      "word": "run",
+      "start": 14.523,
+      "end": 14.6748,
+      "beat": "examples"
+    },
+    {
+      "word": "five",
+      "start": 14.6865,
+      "end": 14.9903,
+      "beat": "examples"
+    },
+    {
+      "word": "miles",
+      "start": 15.002,
+      "end": 15.3992,
+      "beat": "examples"
+    },
+    {
+      "word": "tie",
+      "start": 15.4809,
+      "end": 15.6211,
+      "beat": "examples"
+    },
+    {
+      "word": "your",
+      "start": 15.6328,
+      "end": 15.7496,
+      "beat": "examples"
+    },
+    {
+      "word": "shoes",
+      "start": 15.7613,
+      "end": 16.2169,
+      "beat": "examples"
+    },
+    {
+      "word": "Cross",
+      "start": 16.7169,
+      "end": 17.1141,
+      "beat": "snowball"
+    },
+    {
+      "word": "two",
+      "start": 17.1258,
+      "end": 17.301,
+      "beat": "snowball"
+    },
+    {
+      "word": "minutes",
+      "start": 17.3127,
+      "end": 17.6982,
+      "beat": "snowball"
+    },
+    {
+      "word": "friction",
+      "start": 17.8034,
+      "end": 18.1305,
+      "beat": "snowball"
+    },
+    {
+      "word": "vanishes",
+      "start": 18.1422,
+      "end": 18.7029,
+      "beat": "snowball"
+    },
+    {
+      "word": "and",
+      "start": 18.8197,
+      "end": 18.9132,
+      "beat": "snowball"
+    },
+    {
+      "word": "momentum",
+      "start": 18.9249,
+      "end": 19.287,
+      "beat": "snowball"
+    },
+    {
+      "word": "snowballs",
+      "start": 19.2987,
+      "end": 19.801,
+      "beat": "snowball"
+    },
+    {
+      "word": "downhill",
+      "start": 19.8127,
+      "end": 20.2332,
+      "beat": "snowball"
+    },
+    {
+      "word": "Stop",
+      "start": 20.7732,
+      "end": 21.1354,
+      "beat": "punchline"
+    },
+    {
+      "word": "waiting",
+      "start": 21.1471,
+      "end": 21.369,
+      "beat": "punchline"
+    },
+    {
+      "word": "for",
+      "start": 21.3807,
+      "end": 21.4858,
+      "beat": "punchline"
+    },
+    {
+      "word": "motivation",
+      "start": 21.4975,
+      "end": 22.07,
+      "beat": "punchline"
+    },
+    {
+      "word": "Just",
+      "start": 22.4055,
+      "end": 22.6391,
+      "beat": "punchline"
+    },
+    {
+      "word": "start",
+      "start": 22.6508,
+      "end": 22.8494,
+      "beat": "punchline"
+    },
+    {
+      "word": "for",
+      "start": 22.8611,
+      "end": 22.9779,
+      "beat": "punchline"
+    },
+    {
+      "word": "two",
+      "start": 22.9896,
+      "end": 23.1765,
+      "beat": "punchline"
+    },
+    {
+      "word": "minutes",
+      "start": 23.1882,
+      "end": 23.5971,
+      "beat": "punchline"
+    }
+  ]
+}

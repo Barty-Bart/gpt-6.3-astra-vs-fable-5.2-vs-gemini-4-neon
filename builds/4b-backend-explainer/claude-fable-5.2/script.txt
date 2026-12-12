@@ -1,0 +1,8 @@
+SYSTEMS DESIGN: HOW A MODERN BACKEND WORKS — voiceover script (78 words)
+
+[1  hook]      You click Buy. Here's what happens in the next two hundred milliseconds.
+[2  edge]      DNS finds the address. A CDN edge serves static files from nearby. The load balancer picks a healthy server.
+[3  api+cache] The API runs your logic, checking the cache first. A hit answers in a millisecond.
+[4  db+queue]  A miss goes to the database, the source of truth. Slow jobs, like emails, wait in a queue.
+[5  response]  The response races back, and your screen updates.
+[6  takeaway]  Many layers. Each with one job.

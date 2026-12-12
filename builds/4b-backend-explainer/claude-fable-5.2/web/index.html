@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How a modern backend works</title>
+<style>
+  @font-face { font-family: 'Bricolage'; font-weight: 500; src: url('/node_modules/@fontsource/bricolage-grotesque/files/bricolage-grotesque-latin-500-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Bricolage'; font-weight: 700; src: url('/node_modules/@fontsource/bricolage-grotesque/files/bricolage-grotesque-latin-700-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Bricolage'; font-weight: 800; src: url('/node_modules/@fontsource/bricolage-grotesque/files/bricolage-grotesque-latin-800-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Instrument'; font-style: italic; font-weight: 400; src: url('/node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2') format('woff2'); }
+  @font-face { font-family: 'JBMono'; font-weight: 500; src: url('/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'JBMono'; font-weight: 700; src: url('/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2') format('woff2'); }
+
+  :root { --ink: #2A2724; --muted: #8D857A; --terra: #D4552D; --sage: #2F8069; --amber: #C98A1E; --paper: #FBF8F2; }
+  html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #EEE7DB; }
+  #stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; }
+  #c { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: block; }
+  #vignette { position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse 78% 78% at 50% 52%, rgba(60,40,20,0) 62%, rgba(60,40,20,0.13) 100%); }
+  #ui { position: absolute; inset: 0; pointer-events: none; color: var(--ink); font-family: 'Bricolage', sans-serif;
+    -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
+
+  .cap { position: absolute; left: 100px; top: 78px; width: 1300px; }
+  .cap .kicker { font: 500 31px/1 'JBMono', monospace; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted);
+    display: flex; align-items: center; gap: 18px; height: 34px; will-change: transform, opacity; }
+  .cap .kicker b { color: var(--terra); font-weight: 700; }
+  .cap .kicker i { display: inline-block; width: 46px; height: 3px; background: var(--terra); border-radius: 2px; transform-origin: left center; }
+  .cap .line { display: block; overflow: hidden; padding: 0.06em 0 0.14em; margin-bottom: -0.16em; white-space: nowrap; }
+  .cap .head { margin-top: 20px; font-weight: 700; font-size: 92px; line-height: 1.02; letter-spacing: -0.028em; }
+  .cap .w { display: inline-block; white-space: pre; will-change: transform, opacity; }
+  .cap .acc { color: var(--terra); }
+  .cap .good { color: var(--sage); }
+  .cap .serif { font-family: 'Instrument', serif; font-style: italic; font-weight: 400; letter-spacing: -0.01em; font-size: 1.12em; line-height: 0.9; }
+
+  .cap.title { left: 112px; top: 290px; }
+  .cap.title .head { font-size: 122px; line-height: 0.98; letter-spacing: -0.035em; font-weight: 800; margin-top: 30px; }
+  .cap.title .sub { margin-top: 44px; font: 500 34px/1.25 'Bricolage', sans-serif; color: #5E574E; letter-spacing: -0.005em; }
+
+  .cap.outro { left: auto; top: auto; right: 104px; bottom: 96px; width: 1100px; text-align: right; }
+  .cap.outro .kicker { justify-content: flex-end; }
+  .cap.outro .head { font-size: 110px; font-weight: 800; letter-spacing: -0.035em; margin-top: 22px; line-height: 1.0; }
+
+  #timer { position: absolute; right: 100px; top: 80px; text-align: right; will-change: transform, opacity; }
+  #timer .lab { font: 500 28px/1 'JBMono', monospace; letter-spacing: 0.14em; color: var(--muted); text-transform: uppercase; }
+  #timer .val { margin-top: 14px; font: 700 78px/1 'JBMono', monospace; letter-spacing: -0.04em; color: var(--ink); font-variant-numeric: tabular-nums; }
+  #timer .val span { font-weight: 500; font-size: 40px; letter-spacing: 0; color: var(--muted); margin-left: 10px; }
+  #timer .bar { margin: 18px 0 0 auto; width: 300px; height: 6px; border-radius: 3px; background: rgba(42,39,36,0.12); overflow: hidden; }
+  #timer .bar i { display: block; height: 100%; width: 100%; background: var(--terra); border-radius: 3px; transform-origin: left center; }
+
+  .tag { position: absolute; left: 0; top: 0; padding: 15px 28px 15px 23px; border-radius: 999px; background: var(--paper);
+    box-shadow: 0 1px 0 rgba(255,255,255,0.9) inset, 0 10px 26px rgba(70,48,24,0.16), 0 0 0 1.5px rgba(42,39,36,0.10);
+    font: 700 38px/1 'JBMono', monospace; letter-spacing: -0.015em; color: var(--ink); white-space: nowrap;
+    display: flex; align-items: center; gap: 13px; transform-origin: 50% 100%; will-change: transform, opacity; }
+  .tag::after { content: ''; position: absolute; left: 50%; bottom: -8px; width: 18px; height: 18px; margin-left: -9px; background: var(--paper);
+    transform: rotate(45deg); border-radius: 3px; box-shadow: 1.5px 1.5px 0 rgba(42,39,36,0.10); }
+  .tag::before { content: ''; width: 18px; height: 18px; border-radius: 50%; background: var(--terra); flex: none; }
+  .tag.good::before { background: var(--sage); }
+  .tag.warn::before { background: var(--amber); }
+  .tag.good { color: #1F5E4C; }
+  .tag.warn { color: #8A5C0C; }
+  .tag em { font-style: normal; font-weight: 500; color: var(--muted); }
+</style>
+<script type="importmap">
+{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<div id="stage">
+  <canvas id="c"></canvas>
+  <div id="vignette"></div>
+  <div id="ui"></div>
+</div>
+<script type="module" src="/web/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,1813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Forkful — Freshly cooked meals, delivered chilled</title>
+<meta name="description" content="Thirty-two seasonal dishes cooked in small batches every week and delivered cold to your door. Ready in three minutes, never frozen." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --paper: #f5f0e7;
+    --paper-soft: #faf7f1;
+    --stone: #ebe3d5;
+    --ink: #1a1916;
+    --ink-soft: #35322c;
+    --muted: #655f55;
+    --rule: rgba(26, 25, 22, 0.14);
+    --rule-strong: rgba(26, 25, 22, 0.28);
+    --olive: #20271e;
+    --olive-ink: #f3ede2;
+    --olive-muted: #aba69a;
+    --olive-rule: rgba(243, 237, 226, 0.16);
+    --rust: #a64325;
+    --rust-dark: #88351c;
+    --serif: 'Newsreader', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+    --sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+    --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --max: 1240px;
+    --pad: clamp(20px, 4vw, 48px);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; background: var(--paper); }
+  body {
+    font-family: var(--sans);
+    color: var(--ink);
+    background: var(--paper);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+
+  :focus-visible {
+    outline: 1.5px solid var(--rust);
+    outline-offset: 3px;
+  }
+
+  .wrap {
+    width: min(var(--max), calc(100% - var(--pad) * 2));
+    margin: 0 auto;
+  }
+
+  .mono {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .serif { font-family: var(--serif); }
+  .tnum { font-variant-numeric: tabular-nums; }
+
+  /* BUTTONS */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 13px 24px;
+    font-size: 0.92rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    border-radius: 2px;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+  .btn-dark {
+    background: var(--ink);
+    color: var(--paper-soft);
+    border: 1px solid var(--ink);
+  }
+  .btn-dark:hover {
+    background: var(--rust);
+    border-color: var(--rust);
+  }
+  .btn-outline {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--rule-strong);
+  }
+  .btn-outline:hover {
+    border-color: var(--ink);
+    background: rgba(26, 25, 22, 0.04);
+  }
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.92rem;
+    font-weight: 500;
+    padding-bottom: 3px;
+    border-bottom: 1px solid var(--rule-strong);
+    transition: border-color 0.2s ease, color 0.2s ease;
+  }
+  .text-link:hover {
+    color: var(--rust);
+    border-color: var(--rust);
+  }
+
+  /* HEADER */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(245, 240, 231, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .nav-bar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    height: 68px;
+  }
+  .wordmark {
+    font-family: var(--serif);
+    font-size: 1.55rem;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    justify-self: start;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+  .nav-links a {
+    font-size: 0.88rem;
+    color: var(--muted);
+    transition: color 0.15s ease;
+  }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-actions {
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+  }
+  .nav-signin {
+    font-size: 0.88rem;
+    color: var(--muted);
+    transition: color 0.15s ease;
+  }
+  .nav-signin:hover { color: var(--ink); }
+  .nav-actions .btn {
+    padding: 9px 18px;
+    font-size: 0.86rem;
+  }
+  .nav-toggle {
+    display: none;
+    justify-self: end;
+    padding: 8px 0 8px 16px;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .mobile-drawer {
+    display: none;
+    border-top: 1px solid var(--rule);
+    background: var(--paper);
+    padding: 20px var(--pad) 28px;
+  }
+  .mobile-drawer.open { display: block; }
+  .mobile-drawer nav {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  .mobile-drawer nav a {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .mobile-drawer .drawer-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+
+  /* HERO */
+  .hero {
+    padding: 22px 0 clamp(64px, 8vw, 108px);
+  }
+  .dateline {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding-bottom: 18px;
+    margin-bottom: clamp(28px, 4vw, 52px);
+    border-bottom: 1px solid var(--rule);
+    color: var(--muted);
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    gap: clamp(32px, 5vw, 72px);
+    align-items: stretch;
+  }
+  .hero-copy {
+    padding-top: clamp(0px, 2vw, 24px);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(2.85rem, 5.4vw, 4.75rem);
+    line-height: 1.01;
+    letter-spacing: -0.028em;
+    color: var(--ink);
+    margin-bottom: 24px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--rust);
+  }
+  .hero-lead {
+    font-size: clamp(1rem, 1.25vw, 1.12rem);
+    line-height: 1.65;
+    color: var(--ink-soft);
+    max-width: 42ch;
+    margin-bottom: 34px;
+  }
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+    flex-wrap: wrap;
+    margin-bottom: 48px;
+  }
+  .hero-facts {
+    margin-top: auto;
+    padding-top: 22px;
+    border-top: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .fact-val {
+    font-family: var(--serif);
+    font-size: 1.55rem;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 4px;
+  }
+  .fact-label {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.35;
+  }
+
+  .hero-figure { margin: 0; }
+  .hero-frame {
+    overflow: hidden;
+    background: var(--stone);
+  }
+  .hero-frame img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+  .fig-caption {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 12px;
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+  .fig-caption .cap-num {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    flex: none;
+    padding-top: 2px;
+  }
+
+  /* SECTION HEADERS — EDITORIAL, LEFT-ALIGNED */
+  .section {
+    padding: clamp(68px, 8vw, 116px) 0;
+    border-top: 1px solid var(--rule);
+  }
+  .sec-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    margin-bottom: clamp(36px, 4.5vw, 56px);
+    flex-wrap: wrap;
+  }
+  .sec-kicker {
+    display: block;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+  .sec-title {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(2rem, 3.6vw, 3.15rem);
+    line-height: 1.06;
+    letter-spacing: -0.024em;
+    max-width: 18ch;
+  }
+  .sec-title em { font-style: italic; font-weight: 300; }
+  .sec-meta {
+    color: var(--muted);
+    font-size: 0.92rem;
+    max-width: 34ch;
+  }
+
+  /* MENU GALLERY */
+  .filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .filter-btn {
+    padding: 7px 14px;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border: 1px solid transparent;
+    border-radius: 2px;
+    transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+  }
+  .filter-btn:hover { color: var(--ink); }
+  .filter-btn[aria-pressed="true"] {
+    color: var(--ink);
+    border-color: var(--ink);
+    background: var(--paper-soft);
+  }
+
+  .featured-plates {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(24px, 3vw, 40px);
+    margin-bottom: clamp(48px, 6vw, 72px);
+  }
+  .plate-card {
+    display: flex;
+    flex-direction: column;
+    transition: opacity 0.25s ease;
+  }
+  .plate-card.is-dimmed {
+    opacity: 0.34;
+  }
+  .plate-img {
+    overflow: hidden;
+    background: var(--stone);
+    margin-bottom: 18px;
+  }
+  .plate-img img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .plate-card:hover .plate-img img {
+    transform: scale(1.028);
+  }
+  .plate-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .plate-head .mono { color: var(--muted); }
+  .plate-tag {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--rust);
+  }
+  .plate-card h3 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 1.48rem;
+    line-height: 1.18;
+    letter-spacing: -0.015em;
+    margin-bottom: 8px;
+  }
+  .plate-card p {
+    font-size: 0.92rem;
+    color: var(--muted);
+    line-height: 1.55;
+    margin-bottom: 16px;
+  }
+  .plate-macros {
+    margin-top: auto;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--ink-soft);
+    letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* PRINTED COMMISSARY MENU SHEET */
+  .menu-sheet {
+    background: var(--paper-soft);
+    border: 1px solid var(--rule);
+    padding: clamp(24px, 3.5vw, 44px);
+  }
+  .sheet-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding-bottom: 18px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--rule-strong);
+    flex-wrap: wrap;
+  }
+  .sheet-head h3 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 1.5rem;
+    letter-spacing: -0.015em;
+  }
+  .sheet-head .mono { color: var(--muted); }
+  .sheet-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(28px, 4.5vw, 64px);
+  }
+  .menu-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 16px;
+    align-items: baseline;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .menu-row[hidden] { display: none; }
+  .menu-row-name {
+    font-family: var(--serif);
+    font-size: 1.14rem;
+    line-height: 1.25;
+    margin-bottom: 3px;
+  }
+  .menu-row-desc {
+    font-size: 0.86rem;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+  .menu-row-meta {
+    text-align: right;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--ink-soft);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .menu-row-meta span {
+    display: block;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+  .sheet-foot {
+    margin-top: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 0.86rem;
+    color: var(--muted);
+  }
+
+  /* THE KITCHEN & HOW IT WORKS */
+  .kitchen-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+    gap: clamp(36px, 6vw, 88px);
+    align-items: start;
+  }
+  .kitchen-photo {
+    position: sticky;
+    top: 96px;
+  }
+  .kitchen-photo img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    background: var(--stone);
+  }
+  .kitchen-copy .sec-title {
+    max-width: 16ch;
+    margin-bottom: 24px;
+  }
+  .editorial-body {
+    display: grid;
+    gap: 18px;
+    font-size: 1.02rem;
+    line-height: 1.72;
+    color: var(--ink-soft);
+    max-width: 52ch;
+    margin-bottom: 48px;
+  }
+
+  .cadence-list {
+    border-top: 1px solid var(--rule-strong);
+  }
+  .cadence-item {
+    display: grid;
+    grid-template-columns: 58px minmax(0, 1fr);
+    gap: 16px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: baseline;
+  }
+  .cadence-num {
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    color: var(--rust);
+    letter-spacing: 0.06em;
+  }
+  .cadence-item h3 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 1.38rem;
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+  .cadence-item p {
+    font-size: 0.94rem;
+    color: var(--muted);
+    max-width: 46ch;
+    line-height: 1.6;
+  }
+
+  .kitchen-specs {
+    margin-top: 32px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 32px;
+  }
+  .spec-item dt {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+  .spec-item dd {
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+
+  /* DARK OLIVE INTERLUDE — MEMBER NOTES */
+  .voices {
+    background: var(--olive);
+    color: var(--olive-ink);
+    padding: clamp(72px, 9vw, 128px) 0;
+  }
+  .voices-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    gap: clamp(40px, 6vw, 88px);
+    align-items: start;
+  }
+  .lead-quote .mono {
+    color: var(--olive-muted);
+    margin-bottom: 24px;
+    display: block;
+  }
+  .lead-quote blockquote {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(1.75rem, 3.1vw, 2.55rem);
+    line-height: 1.24;
+    letter-spacing: -0.018em;
+    margin-bottom: 26px;
+  }
+  .lead-quote figcaption {
+    font-size: 0.9rem;
+    color: var(--olive-muted);
+  }
+  .lead-quote figcaption strong {
+    color: var(--olive-ink);
+    font-weight: 500;
+  }
+
+  .side-notes {
+    border-top: 1px solid var(--olive-rule);
+    padding-top: 28px;
+    display: grid;
+    gap: 32px;
+  }
+  .note-item blockquote {
+    font-family: var(--serif);
+    font-size: 1.16rem;
+    line-height: 1.48;
+    color: rgba(243, 237, 226, 0.9);
+    margin-bottom: 10px;
+  }
+  .note-item figcaption {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--olive-muted);
+  }
+
+  /* PRICING LEDGER */
+  .pricing-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+    gap: 32px;
+    align-items: end;
+    margin-bottom: clamp(40px, 5vw, 60px);
+  }
+  .pricing-head p {
+    font-size: 0.98rem;
+    color: var(--muted);
+    max-width: 44ch;
+    justify-self: end;
+  }
+
+  .plan-ledger {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--rule-strong);
+    border-bottom: 1px solid var(--rule-strong);
+  }
+  .plan-col {
+    padding: clamp(26px, 3vw, 40px) clamp(20px, 2.8vw, 34px);
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid var(--rule);
+    background: transparent;
+    transition: background-color 0.2s ease;
+    cursor: pointer;
+    position: relative;
+  }
+  .plan-col:last-child { border-right: none; }
+  .plan-col:hover { background: rgba(250, 247, 241, 0.65); }
+  .plan-col.is-selected {
+    background: var(--paper-soft);
+  }
+  .plan-col.is-selected::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 0;
+    right: 0;
+    height: 2.5px;
+    background: var(--rust);
+  }
+
+  .plan-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .plan-name {
+    font-family: var(--serif);
+    font-size: 1.55rem;
+    font-weight: 400;
+  }
+  .plan-note {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 0.88rem;
+    color: var(--rust);
+  }
+  .plan-price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .plan-price {
+    font-family: var(--serif);
+    font-size: 2.75rem;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+  }
+  .plan-unit {
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  .plan-first {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--rust);
+    letter-spacing: 0.04em;
+    margin-bottom: 22px;
+  }
+  .plan-desc {
+    font-size: 0.92rem;
+    color: var(--muted);
+    line-height: 1.55;
+    padding-bottom: 22px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .plan-details {
+    list-style: none;
+    display: grid;
+    gap: 10px;
+    margin-bottom: 30px;
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+  }
+  .plan-details li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .plan-details li span:last-child {
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .plan-col .btn {
+    margin-top: auto;
+    width: 100%;
+  }
+
+  .pricing-footnote {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-top: 18px;
+    font-size: 0.84rem;
+    color: var(--muted);
+  }
+
+  /* START / FIRST BOX INVITATION */
+  .invite-band {
+    background: var(--stone);
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    padding: clamp(56px, 7vw, 96px) 0;
+  }
+  .invite-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+    gap: clamp(32px, 5vw, 72px);
+    align-items: center;
+  }
+  .invite-copy h2 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(2rem, 3.6vw, 3.1rem);
+    line-height: 1.08;
+    letter-spacing: -0.024em;
+    margin: 12px 0 16px;
+  }
+  .invite-copy p {
+    color: var(--ink-soft);
+    max-width: 44ch;
+    font-size: 0.98rem;
+  }
+
+  .invite-box {
+    background: var(--paper-soft);
+    border: 1px solid var(--rule-strong);
+    padding: clamp(24px, 3vw, 36px);
+  }
+  .selected-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .selected-summary strong {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 1.25rem;
+  }
+  .selected-summary .mono { color: var(--rust); }
+
+  .invite-form {
+    display: grid;
+    gap: 14px;
+  }
+  .field-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.65fr);
+    gap: 12px;
+  }
+  .field label {
+    display: block;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .field input {
+    width: 100%;
+    padding: 12px 14px;
+    background: var(--paper);
+    border: 1px solid var(--rule-strong);
+    border-radius: 2px;
+    font: inherit;
+    font-size: 0.95rem;
+    color: var(--ink);
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+  .field input:focus {
+    outline: none;
+    border-color: var(--ink);
+    background: #fff;
+  }
+  .field input::placeholder { color: #968f83; }
+
+  .invite-submit-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+  }
+  .form-note {
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  .form-confirmation {
+    display: none;
+    padding: 16px 0 4px;
+    border-top: 1px solid var(--rule);
+    margin-top: 8px;
+    font-size: 0.92rem;
+    color: var(--ink);
+    line-height: 1.55;
+  }
+  .form-confirmation.visible { display: block; }
+  .form-confirmation code {
+    font-family: var(--mono);
+    font-size: 0.84rem;
+    background: var(--stone);
+    padding: 2px 6px;
+    border-radius: 2px;
+  }
+
+  /* FAQ */
+  .faq-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+    gap: clamp(32px, 5vw, 80px);
+    align-items: start;
+  }
+  .faq-aside {
+    position: sticky;
+    top: 96px;
+  }
+  .faq-aside .sec-title { margin-bottom: 14px; }
+  .faq-aside p {
+    font-size: 0.94rem;
+    color: var(--muted);
+    max-width: 30ch;
+    margin-bottom: 22px;
+  }
+
+  .faq-list {
+    border-top: 1px solid var(--rule-strong);
+  }
+  .faq-list details {
+    border-bottom: 1px solid var(--rule);
+  }
+  .faq-list summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 22px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 20px;
+    font-family: var(--serif);
+    font-size: 1.32rem;
+    line-height: 1.28;
+    letter-spacing: -0.01em;
+    transition: color 0.15s ease;
+  }
+  .faq-list summary:hover { color: var(--rust); }
+  .faq-list summary::-webkit-details-marker { display: none; }
+  .faq-list summary::after {
+    content: "+";
+    font-family: var(--mono);
+    font-size: 1rem;
+    color: var(--muted);
+    flex: none;
+    transition: transform 0.2s ease;
+  }
+  .faq-list details[open] summary::after {
+    content: "−";
+    color: var(--ink);
+  }
+  .faq-answer {
+    padding: 0 36px 24px 0;
+    font-size: 0.95rem;
+    color: var(--muted);
+    line-height: 1.68;
+    max-width: 58ch;
+  }
+
+  /* FOOTER */
+  footer {
+    background: #181c16;
+    color: #d8d2c6;
+    padding: clamp(56px, 7vw, 88px) 0 34px;
+  }
+  .foot-top {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr 1fr 1fr;
+    gap: 36px;
+    padding-bottom: 52px;
+    border-bottom: 1px solid var(--olive-rule);
+  }
+  .foot-brand .wordmark {
+    color: var(--olive-ink);
+    font-size: 1.85rem;
+    display: block;
+    margin-bottom: 14px;
+  }
+  .foot-brand p {
+    font-size: 0.9rem;
+    color: var(--olive-muted);
+    max-width: 30ch;
+    line-height: 1.6;
+  }
+  .foot-col h4 {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--olive-muted);
+    font-weight: 400;
+    margin-bottom: 16px;
+  }
+  .foot-col ul {
+    list-style: none;
+    display: grid;
+    gap: 10px;
+  }
+  .foot-col a {
+    font-size: 0.9rem;
+    color: rgba(243, 237, 226, 0.8);
+    transition: color 0.15s ease;
+  }
+  .foot-col a:hover { color: #fff; }
+  .foot-bottom {
+    padding-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 0.8rem;
+    color: var(--olive-muted);
+  }
+  .foot-legal {
+    display: flex;
+    gap: 20px;
+  }
+  .foot-legal a:hover { color: var(--olive-ink); }
+
+  /* SIGN-IN DIALOG */
+  dialog.signin-dialog {
+    margin: auto;
+    padding: 0;
+    width: min(420px, calc(100% - 32px));
+    background: var(--paper-soft);
+    color: var(--ink);
+    border: 1px solid var(--rule-strong);
+    border-radius: 2px;
+  }
+  dialog.signin-dialog::backdrop {
+    background: rgba(24, 28, 22, 0.55);
+    backdrop-filter: blur(4px);
+  }
+  .dialog-inner {
+    padding: 28px;
+  }
+  .dialog-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .dialog-head h3 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 1.5rem;
+  }
+  .dialog-close {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .dialog-close:hover { color: var(--ink); }
+
+  /* SUBTLE REVEAL */
+  .js-ready .reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .js-ready .reveal.in-view {
+    opacity: 1;
+    transform: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .js-ready .reveal { opacity: 1; transform: none; transition: none; }
+    .plate-card:hover .plate-img img { transform: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 980px) {
+    .hero-grid,
+    .kitchen-grid,
+    .voices-grid,
+    .pricing-head,
+    .invite-grid,
+    .faq-grid {
+      grid-template-columns: 1fr;
+    }
+    .pricing-head p { justify-self: start; }
+    .kitchen-photo,
+    .faq-aside { position: static; }
+    .kitchen-photo img { aspect-ratio: 4 / 3; }
+    .featured-plates { grid-template-columns: 1fr 1fr; }
+    .plan-ledger { grid-template-columns: 1fr; }
+    .plan-col {
+      border-right: none;
+      border-bottom: 1px solid var(--rule);
+    }
+    .plan-col:last-child { border-bottom: none; }
+    .foot-top { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 740px) {
+    .nav-bar { grid-template-columns: 1fr auto; }
+    .nav-links, .nav-actions { display: none; }
+    .nav-toggle { display: inline-block; }
+    .dateline { flex-direction: column; align-items: flex-start; gap: 4px; }
+    .hero-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .featured-plates,
+    .sheet-grid,
+    .kitchen-specs,
+    .field-row,
+    .foot-top {
+      grid-template-columns: 1fr;
+    }
+    .fig-caption { flex-direction: column; gap: 4px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a href="#" class="wordmark">Forkful</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#menu">This week</a>
+      <a href="#kitchen">The kitchen</a>
+      <a href="#pricing">Plans</a>
+      <a href="#faq">Questions</a>
+    </nav>
+    <div class="nav-actions">
+      <button type="button" class="nav-signin" id="open-signin">Sign in</button>
+      <a href="#start" class="btn btn-dark">Order a box</a>
+    </div>
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-drawer">Menu</button>
+  </div>
+  <div class="mobile-drawer" id="mobile-drawer">
+    <nav aria-label="Mobile">
+      <a href="#menu">This week</a>
+      <a href="#kitchen">The kitchen</a>
+      <a href="#pricing">Plans</a>
+      <a href="#faq">Questions</a>
+    </nav>
+    <div class="drawer-actions">
+      <a href="#start" class="btn btn-dark">Order a box</a>
+      <button type="button" class="btn btn-outline" id="open-signin-mobile">Sign in</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="dateline mono">
+        <span>Cooked Sunday &amp; Wednesday · Delivered chilled</span>
+        <span>Week 50 menu open · Cutoff Thu 11:59 pm</span>
+      </div>
+
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1>Real weeknight dinner, already <em>cooked.</em></h1>
+          <p class="lead hero-lead">
+            We roast, braise, and pack thirty-two dishes a week in small batches. Delivered cold in recyclable paper insulation, never frozen. Three minutes in a pan or microwave and dinner is on the table.
+          </p>
+          <div class="hero-actions">
+            <a href="#start" class="btn btn-dark">Build your box</a>
+            <a href="#menu" class="text-link">See this week's menu ↓</a>
+          </div>
+          <div class="hero-facts">
+            <div>
+              <div class="fact-val tnum">32</div>
+              <div class="fact-label">Dishes rotated every week</div>
+            </div>
+            <div>
+              <div class="fact-val tnum">3 min</div>
+              <div class="fact-label">Stovetop, oven, or microwave</div>
+            </div>
+            <div>
+              <div class="fact-val tnum">5 days</div>
+              <div class="fact-label">Fresh in your fridge, never frozen</div>
+            </div>
+          </div>
+        </div>
+
+        <figure class="hero-figure">
+          <div class="hero-frame">
+            <img
+              src="images/hero-table.jpg"
+              width="1152"
+              height="864"
+              alt="Stoneware bowl of charred honey-harissa chicken thighs over turmeric rice with blistered baby carrots, herbs, and chili-oil yogurt on an oak table beside a linen napkin and glass of sparkling water."
+            />
+          </div>
+          <figcaption class="fig-caption">
+            <span class="cap-num">NO. 01</span>
+            <span>Honey-harissa chicken thighs, turmeric rice, blistered carrots &amp; chili-oil yogurt — on the Week 50 menu.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- THIS WEEK'S MENU -->
+  <section class="section" id="menu">
+    <div class="wrap">
+      <div class="sec-top">
+        <div>
+          <span class="sec-kicker mono">Week 50 · Dec 14 – 20</span>
+          <h2 class="sec-title">On the menu <em>this week.</em></h2>
+        </div>
+        <div class="filter-bar" role="group" aria-label="Filter menu by diet">
+          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All dishes</button>
+          <button type="button" class="filter-btn" data-filter="high-protein" aria-pressed="false">High protein</button>
+          <button type="button" class="filter-btn" data-filter="plant" aria-pressed="false">Plant-based</button>
+          <button type="button" class="filter-btn" data-filter="under-550" aria-pressed="false">Under 550 kcal</button>
+        </div>
+      </div>
+
+      <div class="featured-plates">
+        <article class="plate-card reveal" data-tags="high-protein under-550">
+          <div class="plate-img">
+            <img
+              src="images/dish-harissa.jpg"
+              width="1152"
+              height="864"
+              loading="lazy"
+              alt="Honey-Harissa Chicken Bowl with turmeric rice, charred heirloom carrots, yogurt drizzle, and cilantro in a speckled ceramic bowl."
+            />
+          </div>
+          <div class="plate-head">
+            <span class="mono">01 / Chicken</span>
+            <span class="plate-tag">High protein · GF</span>
+          </div>
+          <h3>Honey-Harissa Chicken</h3>
+          <p>Charred boneless thighs brushed with rose harissa and wildflower honey over turmeric basmati, blistered heirloom carrots, and thick yogurt.</p>
+          <div class="plate-macros">540 kcal · 42g protein · 18g fat</div>
+        </article>
+
+        <article class="plate-card reveal" data-tags="plant under-550">
+          <div class="plate-img">
+            <img
+              src="images/dish-soba.jpg"
+              width="1152"
+              height="864"
+              loading="lazy"
+              alt="Charcoal ceramic bowl of buckwheat soba noodles with ginger-miso glaze, seared baby bok choy, edamame, scallions, and toasted sesame seeds."
+            />
+          </div>
+          <div class="plate-head">
+            <span class="mono">02 / Noodles</span>
+            <span class="plate-tag">Plant-based</span>
+          </div>
+          <h3>Miso Greens &amp; Buckwheat Soba</h3>
+          <p>Chewy soba noodles dressed in red miso, grated ginger, and toasted sesame, finished with seared baby bok choy, shelled edamame, and scallion.</p>
+          <div class="plate-macros">470 kcal · 21g protein · 14g fat</div>
+        </article>
+
+        <article class="plate-card reveal" data-tags="high-protein">
+          <div class="plate-img">
+            <img
+              src="images/dish-steak.jpg"
+              width="1152"
+              height="864"
+              loading="lazy"
+              alt="Sliced medium-rare smoky chipotle sirloin steak with charred sweet corn, stewed black beans, pickled red onions, cilantro-lime rice, and charred lime."
+            />
+          </div>
+          <div class="plate-head">
+            <span class="mono">03 / Beef</span>
+            <span class="plate-tag">High protein · GF</span>
+          </div>
+          <h3>Smoky Chipotle Sirloin</h3>
+          <p>Cast-iron seared sirloin sliced against the grain, served with charred sweet corn, epazote black beans, pickled red onion, and cilantro-lime rice.</p>
+          <div class="plate-macros">610 kcal · 45g protein · 22g fat</div>
+        </article>
+      </div>
+
+      <div class="menu-sheet reveal">
+        <div class="sheet-head">
+          <h3>Also cooking in the commissary</h3>
+          <span class="mono" id="menu-count">Showing 8 of 29 additional dishes</span>
+        </div>
+        <div class="sheet-grid" id="sheet-grid">
+          <div class="menu-row" data-tags="high-protein under-550">
+            <div>
+              <div class="menu-row-name">Sumac-Roasted Salmon &amp; Herbed Farro</div>
+              <div class="menu-row-desc">Crisp-skin Atlantic salmon, warm farro with dill and preserved lemon, charred fennel.</div>
+            </div>
+            <div class="menu-row-meta">520 kcal<span>39g protein · DF</span></div>
+          </div>
+
+          <div class="menu-row" data-tags="plant under-550">
+            <div>
+              <div class="menu-row-name">Coconut Green Curry &amp; Seared Tofu</div>
+              <div class="menu-row-desc">House curry paste, Thai basil, sugar snap peas, pressed tofu, jasmine rice.</div>
+            </div>
+            <div class="menu-row-meta">490 kcal<span>22g protein · V / GF</span></div>
+          </div>
+
+          <div class="menu-row" data-tags="high-protein">
+            <div>
+              <div class="menu-row-name">Braised Short Rib &amp; Polenta</div>
+              <div class="menu-row-desc">Eight-hour red wine braise, stone-ground cornmeal, gremolata, roasted shallots.</div>
+            </div>
+            <div class="menu-row-meta">640 kcal<span>41g protein · GF</span></div>
+          </div>
+
+          <div class="menu-row" data-tags="plant under-550">
+            <div>
+              <div class="menu-row-name">Charred Broccoli Rabe Orecchiette</div>
+              <div class="menu-row-desc">Bronze-die pasta, garlic confit, toasted sourdough crumbs, Calabrian chili oil.</div>
+            </div>
+            <div class="menu-row-meta">510 kcal<span>18g protein · V</span></div>
+          </div>
+
+          <div class="menu-row" data-tags="high-protein under-550">
+            <div>
+              <div class="menu-row-name">Lemon-Oregano Turkey Meatballs</div>
+              <div class="menu-row-desc">Pan-browned meatballs, toasted orzo, roasted zucchini, dill tzatziki on the side.</div>
+            </div>
+            <div class="menu-row-meta">530 kcal<span>40g protein</span></div>
+          </div>
+
+          <div class="menu-row" data-tags="plant under-550">
+            <div>
+              <div class="menu-row-name">Roast Maitake &amp; Miso-Butter Rice</div>
+              <div class="menu-row-desc">Crisped hen-of-the-woods mushrooms, cultured cashew butter, charred scallions, nori.</div>
+            </div>
+            <div class="menu-row-meta">460 kcal<span>16g protein · V / GF</span></div>
+          </div>
+
+          <div class="menu-row" data-tags="high-protein">
+            <div>
+              <div class="menu-row-name">Chicken Milanese &amp; Fennel Slaw</div>
+              <div class="menu-row-desc">Almond-crusted cutlet, shaved fennel, Castelfranco radicchio, lemon caper vinaigrette.</div>
+            </div>
+            <div class="menu-row-meta">570 kcal<span>44g protein · GF</span></div>
+          </div>
+
+          <div class="menu-row" data-tags="high-protein under-550">
+            <div>
+              <div class="menu-row-name">Black Pepper Pork &amp; Crispy Rice</div>
+              <div class="menu-row-desc">Caramelized pork shoulder, pickled daikon, steamed greens, nuoc cham on the side.</div>
+            </div>
+            <div class="menu-row-meta">540 kcal<span>36g protein · DF</span></div>
+          </div>
+        </div>
+        <div class="sheet-foot">
+          <span>Full allergen &amp; ingredient cards are printed on every tray sleeve.</span>
+          <a href="#start" class="text-link">See all 32 dishes when you build your box →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE KITCHEN & HOW IT WORKS -->
+  <section class="section" id="kitchen">
+    <div class="wrap kitchen-grid">
+      <figure class="kitchen-photo reveal">
+        <img
+          src="images/kitchen-prep.jpg"
+          width="864"
+          height="1152"
+          loading="lazy"
+          alt="A cook in an olive canvas apron spooning herb salsa verde over seared chicken thighs and roasted vegetables on a sheet pan in morning kitchen light."
+        />
+        <figcaption class="fig-caption">
+          <span class="cap-num">6:40 AM</span>
+          <span>Finishing sheet pans with salsa verde before trays are blast-chilled and sealed for Sunday routes.</span>
+        </figcaption>
+      </figure>
+
+      <div class="kitchen-copy">
+        <span class="sec-kicker mono">The kitchen</span>
+        <h2 class="sec-title">Cooked like a neighborhood restaurant, packed for <em>Tuesday night.</em></h2>
+        <div class="editorial-body">
+          <p>
+            Most delivered meals taste like airline food because they're steamed inside plastic pouches and engineered for a three-week shelf life. We do the opposite. We roast vegetables hard on sheet pans, reduce stocks from browned bones, sear proteins in small runs, and keep bright sauces separate so herbs stay green until you eat.
+          </p>
+          <p>
+            Everything is cooked within twenty-four hours of leaving the kitchen, rapidly chilled (never frozen), and sealed into unbleached plant-fiber trays you can warm in a skillet, a 375° oven, or the microwave.
+          </p>
+        </div>
+
+        <div class="cadence-list">
+          <div class="cadence-item reveal">
+            <span class="cadence-num">01</span>
+            <div>
+              <h3>Choose your weekly count</h3>
+              <p>Start with six, ten, or sixteen meals. Skip any week from your phone before Thursday midnight, or cancel in two clicks without talking to anyone.</p>
+            </div>
+          </div>
+          <div class="cadence-item reveal">
+            <span class="cadence-num">02</span>
+            <div>
+              <h3>Pick your plates, or leave it to the kitchen</h3>
+              <p>Filter thirty-two weekly dishes by high-protein, plant-based, dairy-free, or gluten-free. If you forget to pick before cutoff, we pack to your saved preferences.</p>
+            </div>
+          </div>
+          <div class="cadence-item reveal">
+            <span class="cadence-num">03</span>
+            <div>
+              <h3>Cold at your door, hot in three minutes</h3>
+              <p>Boxes arrive Sunday or Wednesday in curbside-recyclable paper insulation with reusable gel packs. Every dish holds cleanly in the fridge for five days.</p>
+            </div>
+          </div>
+        </div>
+
+        <dl class="kitchen-specs">
+          <div class="spec-item">
+            <dt>Sourcing</dt>
+            <dd>Produce pulled weekly from regional growers; antibiotic-free poultry and pasture-raised beef.</dd>
+          </div>
+          <div class="spec-item">
+            <dt>Nutrition</dt>
+            <dd>Balanced macros reviewed with registered dietitians; zero seed-oil glazes or artificial preservatives.</dd>
+          </div>
+          <div class="spec-item">
+            <dt>Packaging</dt>
+            <dd>PFAS-free molded fiber trays and paper-insulated shippers that break down flat for curbside recycling.</dd>
+          </div>
+          <div class="spec-item">
+            <dt>Cutoff</dt>
+            <dd>Edit, swap dishes, or pause any delivery up to 48 hours before your box leaves the kitchen.</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- VOICES — DEEP OLIVE BAND -->
+  <section class="voices" aria-label="Member notes">
+    <div class="wrap voices-grid">
+      <figure class="lead-quote reveal">
+        <span class="mono">From the table</span>
+        <blockquote>
+          “I used to spend $45 on lukewarm takeout every Wednesday because I got home at nine with nothing prepped. Having the harissa chicken or the soba waiting in the fridge changed my whole week. It actually tastes like someone cooked it.”
+        </blockquote>
+        <figcaption><strong>Maya R.</strong> — Architect, Brooklyn · 10-meal box since 2024</figcaption>
+      </figure>
+
+      <div class="side-notes reveal">
+        <figure class="note-item">
+          <blockquote>
+            “The steak is still pink in the center after reheating in a pan, and the sauces come in their own little cups. That one detail tells you everything about the kitchen.”
+          </blockquote>
+          <figcaption>David K. · Surgical resident, Boston</figcaption>
+        </figure>
+        <figure class="note-item">
+          <blockquote>
+            “We do the sixteen-meal box with two kids under four. Half goes to weekday lunches, half saves us on the nights nobody has the energy to chop an onion.”
+          </blockquote>
+          <figcaption>Hannah &amp; Ben T. · Portland</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="section" id="pricing">
+    <div class="wrap">
+      <div class="pricing-head">
+        <div>
+          <span class="sec-kicker mono">Weekly plans</span>
+          <h2 class="sec-title">Simple per-meal pricing, <em>free delivery</em> on every box.</h2>
+        </div>
+        <p>Every plan opens the full thirty-two-dish menu. Select a box size below to preview your first week at 40% off.</p>
+      </div>
+
+      <div class="plan-ledger" role="radiogroup" aria-label="Choose weekly meal plan">
+        <div class="plan-col" data-plan="6" data-name="Six meals" data-rate="11.99" data-weekly="71.94" data-first="43.16" tabindex="0" role="radio" aria-checked="false">
+          <div class="plan-top">
+            <h3 class="plan-name">Six meals</h3>
+          </div>
+          <div class="plan-price-row">
+            <span class="plan-price">$11.99</span>
+            <span class="plan-unit">/ meal</span>
+          </div>
+          <div class="plan-first">First box $43.16 ($7.19/meal)</div>
+          <p class="plan-desc">Built for solo weeknights or covering weekday lunches when you still like cooking on weekends.</p>
+          <ul class="plan-details">
+            <li><span>Weekly total</span><span>$71.94</span></li>
+            <li><span>Menu access</span><span>All 32 dishes</span></li>
+            <li><span>Delivery</span><span>Included</span></li>
+          </ul>
+          <a href="#start" class="btn btn-outline plan-cta">Start with 6 meals</a>
+        </div>
+
+        <div class="plan-col is-selected" data-plan="10" data-name="Ten meals" data-rate="9.99" data-weekly="99.90" data-first="59.94" tabindex="0" role="radio" aria-checked="true">
+          <div class="plan-top">
+            <h3 class="plan-name">Ten meals</h3>
+            <span class="plan-note">Most start here</span>
+          </div>
+          <div class="plan-price-row">
+            <span class="plan-price">$9.99</span>
+            <span class="plan-unit">/ meal</span>
+          </div>
+          <div class="plan-first">First box $59.94 ($5.99/meal)</div>
+          <p class="plan-desc">Lunch and dinner sorted Monday through Friday for one person, or five easy dinners for two.</p>
+          <ul class="plan-details">
+            <li><span>Weekly total</span><span>$99.90</span></li>
+            <li><span>Menu access</span><span>All 32 + macro sets</span></li>
+            <li><span>Delivery</span><span>Included</span></li>
+          </ul>
+          <a href="#start" class="btn btn-dark plan-cta">Start with 10 meals</a>
+        </div>
+
+        <div class="plan-col" data-plan="16" data-name="Sixteen meals" data-rate="8.49" data-weekly="135.84" data-first="81.50" tabindex="0" role="radio" aria-checked="false">
+          <div class="plan-top">
+            <h3 class="plan-name">Sixteen meals</h3>
+          </div>
+          <div class="plan-price-row">
+            <span class="plan-price">$8.49</span>
+            <span class="plan-unit">/ meal</span>
+          </div>
+          <div class="plan-first">First box $81.50 ($5.09/meal)</div>
+          <p class="plan-desc">Our lowest per-meal rate for busy households, plus optional family sides and simpler kids' plates.</p>
+          <ul class="plan-details">
+            <li><span>Weekly total</span><span>$135.84</span></li>
+            <li><span>Menu access</span><span>All 32 + family sides</span></li>
+            <li><span>Delivery</span><span>Included</span></li>
+          </ul>
+          <a href="#start" class="btn btn-outline plan-cta">Start with 16 meals</a>
+        </div>
+      </div>
+
+      <div class="pricing-footnote">
+        <span>Change your box size, skip a week, or cancel anytime before Thursday 11:59 pm.</span>
+        <span class="mono">40% off applies automatically to box one</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FIRST BOX INVITATION -->
+  <section class="invite-band" id="start">
+    <div class="wrap invite-grid">
+      <div class="invite-copy">
+        <span class="mono">First week</span>
+        <h2>Try a box at 40% off.</h2>
+        <p>
+          Enter your email and zip code to check your delivery day and open this week's full thirty-two-dish menu. Nothing is charged until you pick your plates.
+        </p>
+      </div>
+
+      <div class="invite-box">
+        <div class="selected-summary">
+          <strong id="summary-plan">Ten meals / week</strong>
+          <span class="mono" id="summary-price">$59.94 first box · free delivery</span>
+        </div>
+
+        <form class="invite-form" id="invite-form">
+          <div class="field-row">
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" placeholder="you@domain.com" required autocomplete="email" />
+            </div>
+            <div class="field">
+              <label for="zip">Zip code</label>
+              <input id="zip" name="zip" type="text" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" placeholder="11211" required autocomplete="postal-code" />
+            </div>
+          </div>
+
+          <div class="invite-submit-row">
+            <button type="submit" class="btn btn-dark">Send my menu link</button>
+            <span class="form-note">Skip or cancel anytime.</span>
+          </div>
+
+          <div class="form-confirmation" id="form-confirmation" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="wrap faq-grid">
+      <div class="faq-aside">
+        <span class="sec-kicker mono">Practical details</span>
+        <h2 class="sec-title">Before your <em>first box.</em></h2>
+        <p>If something isn't covered here, write directly to the kitchen team. Someone answers Monday through Saturday.</p>
+        <a href="mailto:kitchen@forkful.co" class="text-link">kitchen@forkful.co</a>
+      </div>
+
+      <div class="faq-list">
+        <details open>
+          <summary>How do the meals arrive, and how long do they keep?</summary>
+          <div class="faq-answer">
+            Every dish arrives fully cooked and chilled in a paper-insulated box packed with ice packs. Put them straight into your refrigerator; they keep for five days from delivery, and each tray carries an enjoy-by date.
+          </div>
+        </details>
+
+        <details>
+          <summary>What's the best way to reheat them?</summary>
+          <div class="faq-answer">
+            Peel the film and microwave for two to three minutes if you're short on time, or tip into a warm skillet or 375° oven for eight to ten minutes for crisp edges. Sauces, herbs, and crunchy toppings are packed in separate cups so you add them after heating.
+          </div>
+        </details>
+
+        <details>
+          <summary>Can I skip a week or cancel without calling support?</summary>
+          <div class="faq-answer">
+            Yes. Skip any upcoming week, change your meal count, or cancel outright from your account page before Thursday at 11:59 pm. There are no minimum weeks, cancellation fees, or retention hoops.
+          </div>
+        </details>
+
+        <details>
+          <summary>How do you handle allergies and dietary preferences?</summary>
+          <div class="faq-answer">
+            Every weekly menu includes plant-based, vegetarian, gluten-free, dairy-free, and high-protein dishes, with complete ingredient lists and nutrition panels online and on every sleeve. Note that all meals are prepared in a single shared commissary kitchen that handles nuts, sesame, soy, wheat, dairy, and shellfish.
+          </div>
+        </details>
+
+        <details>
+          <summary>Where do you deliver?</summary>
+          <div class="faq-answer">
+            We deliver across most of the continental United States on Sundays and Wednesdays. Drop your zip code in the form above to see your exact delivery window before placing an order.
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <span class="wordmark">Forkful</span>
+        <p>Small-batch meals cooked twice a week and delivered cold across the continental U.S.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Kitchen</h4>
+        <ul>
+          <li><a href="#menu">Week 50 menu</a></li>
+          <li><a href="#kitchen">How we cook</a></li>
+          <li><a href="#pricing">Plans &amp; pricing</a></li>
+          <li><a href="#start">Gift a box</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#kitchen">Sourcing</a></li>
+          <li><a href="#kitchen">Packaging</a></li>
+          <li><a href="#faq">Careers</a></li>
+          <li><a href="mailto:kitchen@forkful.co">Contact</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#faq">Questions</a></li>
+          <li><a href="#faq">Allergens &amp; nutrition</a></li>
+          <li><a href="#start">Delivery areas</a></li>
+          <li><a href="#" id="footer-signin">Member sign in</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Forkful Kitchen, Inc.</span>
+      <div class="foot-legal">
+        <a href="#faq">Privacy</a>
+        <a href="#faq">Terms</a>
+        <a href="#faq">Accessibility</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<dialog class="signin-dialog" id="signin-dialog" aria-labelledby="signin-title">
+  <div class="dialog-inner">
+    <div class="dialog-head">
+      <h3 id="signin-title">Member sign in</h3>
+      <button type="button" class="dialog-close" id="close-signin">Close</button>
+    </div>
+    <form class="invite-form" id="signin-form">
+      <div class="field">
+        <label for="signin-email">Account email</label>
+        <input id="signin-email" type="email" placeholder="you@domain.com" required autocomplete="email" />
+      </div>
+      <button type="submit" class="btn btn-dark" style="width:100%">Email me a sign-in link</button>
+      <div class="form-confirmation" id="signin-msg" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</dialog>
+
+<script>
+  // Progressive scroll reveal
+  document.documentElement.classList.add('js-ready');
+  const reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+    reveals.forEach((el) => io.observe(el));
+  } else {
+    reveals.forEach((el) => el.classList.add('in-view'));
+  }
+
+  // Mobile navigation toggle
+  const navToggle = document.getElementById('nav-toggle');
+  const mobileDrawer = document.getElementById('mobile-drawer');
+  navToggle.addEventListener('click', () => {
+    const isOpen = mobileDrawer.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', String(isOpen));
+    navToggle.textContent = isOpen ? 'Close' : 'Menu';
+  });
+  mobileDrawer.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      mobileDrawer.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+      navToggle.textContent = 'Menu';
+    });
+  });
+
+  // Menu dietary filters
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const plateCards = document.querySelectorAll('.plate-card');
+  const menuRows = document.querySelectorAll('.menu-row');
+  const menuCount = document.getElementById('menu-count');
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const filter = btn.dataset.filter;
+      filterBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+
+      plateCards.forEach((card) => {
+        const tags = card.dataset.tags.split(' ');
+        const match = filter === 'all' || tags.includes(filter);
+        card.classList.toggle('is-dimmed', !match);
+      });
+
+      let visible = 0;
+      menuRows.forEach((row) => {
+        const tags = row.dataset.tags.split(' ');
+        const match = filter === 'all' || tags.includes(filter);
+        row.hidden = !match;
+        if (match) visible += 1;
+      });
+
+      menuCount.textContent = filter === 'all'
+        ? 'Showing 8 of 29 additional dishes'
+        : `Showing ${visible} matching dishes from the sheet`;
+    });
+  });
+
+  // Interactive plan selection synced to signup box
+  const planCols = document.querySelectorAll('.plan-col');
+  const summaryPlan = document.getElementById('summary-plan');
+  const summaryPrice = document.getElementById('summary-price');
+  let selectedPlan = { name: 'Ten meals', count: '10', first: '59.94' };
+
+  function selectPlan(col) {
+    planCols.forEach((c) => {
+      const active = c === col;
+      c.classList.toggle('is-selected', active);
+      c.setAttribute('aria-checked', String(active));
+      const cta = c.querySelector('.plan-cta');
+      cta.classList.toggle('btn-dark', active);
+      cta.classList.toggle('btn-outline', !active);
+    });
+    selectedPlan = {
+      name: col.dataset.name,
+      count: col.dataset.plan,
+      first: col.dataset.first
+    };
+    summaryPlan.textContent = `${selectedPlan.name} / week`;
+    summaryPrice.textContent = `$${selectedPlan.first} first box · free delivery`;
+  }
+
+  planCols.forEach((col) => {
+    col.addEventListener('click', () => selectPlan(col));
+    col.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        selectPlan(col);
+      }
+    });
+  });
+
+  // First box invite form
+  const inviteForm = document.getElementById('invite-form');
+  const confirmation = document.getElementById('form-confirmation');
+  inviteForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const email = document.getElementById('email').value.trim();
+    const zip = document.getElementById('zip').value.trim();
+    const deliveryDay = Number(zip.slice(-1)) % 2 === 0 ? 'Sunday' : 'Wednesday';
+    const esc = (s) => s.replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+    confirmation.innerHTML =
+      `We sent this week's menu and your 40% off link (<code>FIRST40</code>) to <strong>${esc(email)}</strong>. ` +
+      `Zip <strong>${esc(zip)}</strong> delivers on <strong>${deliveryDay}</strong>. Your ${selectedPlan.count}-meal first box comes to $${selectedPlan.first}.`;
+    confirmation.classList.add('visible');
+    inviteForm.reset();
+  });
+
+  // Sign-in modal
+  const dialog = document.getElementById('signin-dialog');
+  const signinForm = document.getElementById('signin-form');
+  const signinMsg = document.getElementById('signin-msg');
+  function openDialog(e) {
+    if (e) e.preventDefault();
+    mobileDrawer.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', 'false');
+    navToggle.textContent = 'Menu';
+    signinMsg.classList.remove('visible');
+    dialog.showModal();
+  }
+  document.getElementById('open-signin').addEventListener('click', openDialog);
+  document.getElementById('open-signin-mobile').addEventListener('click', openDialog);
+  document.getElementById('footer-signin').addEventListener('click', openDialog);
+  document.getElementById('close-signin').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', (e) => {
+    if (e.target === dialog) dialog.close();
+  });
+  signinForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const addr = document.getElementById('signin-email').value.trim();
+    signinMsg.textContent = `If an account exists for ${addr}, a one-time sign-in link is on its way.`;
+    signinMsg.classList.add('visible');
+    signinForm.reset();
+  });
+</script>
+</body>
+</html>

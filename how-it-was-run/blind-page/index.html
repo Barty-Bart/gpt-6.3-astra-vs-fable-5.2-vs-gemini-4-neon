@@ -1,0 +1,86 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Blind test</title>
+<style>
+:root{--bg:#f6f4ef;--ink:#1d1b18;--mute:#6d675e;--line:#dcd6ca;--card:#fff;--on:#1d1b18;--onink:#fff;--acc:#b4532f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,system-ui,sans-serif;height:100vh;display:flex;flex-direction:column}
+button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 13px;cursor:pointer}button:hover{border-color:var(--mute)}button:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button[aria-pressed=true]{background:var(--on);color:var(--onink);border-color:var(--on)}button:disabled{opacity:.45;cursor:default}
+header{display:flex;gap:8px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}header b{margin-right:8px}.tick{color:var(--acc);font-weight:700}
+.bar{display:flex;gap:8px;align-items:center;padding:10px 16px;flex-wrap:wrap}.bar .sp{flex:1}.opt{font-weight:600;min-width:46px}
+#view{flex:1;min-height:200px;margin:0 16px;display:flex;gap:10px;overflow:hidden}.pane{flex:1;min-width:0;position:relative;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}.pane iframe{border:0;position:absolute;left:0;top:0;transform-origin:0 0}.tag{position:absolute;right:8px;bottom:8px;z-index:2;background:var(--on);color:var(--onink);border-radius:6px;padding:2px 10px;font-weight:700;pointer-events:none}
+.msg{margin:auto;text-align:center;color:var(--mute);max-width:46ch}
+footer{padding:12px 16px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}.rk{display:flex;gap:5px;align-items:center}.rk strong{font-size:17px;margin-right:4px}.rk button{padding:6px 11px}
+textarea{font:inherit;flex:1;min-width:200px;height:38px;border:1px solid var(--line);border-radius:8px;padding:7px 10px;background:var(--card);color:inherit;resize:vertical}#saved{color:var(--mute);min-width:52px}
+#results{padding:8px 16px 40px;overflow:auto;flex:1}table{border-collapse:collapse;background:var(--card);margin:12px 0 26px}td,th{border:1px solid var(--line);padding:8px 14px;text-align:left;vertical-align:top}th{font-weight:600}
+#tests{border-bottom:1px solid var(--line)}.rev{font-weight:600;border-color:var(--acc);color:var(--acc)}.rev:disabled{border-color:var(--line);color:inherit}.kick{color:var(--mute);margin:18px 0 0}.big{font-size:44px;line-height:1.1;margin:4px 0 18px}#results p{max-width:80ch}
+</style>
+<header><b>Blind test</b><span id="rounds" style="display:contents"></span><span class="sp" style="flex:1"></span><button id="final" disabled>Final result</button></header>
+<div class="bar" id="tests"></div><div class="bar" id="bar"></div><div id="view"></div><div id="results" hidden></div><footer id="foot"></footer>
+<script>
+const N={'unslop-website':'Website','unslop-deck':'Deck','unslop-dashboard':'Dashboard','destruction-game':'3D game','blender-truck':'3D truck','motion-graphics':'Keypad reveal','backend-explainer':'Backend explainer','cables-documentary':'Cables documentary','stick-figure-short':'Stick figure Short','reverse-engineer':'Recreate a video'},J=Object.keys(N),L=['A','B','C'],ORD=['1st','2nd','3rd'];
+const RN={1:'Un-slop',2:'3D game',3:'3D truck',4:'Motion graphics',5:'Recreate a video'},SLOP='slop';
+const MN={'gpt-6.3-astra':'GPT-6.3 Astra','claude-fable-5.2':'Claude Fable 5.2','gemini-4-neon':'Gemini 4 Neon'},MS=Object.keys(MN);
+const HINT={'unslop-deck':'Click the deck, then use the arrow keys.','destruction-game':'One game runs at a time. Click it to start. WASD drives, mouse aims, click fires, Space boosts, R resets.'};
+const VID=['blender-truck','motion-graphics','backend-explainer','cables-documentary','stick-figure-short','reverse-engineer'];
+let S,round='1',job=SLOP,opt=0,side=false,phone=false,mode='test',t;
+const $=s=>document.querySelector(s),el=(h,f,c)=>{const b=document.createElement('button');b.textContent=h;b.onclick=f;if(c)b.className=c;return b};
+const post=(u,b)=>fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(async r=>{const j=await r.json();if(!r.ok)throw Error(j.error);return j});
+const get=()=>fetch('/api/state').then(r=>r.json());
+const full=j=>Object.keys(S.jobs[j].rank).length==3,jobsOf=r=>S.rounds[r],done=r=>S.shown.includes(r),allShown=()=>Object.keys(S.rounds).every(done);
+const before=j=>j.startsWith('unslop-')?'Slop':j=='reverse-engineer'?'Original':'',beforeURL=j=>j=='reverse-engineer'?'/original/index.html':'/before/'+j+'/index.html';
+const open1=j=>{job=j;opt=before(j)=='Slop'&&!done(round)?3:0;side=false;phone=false;mode='test';draw()};
+const openRound=r=>{round=r;if(done(r)){mode='round';draw()}else open1(r=='1'?SLOP:jobsOf(r)[0])};
+const who=(j,i)=>S.key&&S.key[j]?MN[S.key[j][i].model]:'';
+function heads(){const h=$('#rounds');h.replaceChildren(...Object.keys(S.rounds).map(r=>{const b=el(r+'. '+RN[r],()=>openRound(r));b.setAttribute('aria-pressed',mode!='final'&&r==round);if(jobsOf(r).every(full))b.innerHTML+=' <span class="tick">✓</span>';return b}));
+ const f=$('#final');f.disabled=!allShown();f.title=allShown()?'':'Reveal all five rounds first';f.setAttribute('aria-pressed',mode=='final');
+ const n=$('#tests');n.replaceChildren();n.style.display=mode=='final'?'none':'';if(mode=='final')return;const js=jobsOf(round);
+ if(round=='1'){const b=el('The slop',()=>open1(SLOP));b.setAttribute('aria-pressed',mode=='test'&&job==SLOP);n.append(b)}
+ if(js.length>1)for(const j of js){const b=el(N[j],()=>open1(j));b.setAttribute('aria-pressed',mode=='test'&&job==j);if(full(j))b.innerHTML+=' <span class="tick">✓</span>';n.append(b)}
+ else if(done(round)){const b=el('Back to the test',()=>open1(js[0]));b.setAttribute('aria-pressed',mode=='test');n.append(b)}
+ const sp=document.createElement('span');sp.className='sp';n.append(sp);const k=js.filter(full).length,b=el(done(round)?'Round '+round+' result':`Reveal Round ${round}`+(k<js.length?` (${k}/${js.length} ranked)`:''),reveal,'rev');b.disabled=k<js.length;b.setAttribute('aria-pressed',mode=='round');n.append(b)}
+async function reveal(){if(!done(round)){if(!confirm(`Reveal Round ${round}? Its scores lock after this.`))return;clearTimeout(t);try{for(const j of jobsOf(round))save(j);await chain;await post('/api/reveal',{round});S=await get()}catch(e){alert('Could not reveal: '+e.message);return}}mode='round';draw()}
+function fit(){document.querySelectorAll('.pane').forEach(p=>{const f=p.querySelector('iframe');if(!f)return;const w=phone?390:((job=='destruction-game'||VID.includes(job))?p.clientWidth:1440),k=phone?Math.min(1,p.clientWidth/390):p.clientWidth/w;f.style.width=w+'px';f.style.height=p.clientHeight/k+'px';f.style.transform=`scale(${k})`;f.style.left=phone?Math.max(0,(p.clientWidth-390*k)/2)+'px':0})}
+function pane(src,label){const p=document.createElement('div');p.className='pane';const fr=document.createElement('iframe');fr.allow='autoplay; fullscreen; pointer-lock';fr.src=src;fr.title=label;const g=document.createElement('span');g.className='tag';g.textContent=label;p.append(fr,g);$('#view').append(p)}
+function draw(){const test=mode=='test';for(const s of['#view','#bar','#foot'])$(s).replaceChildren(),$(s).style.display=test?'':'none';$('#results').hidden=test;heads();
+ if(mode=='round')return roundResult();if(mode=='final')return finalResult();
+ const v=$('#view'),b=$('#bar');
+ if(job==SLOP){for(const j of jobsOf('1'))pane(beforeURL(j),N[j]);const h=document.createElement('span');h.style.color='var(--mute)';h.textContent='What all three models were given. Open a test to see each one full size.';b.append(h);$('#foot').style.display='none';return fit()}
+ const d=S.jobs[job],game=job=='destruction-game',B=before(job);
+ if(d.state!='ready'){v.innerHTML=`<p class="msg">${N[job]}: not ready yet. It opens here by itself once all three are finished.</p>`;return}
+ if(game)side=false;const lab=i=>i==3?B:L[i]+(done(round)?' · '+who(job,i):''),url=i=>i==3?beforeURL(job):'/x/'+d.options[i]+'/index.html';
+ const tab=i=>{const x=el(lab(i),()=>{opt=i;side=false;draw()},'opt');x.setAttribute('aria-pressed',!side&&opt==i);b.append(x)};
+ if(B)tab(3);[0,1,2].forEach(tab);
+ if(!game){const x=el('Side by side',()=>{side=!side;draw()});x.setAttribute('aria-pressed',side);b.append(x)}
+ if(!game&&!VID.includes(job)){const x=el('Phone size',()=>{phone=!phone;draw()});x.setAttribute('aria-pressed',phone);b.append(x)}
+ const h=document.createElement('span');h.className='sp';h.style.color='var(--mute)';h.textContent=HINT[job]||'';b.append(h);
+ if(!side)b.append(el('Open full page',()=>{const u=url(opt);if(game)v.replaceChildren();open(u,'_blank')}));
+ for(const i of side?[0,1,2]:[opt])pane(url(i),lab(i));fit();score()}
+function score(){const d=S.jobs[job],f=$('#foot'),lock=done(round);f.replaceChildren();L.forEach((l,i)=>{const g=document.createElement('div');g.className='rk';g.innerHTML=`<strong>${l}</strong>`;ORD.forEach((o,n)=>{const x=el(o,()=>{const r=d.rank;if(r[i]==n+1)delete r[i];else{for(const k in r)if(r[k]==n+1)delete r[k];r[i]=n+1;const k=Object.keys(r);if(k.length==2){const z=[0,1,2].find(q=>!(q in r)),m=[1,2,3].find(q=>!Object.values(r).includes(q));r[z]=m}}save();score()});x.setAttribute('aria-pressed',d.rank[i]==n+1);x.setAttribute('aria-label',`Option ${l} ${o}`);x.disabled=lock;g.append(x)});f.append(g)});
+ const t2=document.createElement('textarea');t2.placeholder='Notes (optional)';t2.setAttribute('aria-label','Notes');t2.value=d.note;t2.disabled=lock;t2.oninput=()=>{d.note=t2.value;clearTimeout(t);const j=job;t=setTimeout(()=>save(j),500)};const s=document.createElement('span');s.id='saved';s.textContent=full(job)?'Saved':'';f.append(t2,s)}
+let chain=Promise.resolve();   // one save at a time, in order, so a late older save can never overwrite a newer one
+const save=(j=job)=>chain=chain.then(()=>save1(j));
+async function save1(j){const d=S.jobs[j];try{await post('/api/score',{job:j,rank:d.rank,note:d.note});const s=$('#saved');if(s&&j==job)s.textContent='Saved'}catch(e){const s=$('#saved');if(s)s.textContent='Not saved: '+e.message}heads()}
+/* results */
+const dur=x=>{const q=Math.round(x/60);return q<60?q+' min':Math.floor(q/60)+' h '+q%60+' min'},tok=x=>x>=1e6?(x/1e6).toFixed(1)+'M':Math.round(x/1e3)+'K';
+const at=(j,m)=>S.key[j].findIndex(e=>e.model==m),place=(j,m)=>S.jobs[j].rank[at(j,m)];
+const sum=(js,m)=>js.reduce((a,j)=>{const u=S.key[j][at(j,m)].usage,k=place(j,m);for(const q of['new','cached','output','cost','seconds'])a[q]+=u[q];a.pts+=4-k;if(k==1)a.firsts++;return a},{m,new:0,cached:0,output:0,cost:0,seconds:0,pts:0,firsts:0,rounds:0});
+const order=a=>[...a].sort((x,y)=>y.pts-x.pts||y.firsts-x.firsts||y.rounds-x.rounds),tied=(x,y)=>x.pts==y.pts&&x.firsts==y.firsts&&x.rounds==y.rounds;
+const tr=(h,f)=>`<tr><th>${h}</th>${f.map(x=>`<td>${x}</td>`).join('')}</tr>`,headRow=f=>`<tr><th></th>${f.map(x=>`<th>${x}</th>`).join('')}</tr>`;
+const costs=a=>{const lo=Math.min(...a.map(x=>x.cost));return a.map(x=>`<b>$${x.cost.toFixed(2)}</b> ${x.cost/lo<1.005?'(cheapest)':'('+(x.cost/lo).toFixed(1)+'x the cheapest)'}`)};
+const receipt=a=>tr('API cost',costs(a))+tr('Time',a.map(x=>dur(x.seconds)))+tr('Tokens written',a.map(x=>tok(x.output)))+tr('New tokens read',a.map(x=>tok(x.new)))+tr('Cached tokens read',a.map(x=>tok(x.cached)));
+const firsts=n=>n+(n==1?' first place':' first places');
+function roundResult(){const js=jobsOf(round),a=MS.map(m=>sum(js,m)),o=order(a),tie=tied(o[0],o[1]);
+ $('#results').innerHTML=`<p class="kick">Round ${round}: ${RN[round]}</p><h2 class="big">${tie?'Tie: '+o.filter(x=>tied(x,o[0])).map(x=>MN[x.m]).join(' and '):MN[o[0].m]+' wins'}</h2>
+ <table>${headRow(L)}${js.map(j=>tr(N[j],[0,1,2].map(i=>`<b>${who(j,i)}</b><br>${ORD[S.jobs[j].rank[i]-1]}`))).join('')}</table>
+ <h3>Receipt</h3><table>${headRow(a.map(x=>MN[x.m]))}${js.length>1?tr('Points',a.map(x=>`<b>${x.pts}</b>, ${firsts(x.firsts)}`)):''}${receipt(a)}</table>
+ <p>${js.length>1?'3 points for 1st, 2 for 2nd, 1 for 3rd. ':''}Costs are estimates at API prices, with any review pass included.${round=='1'?'':' Do not quote these times as a speed test: the Mac slept or restarted, or several tests ran at once.'}${round=='5'?' One model finished the full 2:09 film and the others were stopped part way, so cost and time do not compare like for like.':''}</p>`}
+function finalResult(){const a=MS.map(m=>sum(J,m));for(const r in S.rounds){const o=order(MS.map(m=>sum(jobsOf(r),m)));if(!tied(o[0],o[1]))a.find(x=>x.m==o[0].m).rounds++}
+ const o=order(a),tie=tied(o[0],o[1]);
+ $('#results').innerHTML=`<p class="kick">Final result</p><h2 class="big">${tie?'Tie: '+o.filter(x=>tied(x,o[0])).map(x=>MN[x.m]).join(' and '):MN[o[0].m]+' wins'}</h2>
+ <table>${headRow(o.map(x=>MN[x.m]))}${tr('Points',o.map(x=>`<b>${x.pts}</b>`))}${tr('First places',o.map(x=>x.firsts+' of 10'))}${tr('Rounds won',o.map(x=>x.rounds+' of 5'))}${receipt(o)}</table>
+ <h3>Every test</h3><table>${headRow(o.map(x=>MN[x.m]))}${J.map(j=>{const u=o.map(x=>S.key[j][at(j,x.m)].usage);return tr(N[j],o.map((x,i)=>`<b>${ORD[place(j,x.m)-1]}</b> (was ${L[at(j,x.m)]})<br><small>$${u[i].cost.toFixed(2)}, ${dur(u[i].seconds)}</small>`))}).join('')}</table>
+ <p>3 points for 1st, 2 for 2nd, 1 for 3rd. If points are level, most first places wins, then most rounds won. A tied round counts for nobody.</p>
+ <p>Costs are estimates at API prices, reviews included. Only the Round 1 times are a fair speed comparison. Round 5 cost and time do not compare like for like, and it is included in the totals.</p>`}
+$('#final').onclick=()=>{mode='final';draw()};addEventListener('resize',fit);
+get().then(s=>{S=s;draw()});
+setInterval(async()=>{if(mode!='test'||job==SLOP)return;const s=await get(),was=S.jobs[job].state;for(const j of J)S.jobs[j].state=s.jobs[j].state;if(was!=S.jobs[job].state)draw()},20000);
+</script></html>

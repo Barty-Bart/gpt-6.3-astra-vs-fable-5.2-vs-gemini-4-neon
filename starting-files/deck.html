@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pawpal — Pitch Deck</title>
+<style>
+  :root{
+    --ink:#1b1430;
+    --muted:#6b6482;
+    --brand:#7c4dff;
+    --brand2:#ff7a9c;
+    --accent:#2ad0a8;
+    --paper:#ffffff;
+    --soft:#f4f1fb;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+    background:#120d22;
+    color:var(--ink);
+    overflow:hidden;
+  }
+  .deck{height:100vh;width:100vw;position:relative}
+  .slide{
+    position:absolute;inset:0;
+    display:none;
+    padding:6vh 8vw;
+    flex-direction:column;
+    justify-content:center;
+    background:var(--paper);
+    animation:fade .45s ease;
+  }
+  .slide.active{display:flex}
+  @keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  .kicker{
+    display:inline-block;
+    font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--brand);font-weight:700;margin-bottom:1.1rem;
+  }
+  h1{font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.02;letter-spacing:-.02em}
+  h2{font-size:clamp(1.8rem,4vw,3rem);line-height:1.08;letter-spacing:-.01em;margin-bottom:1.6rem}
+  p{color:var(--muted);font-size:clamp(1rem,1.5vw,1.3rem);line-height:1.6}
+  .lead{max-width:42ch;margin-top:1.2rem;font-size:clamp(1.1rem,1.8vw,1.5rem)}
+
+  /* Slide 1 — cover */
+  #s1{
+    background:radial-gradient(120% 120% at 85% 15%,#2b1d5a 0%,#160f33 55%,#0e0a22 100%);
+    color:#fff;align-items:flex-start;
+  }
+  #s1 .kicker{color:var(--brand2)}
+  #s1 p{color:#c9c2e6}
+  .logo{display:flex;align-items:center;gap:.7rem;margin-bottom:2.4rem}
+  .paw{width:52px;height:52px;border-radius:16px;
+    background:linear-gradient(135deg,var(--brand),var(--brand2));
+    display:grid;place-items:center;font-size:1.7rem;box-shadow:0 10px 30px rgba(124,77,255,.45)}
+  .logo span{font-weight:800;font-size:1.5rem;letter-spacing:-.01em}
+  .tag{margin-top:2.6rem;display:flex;gap:.6rem;flex-wrap:wrap}
+  .pill{border:1px solid rgba(255,255,255,.22);padding:.5rem 1rem;border-radius:999px;font-size:.85rem;color:#e9e5fa}
+
+  /* grids */
+  .grid{display:grid;gap:1.1rem;margin-top:.4rem}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .card{
+    background:var(--soft);border-radius:18px;padding:1.5rem 1.4rem;
+    border:1px solid rgba(124,77,255,.1);
+  }
+  .card h3{font-size:1.15rem;margin-bottom:.45rem;color:var(--ink)}
+  .card p{font-size:.98rem}
+  .ic{font-size:1.7rem;margin-bottom:.7rem;display:block}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:2rem}
+  .stat .n{font-size:clamp(2rem,4.5vw,3.4rem);font-weight:800;
+    background:linear-gradient(135deg,var(--brand),var(--brand2));
+    -webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-.02em}
+  .stat .l{color:var(--muted);font-size:.95rem;margin-top:.2rem}
+
+  /* how it works steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem;margin-top:1rem;counter-reset:step}
+  .step{position:relative;padding-top:3.4rem}
+  .step::before{counter-increment:step;content:counter(step);
+    position:absolute;top:0;left:0;width:2.6rem;height:2.6rem;border-radius:50%;
+    display:grid;place-items:center;font-weight:800;color:#fff;
+    background:linear-gradient(135deg,var(--brand),var(--brand2))}
+  .step h3{font-size:1.2rem;margin-bottom:.4rem}
+
+  /* business */
+  .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;margin-top:.6rem}
+  .tier{border:1px solid rgba(124,77,255,.18);border-radius:18px;padding:1.5rem;background:#fff}
+  .tier.feature{background:linear-gradient(160deg,#2b1d5a,#160f33);color:#fff;border:none}
+  .tier .amt{font-size:2rem;font-weight:800;margin:.3rem 0}
+  .tier.feature .amt{color:#fff}
+  .tier small{color:var(--muted)}
+  .tier.feature small{color:#c9c2e6}
+
+  /* CTA */
+  #s6{background:radial-gradient(120% 120% at 15% 85%,#2b1d5a 0%,#160f33 60%,#0e0a22 100%);color:#fff;align-items:flex-start}
+  #s6 p{color:#c9c2e6}
+  .btns{margin-top:2.2rem;display:flex;gap:1rem;flex-wrap:wrap}
+  .btn{padding:.95rem 1.8rem;border-radius:999px;font-weight:700;text-decoration:none;font-size:1.05rem}
+  .btn.primary{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;box-shadow:0 12px 30px rgba(124,77,255,.4)}
+  .btn.ghost{border:1px solid rgba(255,255,255,.3);color:#fff}
+  .ask{margin-top:2.6rem;font-size:1.3rem;color:#fff;font-weight:600}
+  .ask b{color:var(--accent)}
+
+  /* chrome */
+  .nav{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);
+    display:flex;align-items:center;gap:14px;z-index:20;
+    background:rgba(20,14,40,.6);backdrop-filter:blur(8px);
+    padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.12)}
+  .nav button{all:unset;cursor:pointer;color:#fff;font-size:1.1rem;padding:4px 8px;border-radius:8px;opacity:.85}
+  .nav button:hover{opacity:1;background:rgba(255,255,255,.12)}
+  .dots{display:flex;gap:7px}
+  .dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.3);cursor:pointer;transition:.2s}
+  .dot.on{background:#fff;width:22px;border-radius:999px}
+  .count{position:fixed;top:22px;right:28px;z-index:20;color:rgba(255,255,255,.7);
+    font-size:.85rem;mix-blend-mode:difference;font-weight:600;letter-spacing:.05em}
+</style>
+</head>
+<body>
+<div class="deck">
+
+  <!-- 1 COVER -->
+  <section class="slide active" id="s1">
+    <div class="logo"><div class="paw">🐾</div><span>Pawpal</span></div>
+    <span class="kicker">Seed round · 2026</span>
+    <h1>Trusted pet care,<br>a tap away.</h1>
+    <p class="lead">Pawpal connects pet parents with vetted, insured sitters and walkers nearby — booked in under 60 seconds.</p>
+    <div class="tag">
+      <span class="pill">🐶 Sitting</span>
+      <span class="pill">🦮 Walking</span>
+      <span class="pill">🏠 Boarding</span>
+      <span class="pill">📍 Live GPS</span>
+    </div>
+  </section>
+
+  <!-- 2 PROBLEM -->
+  <section class="slide" id="s2">
+    <span class="kicker">The problem</span>
+    <h2>Finding care for your pet is stressful and slow.</h2>
+    <div class="grid g3">
+      <div class="card"><span class="ic">😰</span><h3>No trust signal</h3><p>Parents hand over keys and pets to strangers with no vetting or reviews.</p></div>
+      <div class="card"><span class="ic">📵</span><h3>Last-minute chaos</h3><p>Plans change. Scrambling for a sitter the night before rarely ends well.</p></div>
+      <div class="card"><span class="ic">💸</span><h3>Opaque pricing</h3><p>Kennels and agencies hide fees; sitters text quotes that never match.</p></div>
+    </div>
+    <p class="lead">70% of pet owners skip trips because they can't find care they trust.</p>
+  </section>
+
+  <!-- 3 SOLUTION -->
+  <section class="slide" id="s3">
+    <span class="kicker">The solution</span>
+    <h2>One app for every kind of pet care.</h2>
+    <div class="grid g2">
+      <div class="card"><span class="ic">✅</span><h3>Vetted & insured sitters</h3><p>Background checks, verified reviews, and $1M protection on every booking.</p></div>
+      <div class="card"><span class="ic">⚡</span><h3>Instant booking</h3><p>Match, pay, and confirm in under a minute — even same-day.</p></div>
+      <div class="card"><span class="ic">📍</span><h3>Live GPS & photo updates</h3><p>Watch the walk in real time and get photo check-ins throughout the stay.</p></div>
+      <div class="card"><span class="ic">💳</span><h3>Transparent flat pricing</h3><p>See the full price up front. No surprise fees, cashless in-app.</p></div>
+    </div>
+  </section>
+
+  <!-- 4 HOW IT WORKS / TRACTION -->
+  <section class="slide" id="s4">
+    <span class="kicker">How it works</span>
+    <h2>Three taps from worried to worry-free.</h2>
+    <div class="steps">
+      <div class="step"><h3>Tell us about your pet</h3><p>Breed, needs, and dates. We match you with sitters nearby.</p></div>
+      <div class="step"><h3>Pick your Pawpal</h3><p>Compare profiles, reviews, and prices. Book instantly.</p></div>
+      <div class="step"><h3>Relax & follow along</h3><p>Live updates until your pet is home safe. Pay in-app.</p></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">42k</div><div class="l">Bookings in pilot cities</div></div>
+      <div class="stat"><div class="n">4.9★</div><div class="l">Average sitter rating</div></div>
+      <div class="stat"><div class="n">63%</div><div class="l">Monthly repeat rate</div></div>
+    </div>
+  </section>
+
+  <!-- 5 BUSINESS / MARKET -->
+  <section class="slide" id="s5">
+    <span class="kicker">The business</span>
+    <h2>A $280B pet market, going mobile.</h2>
+    <div class="tiers">
+      <div class="tier">
+        <small>Take rate</small>
+        <div class="amt">18%</div>
+        <small>Service fee on every booking — sitter + owner side.</small>
+      </div>
+      <div class="tier feature">
+        <small>Pawpal+ membership</small>
+        <div class="amt">$12/mo</div>
+        <small>Priority matching, free cancellations, and member pricing.</small>
+      </div>
+      <div class="tier">
+        <small>Add-ons</small>
+        <div class="amt">+$4</div>
+        <small>Insurance, grooming, and vet-tele upsells per booking.</small>
+      </div>
+    </div>
+    <p class="lead">Pet services is a $34B slice growing 9% a year — and still 80% offline. We're the rails that bring it online.</p>
+  </section>
+
+  <!-- 6 CTA -->
+  <section class="slide" id="s6">
+    <div class="logo"><div class="paw">🐾</div><span>Pawpal</span></div>
+    <span class="kicker">The ask</span>
+    <h1>Join us in building<br>pet care people trust.</h1>
+    <p class="ask">Raising <b>$3M seed</b> to expand to 20 cities and grow our sitter network.</p>
+    <div class="btns">
+      <a class="btn primary" href="#">hello@pawpal.app</a>
+      <a class="btn ghost" href="#">pawpal.app/investors</a>
+    </div>
+  </section>
+
+</div>
+
+<div class="count"><span id="now">1</span> / 6</div>
+<div class="nav">
+  <button id="prev" aria-label="Previous">‹</button>
+  <div class="dots" id="dots"></div>
+  <button id="next" aria-label="Next">›</button>
+</div>
+
+<script>
+  const slides=[...document.querySelectorAll('.slide')];
+  const dotsWrap=document.getElementById('dots');
+  const now=document.getElementById('now');
+  let i=0;
+  slides.forEach((_,n)=>{
+    const d=document.createElement('div');
+    d.className='dot'+(n===0?' on':'');
+    d.onclick=()=>go(n);
+    dotsWrap.appendChild(d);
+  });
+  const dots=[...dotsWrap.children];
+  function go(n){
+    i=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach((s,k)=>s.classList.toggle('active',k===i));
+    dots.forEach((d,k)=>d.classList.toggle('on',k===i));
+    now.textContent=i+1;
+  }
+  document.getElementById('next').onclick=()=>go(i+1);
+  document.getElementById('prev').onclick=()=>go(i-1);
+  document.addEventListener('keydown',e=>{
+    if(e.key==='ArrowRight'||e.key===' ')go(i+1);
+    if(e.key==='ArrowLeft')go(i-1);
+  });
+</script>
+</body>
+</html>

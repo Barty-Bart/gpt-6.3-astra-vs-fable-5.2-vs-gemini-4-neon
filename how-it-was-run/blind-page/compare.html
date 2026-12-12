@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Recreate a video: side by side</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111;color:#f4f1ea;font:15px/1.4 -apple-system,system-ui,sans-serif;height:100vh;display:flex;flex-direction:column;overflow:hidden}
+#grid{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:6px;padding:6px}
+.cell{position:relative;background:#000;min-width:0;min-height:0;border:2px solid #2a2a2a;border-radius:6px;overflow:hidden;cursor:pointer}.cell.on{border-color:#e08a5f}
+video{width:100%;height:100%;object-fit:contain;display:block}
+.tag{position:absolute;left:10px;top:10px;background:rgba(0,0,0,.72);border:1px solid #555;border-radius:6px;padding:3px 12px;font-weight:700;font-size:20px;pointer-events:none}
+#bar{display:flex;gap:8px;align-items:center;padding:8px 12px 12px;flex-wrap:wrap}
+button{font:inherit;color:inherit;background:#232323;border:1px solid #444;border-radius:8px;padding:7px 13px;cursor:pointer}button:hover{border-color:#888}button:disabled{opacity:.5;cursor:default}button[aria-pressed=true]{background:#f4f1ea;color:#111}button:focus-visible,input:focus-visible{outline:2px solid #e08a5f;outline-offset:2px}
+#play{min-width:92px;font-weight:700}#seek{flex:1;min-width:160px;accent-color:#e08a5f}#time{font-variant-numeric:tabular-nums;min-width:96px;text-align:right}.lab{color:#a8a297;margin-left:6px}
+</style>
+<div id="grid"></div>
+<div id="bar"><button id="play" disabled>Loading</button><button id="restart">Restart</button><button id="back" aria-label="Back one frame">‹ frame</button><button id="fwd" aria-label="Forward one frame">frame ›</button><input id="seek" type="range" min="0" max="22.5" step="0.01" value="0" aria-label="Position"><span id="time"></span><span class="lab">Speed</span><span id="rates" style="display:contents"></span><span class="lab">Sound</span><span id="snd" style="display:contents"></span></div>
+<script>
+const $=s=>document.querySelector(s),FR=1/24,V=[],CELL=[],SB=[],RB=[];let rate=1,playing=false,sound=3,ready=false,dragging=false;
+const NAMES=['A','B','C','Original'],mk=(t,f,p)=>{const b=document.createElement('button');b.textContent=t;b.onclick=f;p.append(b);return b};
+const dur=()=>Math.min(...V.map(v=>v.duration)),lead=()=>V[3];
+function setSound(i){sound=i;V.forEach((v,k)=>v.muted=k!=i);CELL.forEach((c,k)=>c.classList.toggle('on',k==i));SB.forEach((b,k)=>b.setAttribute('aria-pressed',k==i))}
+function setRate(r){rate=r;V.forEach(v=>v.playbackRate=r);RB.forEach(b=>b.setAttribute('aria-pressed',+b.dataset.r==r))}
+function pause(){playing=false;V.forEach(v=>{v.pause();v.playbackRate=rate});$('#play').textContent='Play all'}
+const seekAll=t=>Promise.all(V.map(v=>new Promise(r=>{if(Math.abs(v.currentTime-t)<.001&&!v.seeking)return r();v.addEventListener('seeked',r,{once:true});v.currentTime=t})));
+async function go(t){const was=playing;pause();await seekAll(Math.max(0,Math.min(t,dur()-FR)));if(was)await play()}
+async function play(){if(lead().currentTime>=dur()-.06)await seekAll(0);else await seekAll(lead().currentTime);playing=true;$('#play').textContent='Pause';try{await Promise.all(V.map(v=>v.play()))}catch(e){pause()}}
+function tick(){if(ready){const t=lead().currentTime;if(playing){if(t>=dur()-.05){playing=false;seekAll(0).then(play)}
+  else V.forEach((v,i)=>{if(i==3)return;const d=v.currentTime-t;v.playbackRate=Math.abs(d)>.015?rate*(1-Math.max(-.1,Math.min(.1,d*1.5))):rate;if(Math.abs(d)>.3)v.currentTime=t})}
+  if(!dragging)$('#seek').value=t;$('#time').textContent=t.toFixed(1)+' / '+dur().toFixed(1)+' s'}requestAnimationFrame(tick)}
+(async()=>{const s=await fetch('/api/state').then(r=>r.json()),o=s.jobs['reverse-engineer'].options,src=[...o.map(x=>'/x/'+x+'/out.mp4'),'/original/out.mp4'];
+ NAMES.forEach((n,i)=>{const c=document.createElement('div');c.className='cell';c.title='Click to hear '+n;c.onclick=()=>setSound(i);const v=document.createElement('video');v.playsInline=true;v.preload='auto';v.muted=true;const g=document.createElement('span');g.className='tag';g.textContent=n;c.append(v,g);$('#grid').append(c);V.push(v);CELL.push(c);SB.push(mk(n,()=>setSound(i),$('#snd')))});
+ for(const r of[.25,.5,1]){const b=mk(r+'x',()=>setRate(r),$('#rates'));b.dataset.r=r;RB.push(b)}
+ // the whole file is loaded first, so all four start together and scrubbing is instant
+ try{await Promise.all(V.map(async(v,i)=>{const r=await fetch(src[i]);if(!r.ok)throw Error(NAMES[i]+' did not load');const b=await r.blob();await new Promise((ok,no)=>{v.oncanplaythrough=ok;v.onerror=()=>no(Error(NAMES[i]+' cannot be played'));v.src=URL.createObjectURL(b);v.load()})}))}catch(e){$('#play').textContent=e.message;return}
+ $('#seek').max=dur();setSound(3);setRate(1);ready=true;$('#play').disabled=false;$('#play').textContent='Play all'})();
+$('#play').onclick=()=>playing?pause():play();$('#restart').onclick=()=>ready&&go(0);$('#back').onclick=()=>{if(ready){pause();go(lead().currentTime-FR)}};$('#fwd').onclick=()=>{if(ready){pause();go(lead().currentTime+FR)}};
+let want=null,busy=false;async function scrub(){if(busy)return;busy=true;while(want!==null){const t=want;want=null;await seekAll(Math.min(t,dur()-FR))}busy=false}
+let resume=false;$('#seek').oninput=e=>{if(!ready)return;if(!dragging){dragging=true;resume=playing;pause()}want=+e.target.value;scrub()};$('#seek').onchange=async()=>{while(busy)await new Promise(r=>setTimeout(r,20));dragging=false;if(resume)play();resume=false};
+addEventListener('keydown',e=>{if(!ready)return;if(e.code=='Space'){e.preventDefault();if(document.activeElement)document.activeElement.blur();playing?pause():play()}else if(e.target.type!='range'&&e.key=='ArrowLeft')$('#back').click();else if(e.target.type!='range'&&e.key=='ArrowRight')$('#fwd').click()});
+tick();
+</script></html>

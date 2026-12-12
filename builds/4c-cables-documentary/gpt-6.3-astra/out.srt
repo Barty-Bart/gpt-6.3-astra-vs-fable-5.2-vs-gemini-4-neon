@@ -1,0 +1,56 @@
+1
+00:00:00,060 --> 00:00:01,100
+By satellite?
+
+2
+00:00:01,120 --> 00:00:01,930
+Look down.
+
+3
+00:00:02,010 --> 00:00:03,560
+Undersea cables carry
+
+4
+00:00:03,570 --> 00:00:06,300
+ninety-nine percent
+of intercontinental data.
+
+5
+00:00:06,490 --> 00:00:07,500
+They span over
+
+6
+00:00:07,510 --> 00:00:09,820
+one point four million kilometres.
+
+7
+00:00:10,010 --> 00:00:12,330
+Some are as thin as a garden hose.
+
+8
+00:00:12,490 --> 00:00:15,290
+One glass fibre carries many signals
+
+9
+00:00:15,300 --> 00:00:16,980
+on different wavelengths of light.
+
+10
+00:00:17,090 --> 00:00:19,540
+A dragging anchor can snap a cable.
+
+11
+00:00:19,850 --> 00:00:22,430
+Repair crews haul up the broken ends
+
+12
+00:00:22,460 --> 00:00:23,980
+and splice them back together.
+
+13
+00:00:24,400 --> 00:00:26,170
+We call it the cloud.
+
+14
+00:00:26,610 --> 00:00:29,570
+But it crosses oceans on the seafloor.

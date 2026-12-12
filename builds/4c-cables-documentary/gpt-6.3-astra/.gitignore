@@ -1,0 +1,8 @@
+node_modules/
+.npm-cache/
+.venv/
+models/
+build/
+checks/0*.jpg
+__pycache__/
+.DS_Store

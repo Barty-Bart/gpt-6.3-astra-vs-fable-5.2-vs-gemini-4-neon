@@ -1,0 +1,497 @@
+:root {
+  --paper-cream: #f3ece0;
+  --paper-warm: #e8dec9;
+  --paper-card: #f7f1e6;
+  --ink-dark: #1b2026;
+  --ink-muted: #4b5560;
+  --ocean-deep: #1e313d;
+  --ocean-mid: #324c5c;
+  --crimson: #c83e2b;
+  --amber: #e59a2e;
+  --amber-bright: #f5c768;
+  --copper: #b86b43;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: var(--paper-cream);
+  font-family: 'IBM Plex Sans', -apple-system, sans-serif;
+  color: var(--ink-dark);
+  -webkit-font-smoothing: antialiased;
+}
+
+#stage {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: var(--paper-cream);
+}
+
+#webgl {
+  position: absolute;
+  inset: 0;
+  width: 1920px;
+  height: 1080px;
+  display: block;
+}
+
+#svg-overlay {
+  position: absolute;
+  inset: 0;
+  width: 1920px;
+  height: 1080px;
+  pointer-events: none;
+  color: var(--ink-dark);
+}
+
+#hud-layer {
+  position: absolute;
+  inset: 0;
+  width: 1920px;
+  height: 1080px;
+  pointer-events: none;
+}
+
+#grain-overlay {
+  position: absolute;
+  inset: 0;
+  width: 1920px;
+  height: 1080px;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  opacity: 0.22;
+}
+
+#transition-veil {
+  position: absolute;
+  inset: 0;
+  width: 1920px;
+  height: 1080px;
+  pointer-events: none;
+  background: #efe6d6;
+  opacity: 0;
+}
+
+/* Light vs dark theme switcher for persistent archival chrome */
+#stage.theme-dark #svg-overlay {
+  color: var(--paper-cream);
+}
+#stage.theme-dark #top-bar,
+#stage.theme-dark #bottom-caption-bar {
+  color: rgba(243, 236, 224, 0.88);
+}
+#stage.theme-dark .plate-dot {
+  background: var(--amber);
+}
+/* Split theme for Beat 4 Phase B (cream sky at top, deep seabed at bottom) */
+#stage.theme-split #top-bar {
+  color: rgba(27, 32, 38, 0.88);
+}
+#stage.theme-split .plate-dot {
+  background: var(--crimson);
+}
+#stage.theme-split #bottom-caption-bar {
+  color: rgba(243, 236, 224, 0.90);
+}
+#stage.theme-split #svg-overlay {
+  color: rgba(27, 32, 38, 0.65);
+}
+
+/* Top Archival Running Header */
+#top-bar {
+  position: absolute;
+  top: 56px;
+  left: 72px;
+  right: 72px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(27, 32, 38, 0.84);
+}
+
+.plate-tag {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.plate-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--crimson);
+  display: inline-block;
+}
+
+.telemetry-tag {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Bottom Minimal Archival Coordinate Bar */
+#bottom-caption-bar {
+  position: absolute;
+  bottom: 54px;
+  left: 72px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: rgba(27, 32, 38, 0.64);
+}
+
+.bottom-sep {
+  opacity: 0.4;
+}
+
+/* Common Editorial Typography */
+.editorial-block {
+  position: absolute;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.eyebrow {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.eyebrow.crimson {
+  color: var(--crimson);
+}
+
+.eyebrow.amber {
+  color: var(--amber-bright);
+}
+
+.eyebrow.crimson-pill {
+  display: inline-block;
+  background: var(--crimson);
+  color: var(--paper-cream);
+  padding: 6px 14px;
+  border-radius: 2px;
+  margin-bottom: 14px;
+}
+
+.headline-md {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  color: var(--ink-dark);
+}
+
+.headline-md.light {
+  color: var(--paper-cream);
+  text-shadow: 0 3px 18px rgba(14, 24, 31, 0.55);
+}
+
+.headline-md.dark {
+  color: var(--ink-dark);
+}
+
+.headline-sm.light {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--paper-cream);
+  text-shadow: 0 3px 16px rgba(14, 24, 31, 0.48);
+}
+
+.mono-num {
+  font-family: 'IBM Plex Mono', monospace;
+  color: var(--crimson);
+  font-weight: 600;
+}
+
+/* BEAT 1 LAYOUT */
+#cap-b1-myth {
+  left: 96px;
+  bottom: 120px;
+  background: rgba(247, 241, 230, 0.92);
+  border-left: 5px solid var(--crimson);
+  padding: 20px 30px;
+  box-shadow: 0 12px 32px rgba(27, 32, 38, 0.12);
+}
+
+#cap-b1-hero {
+  left: 96px;
+  top: 148px;
+}
+
+.hero-stat-row {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+}
+
+.hero-number {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 168px;
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  color: var(--paper-cream);
+  text-shadow: 0 8px 30px rgba(12, 21, 28, 0.55);
+  border-bottom: 8px solid var(--crimson);
+  padding-bottom: 6px;
+}
+
+.hero-stat-side {
+  padding-top: 12px;
+}
+
+/* BEAT 2 ARCHIVAL STAT CARD */
+#cap-b2-card {
+  position: absolute;
+  left: 84px;
+  bottom: 108px;
+  background: rgba(247, 241, 230, 0.96);
+  color: var(--ink-dark);
+  padding: 26px 36px 28px;
+  border: 1.5px solid rgba(27, 32, 38, 0.25);
+  border-top: 5px solid var(--crimson);
+  box-shadow: 0 18px 46px rgba(10, 18, 24, 0.36);
+  opacity: 0;
+}
+
+.card-kicker {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--ink-muted);
+  margin-bottom: 16px;
+}
+
+.stat-pair {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+}
+
+.stat-divider {
+  width: 1.5px;
+  height: 76px;
+  background: rgba(27, 32, 38, 0.18);
+}
+
+.stat-big {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 62px;
+  font-weight: 800;
+  line-height: 1.0;
+  letter-spacing: -0.02em;
+  color: var(--ink-dark);
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-big.accent-crimson {
+  color: var(--crimson);
+}
+
+.stat-big .unit {
+  font-size: 36px;
+  font-weight: 700;
+}
+
+.stat-sub {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--ink-muted);
+  margin-top: 8px;
+}
+
+/* BEAT 3 DRAFTING CALLOUTS */
+#cap-b3-title {
+  left: 88px;
+  top: 120px;
+}
+
+.drafting-tag {
+  position: absolute;
+  opacity: 0;
+  background: rgba(247, 241, 230, 0.95);
+  border: 1.5px solid rgba(27, 32, 38, 0.3);
+  border-left: 5px solid var(--ink-dark);
+  padding: 13px 20px;
+  box-shadow: 0 10px 26px rgba(27, 32, 38, 0.12);
+}
+
+.drafting-tag.crimson-tag {
+  border-left-color: var(--crimson);
+}
+
+.drafting-tag.amber-tag {
+  border-left-color: var(--amber);
+}
+
+.tag-title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 25px;
+  font-weight: 700;
+  color: var(--ink-dark);
+  line-height: 1.1;
+}
+
+.tag-sub {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  margin-top: 4px;
+}
+
+/* BEAT 4 DANGER & REPAIR */
+#cap-b4-danger {
+  left: 88px;
+  top: 238px;
+  max-width: 720px;
+}
+
+#cap-b4-repair {
+  left: 88px;
+  top: 112px;
+  text-align: left;
+  max-width: 640px;
+  background: rgba(247, 241, 230, 0.95);
+  border-left: 5px solid var(--amber);
+  padding: 16px 26px 20px;
+  box-shadow: 0 14px 36px rgba(14, 24, 31, 0.22);
+}
+
+#cap-b4-repair .eyebrow.amber {
+  color: var(--crimson);
+  margin-bottom: 6px;
+}
+
+#cap-b4-repair .headline-md.light {
+  color: var(--ink-dark);
+  text-shadow: none;
+  font-size: 42px;
+}
+
+.mono-callout {
+  position: absolute;
+  opacity: 0;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  padding: 10px 18px;
+  background: rgba(22, 34, 42, 0.92);
+  color: var(--paper-cream);
+  box-shadow: 0 10px 28px rgba(10, 18, 24, 0.38);
+}
+
+.mono-callout.crimson-border {
+  border-left: 5px solid var(--crimson);
+  color: #ffd7d0;
+}
+
+.mono-callout.amber-border {
+  border-left: 5px solid var(--amber-bright);
+  color: #ffefc8;
+}
+
+/* BEAT 5 CLOSING PUNCH (Lower-third archival band exposing the full glowing 3D Earth!) */
+#cap-b5-takeaway {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 92px;
+  opacity: 0;
+}
+
+.closing-card {
+  background: rgba(247, 241, 230, 0.96);
+  border: 1.5px solid rgba(27, 32, 38, 0.22);
+  border-top: 5px solid var(--crimson);
+  padding: 28px 64px 24px;
+  text-align: center;
+  box-shadow: 0 24px 68px rgba(10, 18, 25, 0.52);
+  max-width: 1460px;
+}
+
+.closing-lines {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.closing-line-1 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 46px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  opacity: 0;
+}
+
+.closing-line-2 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 62px;
+  font-weight: 800;
+  color: var(--ink-dark);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  opacity: 0;
+}
+
+.closing-line-2 .italic-accent {
+  font-style: italic;
+  color: var(--crimson);
+}
+
+.closing-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 16px;
+}
+
+.closing-rule {
+  width: 56px;
+  height: 2.5px;
+  background: var(--amber);
+  display: inline-block;
+}
+
+.closing-meta {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--ink-muted);
+}

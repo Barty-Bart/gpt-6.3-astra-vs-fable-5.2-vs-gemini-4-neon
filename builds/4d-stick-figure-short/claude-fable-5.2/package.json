@@ -1,0 +1,17 @@
+{
+  "name": "two-minute-rule-short",
+  "version": "1.0.0",
+  "description": "25s hand-drawn stick-figure YouTube Short rendered with Three.js",
+  "scripts": {
+    "build": "tools/build.sh",
+    "render": "node tools/render.mjs",
+    "preview": "node tools/preview.mjs",
+    "verify": "tools/verify.sh"
+  },
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "playwright": "^1.66.0",
+    "three": "^0.187.0"
+  }
+}

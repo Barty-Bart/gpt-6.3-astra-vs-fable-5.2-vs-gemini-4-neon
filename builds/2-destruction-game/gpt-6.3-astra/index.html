@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23101b29'/%3E%3Cpath fill='%23c0ff32' d='M13 3h14L17 14h8L6 29l5-12H5Z'/%3E%3C/svg%3E"
+    />
+    <title>Wreck City — Downtown</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <canvas
+      id="world"
+      aria-label="Wreck City. Drive with WASD. Aim with the mouse and hold the left button to fire."
+    ></canvas>
+    <svg class="defs" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="wreck" viewBox="0 0 32 32">
+        <path
+          fill="currentColor"
+          fill-rule="evenodd"
+          d="M1 29V11l5-1 2 5 3-3 2 6-3 4 5 7H1Zm15-1-2-6 3-4-4-8-3 1V3l10-2v9l-2 4 5 3-3 4 4 8h-7Zm7-15V7l7 3v19h-3l-3-7 4-6-5-3ZM4 19h3v3H4zm9-13h3v3h-3Z"
+        />
+      </symbol>
+      <symbol id="sound" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M2 9h4l6-5v16l-6-5H2Z" />
+        <path
+          stroke="currentColor"
+          fill="none"
+          stroke-width="2"
+          stroke-linecap="round"
+          d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"
+        />
+      </symbol>
+      <symbol id="off" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M2 9h4l6-5v16l-6-5H2Z" />
+        <path stroke="currentColor" stroke-width="2" d="m16 9 6 6m0-6-6 6" />
+      </symbol>
+      <symbol id="pause" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M5 4h5v16H5zm9 0h5v16h-5z" />
+      </symbol>
+      <symbol id="free" viewBox="0 0 24 24">
+        <path
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.6"
+          d="M12 12C9 8 8 7 6 7a5 5 0 1 0 0 10c4 0 8-10 12-10a5 5 0 1 1 0 10c-2 0-3-1-6-5Z"
+        />
+      </symbol>
+      <symbol id="timer" viewBox="0 0 24 24">
+        <path
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          d="M9 2h6m-3 7v5m6-7 3-3M20 13a8 8 0 1 1-16 0 8 8 0 1 1 16 0"
+        />
+      </symbol>
+      <symbol id="bolt" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M11 1h10l-8 9h7L4 24l5-11H3Z" />
+      </symbol>
+    </svg>
+    <main id="hud">
+      <section class="score panel">
+        <div class="line">
+          <svg><use href="#wreck" /></svg> DESTRUCTION <strong id="percent">0%</strong>
+        </div>
+        <div class="track"><i id="progress"></i></div>
+        <div class="stats">
+          <div><small>Damage</small><b id="damage">$0.00M</b></div>
+          <div><small>Combo</small><b id="combo">×1.0</b><i id="chain"></i></div>
+        </div>
+      </section>
+      <div id="modes">
+        <button id="mode" aria-haspopup="true" aria-expanded="false">
+          <svg><use href="#free" /></svg><span>Free roam</span><i></i>
+        </button>
+        <div id="choices" class="panel" hidden>
+          <button id="roam">
+            <svg><use href="#free" /></svg>Free roam</button
+          ><button id="timed">
+            <svg><use href="#timer" /></svg>2 min rush
+          </button>
+        </div>
+      </div>
+      <div class="tools">
+        <div class="panel fps"><i></i><span id="fps">60</span> FPS</div>
+        <button id="audio" title="Mute (M)" aria-label="Mute">
+          <svg><use href="#sound" /></svg>
+        </button>
+        <button id="pauseGame" title="Pause (Esc)" aria-label="Pause">
+          <svg><use href="#pause" /></svg>
+        </button>
+      </div>
+      <div id="aim">
+        <svg viewBox="0 0 56 56">
+          <circle cx="28" cy="28" r="16" stroke-width="1.5" opacity=".26" />
+          <circle
+            id="reload"
+            cx="28"
+            cy="28"
+            r="16"
+            pathLength="100"
+            stroke-dasharray="100"
+            transform="rotate(-90 28 28)"
+            stroke-width="1.5"
+            opacity=".85"
+          />
+          <path d="M28 3v12m0 26v12M3 28h12m26 0h12" stroke-width="2.6" />
+          <circle cx="28" cy="28" r="2.4" fill="currentColor" stroke="none" />
+        </svg>
+      </div>
+      <div id="toast"></div>
+      <section class="speed">
+        <div>
+          <strong id="speed"><em>00</em>0</strong> KM/H
+        </div>
+        <div class="boost">
+          <svg><use href="#bolt" /></svg>
+          <div id="fuel"></div>
+        </div>
+      </section>
+      <div class="hints">
+        <span><kbd>WASD</kbd> Drive</span><span><i class="mouse"></i> Fire</span>
+        <span><kbd>Space</kbd> Boost</span><span><kbd>C</kbd> Camera</span><span><kbd>R</kbd> Reset</span>
+      </div>
+      <canvas width="380" height="380" id="map" aria-label="City radar"></canvas>
+    </main>
+    <div id="modal" hidden>
+      <section class="panel">
+        <small>Wreck City &nbsp; / &nbsp; Downtown</small>
+        <h1>Paused</h1>
+        <p id="result"></p>
+        <div id="guide">
+          Drive with WASD or arrows. Aim with the mouse and hold left click to fire. Blast the lower columns
+          to bring down a tower. Hold Space to ram through obstacles.
+        </div>
+        <button id="resume">Resume</button><button id="restart">Reset city</button
+        ><button id="switchMode">Play 2 min rush</button>
+      </section>
+    </div>
+    <script src="vendor/three.min.js"></script>
+    <script src="art.js"></script>
+    <script src="city.js"></script>
+    <script src="effects.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>

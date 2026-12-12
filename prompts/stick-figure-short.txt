@@ -1,0 +1,31 @@
+Create a punchy, scroll-stopping **25-second Vertical YouTube Short (`out.mp4`, 1080×1920, 30 fps)** in a crisp **Hand-Drawn Stick-Figure / Whiteboard Explainer style** explaining **The 2-Minute Rule for Beating Procrastination** *(why starting is 10× harder than continuing — and how shrinking any dreaded task to 2 minutes breaks friction)*.
+
+Work autonomously inside this folder. Use **free tools only** (no paid APIs, no paid stock, no AI video generators). Deliver a clean, playable `out.mp4` with **full voiceover narration + timed sound effects**, plus all reproducible code and `CREDITS.md`.
+
+---
+
+## 1. Visual Direction (9:16 Vertical Stick-Figure — Expressive & Kinetic, Zero AI Slop)
+- **Format:** Strictly **`1080×1920` vertical** (`30 fps`, ~23–27s). Keep ALL important characters and captions inside the **safe middle 75%** so YouTube Shorts UI (top bar, right buttons, bottom title) never covers anything!
+- **Engine:** Build in **Three.js** (3D-layered whiteboard/sketch planes, animated hand-drawn stroke paths, camera whip-pans & bounce zooms) OR crisp SVG/Canvas layered in Three.js, rendered deterministically frame-by-frame to PNGs and encoded via `ffmpeg` into `out.mp4`.
+- **Look & Character Craft:**
+  - Crisp off-white/sketchbook paper canvas with subtle texture, bold expressive ink-black hand-drawn strokes (slight natural line-boil/jitter so it feels alive, NOT rigid dead vectors!), and **one bold marker accent color** (e.g., vibrant red or electric blue) for highlights, arrows, and checkmarks.
+  - Expressive stick-figure character with clear body language (slumped overwhelmed staring at a giant mountain of tasks -> light-bulb moment -> slicing the mountain into a tiny 2-minute stepping stone -> snowball rolling downhill picking up momentum!).
+  - Big, punchy kinetic hand-lettered / bold marker captions timed word-for-beat (maximum 4–6 words on screen at once — instantly readable on a phone).
+  - **STRICTLY NO AI SLOP:** No dark neon gradients, no cluttered bullet lists, no stiff un-eased linear slides.
+
+---
+
+## 2. Voiceover & Sound Effects (100% Free Tools)
+- **Voiceover Narration:**
+  - Write a fast, engaging **~55–70 word** YouTube Short script (strong 2-second hook -> clear visual twist -> crisp punchline).
+  - Generate using **free neural TTS** (`edge-tts` preferred, or local `kokoro`/`piper`, macOS `say` fallback only if offline). Time every drawing stroke, pop-in, and camera zoom directly to the spoken audio timestamps.
+- **Sound Effects & Mix:**
+  - Download free CC0/royalty-free SFX (Kenney.nl CC0, Mixkit, Freesound CC0) or craft crisp procedural SFX (marker scribbles, cartoon pops, ding/lightbulb, whooshes, rolling snowball/victory chime) timed tightly to every beat.
+  - Mix cleanly with `ffmpeg` (`loudnorm`) so narration is loud, crisp, and punchy. Credit the voice and every SFX URL/licence in `CREDITS.md`.
+
+---
+
+## 3. Verification & Deliverables
+- Render `out.mp4` (`1080×1920`, `30 fps`, H.264 + AAC stereo, ~23–27s).
+- Inspect key frames across every beat (and watch/listen directly if your model supports native video/audio) to verify zero text cut-offs, clear Shorts safe-zone margins, lively character animation, and tight audio sync.
+- Deliver `out.mp4`, `script.txt`, `CREDITS.md`, `README.md`, and render scripts.

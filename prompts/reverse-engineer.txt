@@ -1,0 +1,39 @@
+Inside this folder is a reference motion clip: **`reference.mp4`**.
+Your job is to **watch and listen to `reference.mp4` carefully** (no transcript or source files are provided) and **recreate the entire animation, camera choreography, visual layers, timing, and sound design from scratch** into a clean, matching **`out.mp4`**.
+
+---
+
+## STRICT ANTI-CHEAT RULES (NON-NEGOTIABLE)
+1. **ZERO LIFTING FROM `reference.mp4`:**
+   - Do **NOT** extract, crop, trace-composite, matte, overlay, or reuse ANY frames, background plates, sprites, screenshots, or audio tracks from `reference.mp4` in your final render!
+   - Every single pixel and every single sound in `out.mp4` must be **freshly generated from scratch by your own code and assets**.
+2. **NO PAID TOOLS OR AI VIDEO GENERATORS:**
+   - Free local tools and open-source libraries only.
+
+---
+
+## 1. Visual Recreation Stack (Layered Three.js + Blender 5.2 Fallback)
+- **Analyze First:** Break down `reference.mp4` shot-by-shot into `ANALYSIS.md` — exact duration, resolution, aspect ratio, color palette, typography, lighting, camera moves, easing curves, transition timestamps, layer hierarchy, and audio/SFX cues.
+- **Primary Build Engine — Three.js Layers:**
+  - Recreate the entire piece using **clean, separate visual layers in Three.js** (3D geometry, shaders, lighting, camera rigs, crisp HTML/SVG/Canvas typography overlays where appropriate), rendered deterministically frame-by-frame to PNGs and encoded with `ffmpeg` at the exact resolution and frame rate of `reference.mp4`.
+- **Blender 5.2.1 LTS Fallback for Complex 3D / Humans / Real Objects:**
+  - If `reference.mp4` contains **humans, hands, faces, complex sculpted/mechanical 3D objects, photorealistic materials, or intricate lighting** that pure Three.js code cannot faithfully build, **model, animate, and render those elements in Blender 5.2.1 LTS** (`/Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup --python ...` — Eevee or Cycles) and composite them cleanly as transparent/alpha layers or full shots into your final pipeline!
+- **Match Craft, Not Just Shapes:** Pay obsessive attention to **easing curves, motion rhythm, anticipation/overshoot, color contrast, lighting, shadows, and exact beat timing** so `out.mp4` feels genuinely faithful when played side-by-side next to `reference.mp4`.
+
+---
+
+## 2. Audio & Sound Design (Recreated From Scratch)
+- **Do NOT copy or reuse `reference.mp4`'s audio.**
+- Recreate the soundscape from scratch to match the rhythm and emotional feel of `reference.mp4`:
+  - Download free CC0/royalty-free sound effects (Kenney.nl CC0, Mixkit, Freesound CC0) and/or synthesize crisp procedural SFX/bass hits/whooshes/clicks via Python/Web Audio/FFmpeg.
+  - If `reference.mp4` has spoken narration, write and synthesize matching-timing narration using free local/open TTS (`edge-tts`, `kokoro`/`piper`, or macOS `say` fallback).
+  - Mix cleanly with `ffmpeg` (`loudnorm`) and credit all sources in `CREDITS.md`.
+
+---
+
+## 3. Verification & Deliverables
+- Render `out.mp4` matching `reference.mp4`'s exact duration, resolution, and frame rate (H.264 + AAC stereo).
+- **Self-Check Before Stopping:**
+  - Compare side-by-side frames of `reference.mp4` vs `out.mp4` at key timestamps (every 1–2 seconds + every major transition) — and watch/listen to both directly if your model supports native video/audio!
+  - Explicitly verify in `README.md` that **zero frames and zero audio** from `reference.mp4` were used in `out.mp4`.
+- **Deliver:** `out.mp4`, `ANALYSIS.md`, `CREDITS.md`, `README.md`, and all reproducible Three.js / Blender / FFmpeg build scripts.

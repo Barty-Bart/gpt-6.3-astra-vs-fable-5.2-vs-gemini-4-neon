@@ -1,0 +1,44 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>film renderer</title>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<style>
+  html, body { margin: 0; padding: 0; background: #000; overflow: hidden; }
+  #stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+  #gl { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: block; }
+  #overlays { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+  .scene-overlay { will-change: opacity; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<div id="stage"><canvas id="gl" width="1920" height="1080"></canvas><div id="overlays"></div></div>
+<script type="module">
+  import { Engine } from '/src/core/engine.js';
+  import { FPS, FRAMES } from '/src/timeline.js';
+  const q = new URLSearchParams(location.search);
+  const only = q.get('only') ? q.get('only').split(',') : null;
+  const engine = new Engine({ canvas: document.getElementById('gl'), overlayRoot: document.getElementById('overlays'), only });
+  window.__engine = engine;
+  window.__errors = [];
+  window.addEventListener('error', (e) => window.__errors.push(String(e.message)));
+  window.addEventListener('unhandledrejection', (e) => window.__errors.push(String(e.reason?.stack || e.reason)));
+  try {
+    await engine.init();
+    window.__renderFrame = async (f) => { await engine.renderFrame(f); return true; };
+    window.__pngFrame = async (f) => { await engine.renderFrame(f); return document.getElementById('gl').toDataURL('image/png'); };
+    window.__ready = true;
+    // interactive preview: ?play=1&t=12.5
+    if (q.get('t') || q.get('play')) {
+      let f = Math.round(parseFloat(q.get('t') || '0') * FPS);
+      await engine.renderFrame(f);
+      if (q.get('play')) { const loop = async () => { f = (f + 1) % FRAMES; await engine.renderFrame(f); requestAnimationFrame(loop); }; loop(); }
+    }
+  } catch (e) { window.__errors.push(String(e.stack || e)); window.__ready = 'error'; console.error(e); }
+</script>
+</body>
+</html>

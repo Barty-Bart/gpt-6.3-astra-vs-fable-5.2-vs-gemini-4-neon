@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TITAN-9 // 3D City Destruction</title>
+  <style>
+    :root {
+      --bg-glass: rgba(14, 18, 26, 0.72);
+      --border-glass: rgba(255, 255, 255, 0.14);
+      --accent: #ff9f1c;
+      --accent-hot: #ff542e;
+      --cyan: #48cae4;
+      --text: #f3f6fa;
+      --muted: #9aa7b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #141c2b;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--text);
+    }
+
+    #game-canvas {
+      display: block;
+      width: 100vw;
+      height: 100vh;
+      cursor: crosshair;
+    }
+
+    /* HUD LAYER */
+    #hud {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 10;
+    }
+
+    .hud-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .panel {
+      background: var(--bg-glass);
+      border: 1px solid var(--border-glass);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 12px;
+      padding: 12px 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Top-Left Primary Metrics */
+    .metrics-panel {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      min-width: 400px;
+    }
+
+    .metric {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .metric-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .metric-val {
+      font-size: 26px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+
+    .metric-val.accent { color: var(--accent); }
+    .metric-val.money { color: #7ae582; }
+
+    .bar-track {
+      width: 126px;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 3px;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #ff9f1c, #ff4d2e);
+      transition: width 0.12s ease-out;
+    }
+
+    #combo-box {
+      padding-left: 16px;
+      border-left: 1px solid rgba(255, 255, 255, 0.12);
+      transition: transform 0.15s ease;
+    }
+
+    #combo-box.hot .metric-val {
+      color: var(--accent-hot);
+      text-shadow: 0 0 14px rgba(255, 84, 46, 0.65);
+    }
+
+    #hud-combo-bar {
+      width: 0%;
+      background: linear-gradient(90deg, #ffd166, #ff542e);
+      transition: width 0.06s linear;
+    }
+
+    /* Top-Right Controls & Status */
+    .controls-panel {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      pointer-events: auto;
+    }
+
+    .fps-badge {
+      font-size: 12px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: #8be9fd;
+      background: rgba(72, 202, 228, 0.12);
+      border: 1px solid rgba(72, 202, 228, 0.3);
+      padding: 6px 10px;
+      border-radius: 8px;
+      min-width: 66px;
+      text-align: center;
+    }
+
+    .timer-badge {
+      font-size: 16px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: #fff;
+      background: rgba(255, 159, 28, 0.18);
+      border: 1px solid rgba(255, 159, 28, 0.5);
+      padding: 5px 12px;
+      border-radius: 8px;
+    }
+
+    .timer-badge.urgent {
+      color: #ff6b6b;
+      border-color: #ff4d4d;
+      animation: pulse 0.6s infinite alternate;
+    }
+
+    @keyframes pulse {
+      from { transform: scale(1); }
+      to { transform: scale(1.06); }
+    }
+
+    .hud-btn {
+      appearance: none;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--text);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 7px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    }
+
+    .hud-btn:hover {
+      background: rgba(255, 159, 28, 0.22);
+      border-color: rgba(255, 159, 28, 0.6);
+    }
+
+    .hud-btn:active {
+      transform: scale(0.96);
+    }
+
+    .hud-btn.muted {
+      color: #ff8c8c;
+      border-color: rgba(255, 100, 100, 0.4);
+    }
+
+    /* Collapse Toast Banner */
+    #collapse-toast {
+      position: fixed;
+      top: 92px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-14px);
+      background: linear-gradient(135deg, rgba(255, 120, 28, 0.92), rgba(208, 42, 24, 0.92));
+      border: 1px solid rgba(255, 232, 175, 0.55);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      padding: 10px 22px;
+      border-radius: 999px;
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 15;
+      white-space: nowrap;
+    }
+
+    #collapse-toast.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Bottom Strip */
+    .hud-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+    }
+
+    .controls-hint {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      font-size: 11px;
+      color: var(--muted);
+      padding: 10px 14px;
+    }
+
+    .controls-hint span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    kbd {
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 5px;
+      padding: 2px 6px;
+      font-family: inherit;
+      font-size: 10px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .bottom-right-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .radar-panel {
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    #hud-radar {
+      display: block;
+      width: 112px;
+      height: 112px;
+      border-radius: 8px;
+      background: rgba(8, 12, 18, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .rig-gauges {
+      display: flex;
+      gap: 16px;
+      padding: 10px 16px;
+    }
+
+    .gauge {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 118px;
+    }
+
+    .gauge-fill-boost {
+      background: linear-gradient(90deg, #00b4d8, #90e0ef);
+    }
+
+    .gauge-fill-heavy {
+      background: linear-gradient(90deg, #ff7b00, #ffd166);
+    }
+
+    /* Start & Finish Overlays */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, rgba(16, 22, 34, 0.45), rgba(10, 14, 22, 0.82));
+      z-index: 30;
+      transition: opacity 0.3s ease;
+    }
+
+    .overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .modal {
+      background: rgba(16, 21, 30, 0.86);
+      border: 1px solid rgba(255, 180, 75, 0.35);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 18px;
+      padding: 34px 40px;
+      max-width: 520px;
+      width: 92%;
+      text-align: center;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      color: var(--accent);
+      background: rgba(255, 159, 28, 0.14);
+      border: 1px solid rgba(255, 159, 28, 0.4);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .modal h1 {
+      font-size: 38px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+      background: linear-gradient(180deg, #ffffff 20%, #ffd285 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .modal p {
+      font-size: 14px;
+      line-height: 1.55;
+      color: #c4cedb;
+      margin-bottom: 22px;
+    }
+
+    .key-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 14px;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 24px;
+      font-size: 12px;
+      color: #d6dfeb;
+    }
+
+    .primary-btn {
+      appearance: none;
+      width: 100%;
+      padding: 14px 24px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #ff9f1c, #ff542e);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(255, 98, 42, 0.42);
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+
+    .primary-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .primary-btn:active {
+      transform: translateY(1px);
+    }
+
+    #finish-stats {
+      margin: 18px 0 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: left;
+    }
+
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 9px 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    .stat-row strong {
+      color: var(--accent);
+      font-size: 16px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="game-canvas"></canvas>
+
+  <div id="collapse-toast">APEX SKYSCRAPER COLLAPSED!</div>
+
+  <div id="hud">
+    <div class="hud-top">
+      <div class="panel metrics-panel">
+        <div class="metric">
+          <div class="metric-label">Destruction</div>
+          <div class="metric-val accent" id="hud-pct">0.0%</div>
+          <div class="bar-track"><div class="bar-fill" id="hud-pct-bar"></div></div>
+        </div>
+
+        <div class="metric">
+          <div class="metric-label">Damage Value</div>
+          <div class="metric-val money" id="hud-dmg">$0.0M</div>
+        </div>
+
+        <div class="metric" id="combo-box">
+          <div class="metric-label">Combo</div>
+          <div class="metric-val" id="hud-combo">x1.0</div>
+          <div class="bar-track" style="width: 82px;"><div class="bar-fill" id="hud-combo-bar"></div></div>
+        </div>
+      </div>
+
+      <div class="panel controls-panel">
+        <div class="timer-badge hidden" id="hud-timer-wrap"><span id="hud-timer">2:00</span></div>
+        <div class="fps-badge" id="hud-fps">60 FPS</div>
+        <button class="hud-btn" id="btn-mode" title="Toggle Free-Roam / 2:00 Blitz [T]">MODE: FREE-ROAM</button>
+        <button class="hud-btn" id="btn-cam" title="Switch Camera [C]">CAM: CHASE [C]</button>
+        <button class="hud-btn" id="btn-mute" title="Toggle Sound [M]">AUDIO: ON [M]</button>
+        <button class="hud-btn" id="btn-reset" title="Reset City [R]">RESET [R]</button>
+      </div>
+    </div>
+
+    <div class="hud-bottom">
+      <div class="panel controls-hint">
+        <span><kbd>W A S D</kbd> / <kbd>Arrows</kbd> Drive</span>
+        <span><kbd>Mouse</kbd> + <kbd>L-Click</kbd> Cannon</span>
+        <span><kbd>R-Click</kbd> / <kbd>E</kbd> Heavy Siege</span>
+        <span><kbd>Space</kbd> Nitro Ram &amp; Slam</span>
+        <span><kbd>C</kbd> Camera</span>
+        <span><kbd>R</kbd> Reset</span>
+      </div>
+
+      <div class="bottom-right-stack">
+        <div class="panel radar-panel">
+          <div class="metric-label" style="font-size: 9px;">City Radar</div>
+          <canvas id="hud-radar" width="112" height="112"></canvas>
+        </div>
+
+        <div class="panel rig-gauges">
+          <div class="gauge">
+            <div class="metric-label">Nitro Ram [Space]</div>
+            <div class="bar-track" style="width: 118px;"><div class="bar-fill gauge-fill-boost" id="hud-boost-bar" style="width: 100%;"></div></div>
+          </div>
+          <div class="gauge">
+            <div class="metric-label">Siege Mortar [R-Click]</div>
+            <div class="bar-track" style="width: 118px;"><div class="bar-fill gauge-fill-heavy" id="hud-heavy-bar" style="width: 100%;"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Start Title Overlay over Live 3D Sunset City -->
+  <div class="overlay" id="start-overlay">
+    <div class="modal">
+      <div class="badge">TITAN-9 ARMORED DEMOLITION RIG</div>
+      <h1>CITY DESTRUCTION</h1>
+      <p>
+        Blast base pillars or ram straight through ground-floor supports to watch multi-story skyscrapers tilt, fracture, and topple into tumbling rubble.
+      </p>
+      <div class="key-grid">
+        <div><kbd>W A S D</kbd> / <kbd>Arrows</kbd> Drive &amp; Ram</div>
+        <div><kbd>Mouse</kbd> + <kbd>L-Click</kbd> Demolition Cannon</div>
+        <div><kbd>Space</kbd> Nitro Boost + Kinetic Slam</div>
+        <div><kbd>R-Click</kbd> / <kbd>E</kbd> Bunker-Buster Shell</div>
+        <div><kbd>C</kbd> Chase / Cinematic Wide Cam</div>
+        <div><kbd>R</kbd> Reset City &nbsp; <kbd>M</kbd> Mute Audio</div>
+      </div>
+      <button class="primary-btn" id="start-btn">START DEMOLITION</button>
+    </div>
+  </div>
+
+  <!-- Round Complete Overlay -->
+  <div class="overlay hidden" id="finish-overlay">
+    <div class="modal">
+      <div class="badge">DEMOLITION REPORT</div>
+      <h1 id="finish-title">BLITZ COMPLETE</h1>
+      <div id="finish-stats"></div>
+      <button class="primary-btn" id="play-again-btn">DEMOLISH AGAIN [R]</button>
+    </div>
+  </div>
+
+  <!-- Self-contained local Three.js & modular classic scripts (works via file:// or local static server) -->
+  <script src="vendor/three.min.js"></script>
+  <script src="js/textures.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/physics.js"></script>
+  <script src="js/city.js"></script>
+  <script src="js/vehicle.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
