@@ -1,5 +1,7 @@
 # GPT-6.3 Astra vs Claude Fable 5.2 vs Gemini 4 Neon
 
+**Watch the video:** [I Made GPT-6.3, Fable 5.2 and Gemini 4 Build the Same App (RAW RESULTS)](https://youtu.be/Ik-qFyGGBN4)
+
 Ten builds, the same prompts for all three models, ranked blind. This repo has every finished build, every video, the exact prompts and the full results.
 
 ## Who won
