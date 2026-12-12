@@ -95,6 +95,10 @@ Left to right: Astra, Fable, Neon.
 
 ![Recreate a video: Astra, Fable and Neon side by side](previews/5-recreate-a-video.jpg)
 
+## Licences
+
+The bundled code and fonts are listed in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+
 ## What is not here
 
 - **The original video for test 5.** It is OpenAI's GPT-6.3 Astra launch film, so watch it on their X account.

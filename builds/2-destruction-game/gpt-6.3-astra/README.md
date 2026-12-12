@@ -47,7 +47,7 @@ The simulation pools up to 420 debris bodies, 280 sparks and flashes, and 185 du
 
 ## Verified checks
 
-Tested in headless Google Chrome with Playwright and hardware-accelerated WebGL on an Apple M5 Max at 1440 × 900.
+Tested in headless Google Chrome with Playwright and hardware-accelerated WebGL at 1440 × 900.
 
 - Loaded the game from disk and a loopback HTTP server with no console errors or uncaught page errors.
 - Used browser mouse clicks to demolish three buildings in one run, then tested sustained fire on upper floors and confirmed that the base stayed up.

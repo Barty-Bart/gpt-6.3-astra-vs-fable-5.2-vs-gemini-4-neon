@@ -1506,7 +1506,7 @@ def configure_render(samples=48):
     s.render.image_settings.color_depth = "8"
     s.render.image_settings.compression = 15
 
-    # Cycles Metal GPU on Apple M5 Max
+    # Cycles Metal GPU
     s.render.engine = "CYCLES"
     prefs = bpy.context.preferences.addons["cycles"].preferences
     prefs.compute_device_type = "METAL"
