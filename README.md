@@ -15,22 +15,37 @@ Ten builds, the same prompts for all three models, ranked blind. This repo has e
 | Build time | 4h 52m | 13h 32m | 7h 25m |
 | Tokens written | 434K | 3.3M | 1.0M |
 
-Full breakdown by test, and what not to read into it: [RESULTS.md](RESULTS.md).
+## Results by test
 
-## The ten tests
+| # | Test | 🥇 1st | 🥈 2nd | 🥉 3rd |
+|---|---|---|---|---|
+| 1A | Un-slop a website | **GPT-6.3 Astra** | Claude Fable 5.2 | Gemini 4 Neon |
+| 1B | Un-slop a pitch deck | **GPT-6.3 Astra** | Claude Fable 5.2 | Gemini 4 Neon |
+| 1C | Un-slop a dashboard | **GPT-6.3 Astra** | Gemini 4 Neon | Claude Fable 5.2 |
+| 2 | 3D city destruction game | **Claude Fable 5.2** | GPT-6.3 Astra | Gemini 4 Neon |
+| 3 | Blender pickup truck | **GPT-6.3 Astra** | Claude Fable 5.2 | Gemini 4 Neon |
+| 4A | Keypad product reveal | **Claude Fable 5.2** | GPT-6.3 Astra | Gemini 4 Neon |
+| 4B | Backend explainer | **GPT-6.3 Astra** | Claude Fable 5.2 | Gemini 4 Neon |
+| 4C | Undersea cables documentary | **GPT-6.3 Astra** | Claude Fable 5.2 | Gemini 4 Neon |
+| 4D | Stick figure Short | **GPT-6.3 Astra** | Claude Fable 5.2 | Gemini 4 Neon |
+| 5 | Recreate a video | **Claude Fable 5.2** | GPT-6.3 Astra | Gemini 4 Neon |
 
-| # | Test | Winner | What to open | Prompt | Builds |
-|---|---|---|---|---|---|
-| 1A | Un-slop a website | GPT-6.3 Astra | open `index.html` | [unslop.txt](prompts/unslop.txt) | [Astra](builds/1a-unslop-website/gpt-6.3-astra) · [Fable](builds/1a-unslop-website/claude-fable-5.2) · [Neon](builds/1a-unslop-website/gemini-4-neon) |
-| 1B | Un-slop a pitch deck | GPT-6.3 Astra | open `index.html` | [unslop.txt](prompts/unslop.txt) | [Astra](builds/1b-unslop-deck/gpt-6.3-astra) · [Fable](builds/1b-unslop-deck/claude-fable-5.2) · [Neon](builds/1b-unslop-deck/gemini-4-neon) |
-| 1C | Un-slop a dashboard | GPT-6.3 Astra | open `index.html` | [unslop.txt](prompts/unslop.txt) | [Astra](builds/1c-unslop-dashboard/gpt-6.3-astra) · [Fable](builds/1c-unslop-dashboard/claude-fable-5.2) · [Neon](builds/1c-unslop-dashboard/gemini-4-neon) |
-| 2 | 3D city destruction game | Claude Fable 5.2 | open `index.html` | [destruction-game.txt](prompts/destruction-game.txt) | [Astra](builds/2-destruction-game/gpt-6.3-astra) · [Fable](builds/2-destruction-game/claude-fable-5.2) · [Neon](builds/2-destruction-game/gemini-4-neon) |
-| 3 | Blender pickup truck | GPT-6.3 Astra | `render.mp4`, `pickup_truck.blend` | [blender-truck-PROMPT.md](prompts/blender-truck-PROMPT.md) | [Astra](builds/3-blender-truck/gpt-6.3-astra) · [Fable](builds/3-blender-truck/claude-fable-5.2) · [Neon](builds/3-blender-truck/gemini-4-neon) |
-| 4A | Keypad product reveal | Claude Fable 5.2 | `out.mp4` | [motion-graphics.txt](prompts/motion-graphics.txt) | [Astra](builds/4a-keypad-reveal/gpt-6.3-astra) · [Fable](builds/4a-keypad-reveal/claude-fable-5.2) · [Neon](builds/4a-keypad-reveal/gemini-4-neon) |
-| 4B | Backend explainer | GPT-6.3 Astra | `out.mp4` | [backend-explainer.txt](prompts/backend-explainer.txt) | [Astra](builds/4b-backend-explainer/gpt-6.3-astra) · [Fable](builds/4b-backend-explainer/claude-fable-5.2) · [Neon](builds/4b-backend-explainer/gemini-4-neon) |
-| 4C | Undersea cables documentary | GPT-6.3 Astra | `out.mp4` | [cables-documentary.txt](prompts/cables-documentary.txt) | [Astra](builds/4c-cables-documentary/gpt-6.3-astra) · [Fable](builds/4c-cables-documentary/claude-fable-5.2) · [Neon](builds/4c-cables-documentary/gemini-4-neon) |
-| 4D | Stick figure Short | GPT-6.3 Astra | `out.mp4` | [stick-figure-short.txt](prompts/stick-figure-short.txt) | [Astra](builds/4d-stick-figure-short/gpt-6.3-astra) · [Fable](builds/4d-stick-figure-short/claude-fable-5.2) · [Neon](builds/4d-stick-figure-short/gemini-4-neon) |
-| 5 | Recreate a video | Claude Fable 5.2 | `out.mp4` | [reverse-engineer.txt](prompts/reverse-engineer.txt) | [Astra](builds/5-recreate-a-video/gpt-6.3-astra) · [Fable](builds/5-recreate-a-video/claude-fable-5.2) · [Neon](builds/5-recreate-a-video/gemini-4-neon) |
+Cost, time and tokens for each test, and what not to read into them: [RESULTS.md](RESULTS.md).
+
+## Open the builds
+
+| # | Test | What to open | Prompt | Builds |
+|---|---|---|---|---|
+| 1A | Un-slop a website | open `index.html` | [unslop.txt](prompts/unslop.txt) | [Astra](builds/1a-unslop-website/gpt-6.3-astra) · [Fable](builds/1a-unslop-website/claude-fable-5.2) · [Neon](builds/1a-unslop-website/gemini-4-neon) |
+| 1B | Un-slop a pitch deck | open `index.html` | [unslop.txt](prompts/unslop.txt) | [Astra](builds/1b-unslop-deck/gpt-6.3-astra) · [Fable](builds/1b-unslop-deck/claude-fable-5.2) · [Neon](builds/1b-unslop-deck/gemini-4-neon) |
+| 1C | Un-slop a dashboard | open `index.html` | [unslop.txt](prompts/unslop.txt) | [Astra](builds/1c-unslop-dashboard/gpt-6.3-astra) · [Fable](builds/1c-unslop-dashboard/claude-fable-5.2) · [Neon](builds/1c-unslop-dashboard/gemini-4-neon) |
+| 2 | 3D city destruction game | open `index.html` | [destruction-game.txt](prompts/destruction-game.txt) | [Astra](builds/2-destruction-game/gpt-6.3-astra) · [Fable](builds/2-destruction-game/claude-fable-5.2) · [Neon](builds/2-destruction-game/gemini-4-neon) |
+| 3 | Blender pickup truck | `render.mp4`, `pickup_truck.blend` | [blender-truck-PROMPT.md](prompts/blender-truck-PROMPT.md) | [Astra](builds/3-blender-truck/gpt-6.3-astra) · [Fable](builds/3-blender-truck/claude-fable-5.2) · [Neon](builds/3-blender-truck/gemini-4-neon) |
+| 4A | Keypad product reveal | `out.mp4` | [motion-graphics.txt](prompts/motion-graphics.txt) | [Astra](builds/4a-keypad-reveal/gpt-6.3-astra) · [Fable](builds/4a-keypad-reveal/claude-fable-5.2) · [Neon](builds/4a-keypad-reveal/gemini-4-neon) |
+| 4B | Backend explainer | `out.mp4` | [backend-explainer.txt](prompts/backend-explainer.txt) | [Astra](builds/4b-backend-explainer/gpt-6.3-astra) · [Fable](builds/4b-backend-explainer/claude-fable-5.2) · [Neon](builds/4b-backend-explainer/gemini-4-neon) |
+| 4C | Undersea cables documentary | `out.mp4` | [cables-documentary.txt](prompts/cables-documentary.txt) | [Astra](builds/4c-cables-documentary/gpt-6.3-astra) · [Fable](builds/4c-cables-documentary/claude-fable-5.2) · [Neon](builds/4c-cables-documentary/gemini-4-neon) |
+| 4D | Stick figure Short | `out.mp4` | [stick-figure-short.txt](prompts/stick-figure-short.txt) | [Astra](builds/4d-stick-figure-short/gpt-6.3-astra) · [Fable](builds/4d-stick-figure-short/claude-fable-5.2) · [Neon](builds/4d-stick-figure-short/gemini-4-neon) |
+| 5 | Recreate a video | `out.mp4` | [reverse-engineer.txt](prompts/reverse-engineer.txt) | [Astra](builds/5-recreate-a-video/gpt-6.3-astra) · [Fable](builds/5-recreate-a-video/claude-fable-5.2) · [Neon](builds/5-recreate-a-video/gemini-4-neon) |
 
 ## See a build
 
